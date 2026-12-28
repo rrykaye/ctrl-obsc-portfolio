@@ -1,4 +1,5 @@
 ﻿import { useHref } from 'react-router-dom'
+import RevealImage from '../components/ui/RevealImage'
 import { Card, SocialLink } from '../components/ui'
 import { credentials } from '../data/credentials'
 import { home } from '../data/home'
@@ -7,7 +8,7 @@ import styles from './Credentials.module.css'
 function ProfileSidebar() {
   const contact = useHref('/contact')
   return <Card as="section" className={styles.profile}>
-    <img src={credentials.portrait} alt="Portrait of Carlo Bascuña" width="533" height="800" fetchPriority="high" />
+    <RevealImage src={credentials.portrait} alt="Portrait of Carlo Bascuña" width="533" height="800" fetchPriority="high" />
     <h1>{credentials.name}</h1>
     <p className={styles.muted}>{credentials.handle}</p>
     <div className={styles.social}>{credentials.social.map(link => <SocialLink key={link.platform} {...link} />)}</div>

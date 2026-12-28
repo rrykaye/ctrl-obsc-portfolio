@@ -1,4 +1,5 @@
 ﻿import { useState } from 'react'
+import RevealImage from './RevealImage.jsx'
 import Badge from './Badge.jsx'
 import Card from './Card.jsx'
 import Typography from './Typography.jsx'
@@ -16,7 +17,7 @@ export default function ProjectCard({
       className={'flex flex-col gap-content-gap ' + className}>
       <div className="relative grid overflow-hidden rounded-thumbnail bg-background" style={{ aspectRatio: ratio }}>
         {thumbnail && thumbnail !== failed ? (
-          <img
+          <RevealImage
             src={thumbnail}
             alt={alt ?? title}
             loading={priority ? 'eager' : 'lazy'}

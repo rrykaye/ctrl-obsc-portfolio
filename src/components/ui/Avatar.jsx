@@ -1,4 +1,5 @@
 ﻿import { useState } from 'react'
+import RevealImage from './RevealImage.jsx'
 
 const sizes = {
   sm: 'size-10 text-body-small', md: 'size-14 text-body-default',
@@ -18,7 +19,7 @@ export default function Avatar({
   return (
     <span className={classes}>
       {src && src !== failed ? (
-        <img src={src} alt={alt ?? initials ?? ''} onError={() => setFailed(src)} className="min-h-0 min-w-0 size-full object-cover" />
+        <RevealImage src={src} alt={alt ?? initials ?? ''} onError={() => setFailed(src)} className="min-h-0 min-w-0 size-full object-cover" />
       ) : (
         <span role={alt ? 'img' : undefined} aria-label={alt || undefined} aria-hidden={alt === '' || undefined}>
           {fallback}

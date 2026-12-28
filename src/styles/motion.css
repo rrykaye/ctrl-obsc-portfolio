@@ -60,6 +60,14 @@
     animation: page-entrance var(--motion-reveal) var(--ease-entrance);
   }
 
+  [data-photo-reveal] {
+    transition: opacity var(--motion-slow) var(--ease-entrance);
+  }
+
+  [data-photo-reveal="loading"] {
+    opacity: 0;
+  }
+
   .opening-panel:not([hidden]),
   details[open] > :not(summary) {
     transform-origin: top center;

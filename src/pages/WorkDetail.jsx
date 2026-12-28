@@ -1,4 +1,5 @@
 ﻿import hint from '../assets/works/details/instagram-hint.png'
+import RevealImage from '../components/ui/RevealImage'
 import { Link, useParams } from 'react-router-dom'
 import { Badge, Button, Typography } from '../components/ui'
 import { home } from '../data/home'
@@ -15,7 +16,7 @@ function Artwork({ project }) {
         const alternate = index > 0 && detail.alternate
         return (
           <div key={index}>
-            <img
+            <RevealImage
               src={alternate || detail.artwork || thumbnail}
               alt={index === 0 ? project.alt ?? title : alternate && index === 1 ? `Detail of ${title}` : ''}
               style={{ width: `${width}%`, left: `${left}%`, top: `${top}%` }}
