@@ -548,7 +548,7 @@ var InquiryMail = (function(exports) {
 					ROWS: rows.filter(({ id }) => id !== "name" && id !== "email").map(emailRow).join("")
 				})).join("")
 			});
-			MailApp.sendEmail(recipient, contact ? "New contact message | ctrl.obsc" : "New Design Commission Inquiry | ctrl.obsc", brief, {
+			MailApp.sendEmail(recipient, contact ? "New Contact Message | ctrl.obsc" : "New Design Commission Inquiry | ctrl.obsc", brief, {
 				htmlBody,
 				inlineImages: { ctrlObscLogo: Utilities.newBlob(Utilities.base64Decode(INQUIRY_EMAIL_LOGO), "image/png", "ctrl-obsc.png") },
 				name: "ctrl.obsc Portfolio",

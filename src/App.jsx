@@ -10,10 +10,21 @@ import Credentials from './pages/Credentials'
 import MainLayout from './components/layout/MainLayout'
 import { Typography } from './components/ui'
 import { pages } from './data/navigation'
+import mascot from './assets/home/mascot.png'
 
 const PosterInquiry = lazy(() => import('./pages/PosterInquiry'))
 
 const implemented = { '/': <Home />, '/about': <About />, '/credentials': <Credentials />, '/services': <Services />, '/works': <Works />, '/contact': <Contact /> }
+
+function InquiryLoading() {
+  return (
+    <div role="status" className="grid min-h-[45svh] place-items-center">
+      <span className="sr-only">Loading project inquiry…</span>
+      <img src={mascot} alt="" width="96" height="96"
+        className="size-24 object-contain motion-safe:animate-[illustration-pulse_1.8s_ease-in-out_infinite]" />
+    </div>
+  )
+}
 
 function NotFound() {
   return (
@@ -33,7 +44,7 @@ export default function App() {
             <Route key={path} path={path} element={implemented[path]} />
           ))}
           <Route path="/start-a-project" element={
-            <Suspense fallback={<p role="status">Loading project inquiry…</p>}>
+            <Suspense fallback={<InquiryLoading />}>
               <PosterInquiry />
             </Suspense>
           } />
