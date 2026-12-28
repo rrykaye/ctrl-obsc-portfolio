@@ -1,5 +1,5 @@
 # ctrl-obsc-portfolio
-Personal graphic design portfolio of Carlo Bascuña.
+Personal Graphic Design Portfolio of Carlo Bascuña.
 
 ## GitHub Pages
 
