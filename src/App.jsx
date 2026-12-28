@@ -1,6 +1,6 @@
-﻿import { HashRouter, Link, Route, Routes } from 'react-router-dom'
+﻿import { HashRouter, Link, matchPath, Route, Routes, useLocation } from 'react-router-dom'
 import About from './pages/About'
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import Contact from './pages/Contact'
 import Home from './pages/Home'
 import Services from './pages/Services'
@@ -10,11 +10,29 @@ import Credentials from './pages/Credentials'
 import MainLayout from './components/layout/MainLayout'
 import { Typography } from './components/ui'
 import { pages } from './data/navigation'
+import { projects } from './data/works'
 import mascot from './assets/home/mascot.png'
 
 const PosterInquiry = lazy(() => import('./pages/PosterInquiry'))
 
 const implemented = { '/': <Home />, '/about': <About />, '/credentials': <Credentials />, '/services': <Services />, '/works': <Works />, '/contact': <Contact /> }
+
+function PageTitle() {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    const page = pages.find(({ path }) => matchPath(path, pathname))
+    const work = matchPath('/works/:slug', pathname)
+    const project = work && projects.find(({ slug, detail }) => detail && slug === work.params.slug)
+    const title = page?.label ?? project?.title ?? (
+      matchPath('/start-a-project', pathname) ? 'Inquire' : 'Page not found'
+    )
+
+    document.title = `ctrl.obsc | ${title}`
+  }, [pathname])
+
+  return null
+}
 
 function InquiryLoading() {
   return (
@@ -38,6 +56,7 @@ function NotFound() {
 export default function App() {
   return (
     <HashRouter>
+      <PageTitle />
       <Routes>
         <Route element={<MainLayout />}>
           {pages.map(({ path }) => (
