@@ -1,0 +1,48 @@
+﻿@theme static {
+  --color-error: #EF4444;
+  --color-error-text: #F87171;
+  --color-error-surface: #2B1518;
+  --color-error-border: #7F1D1D;
+
+  --color-success: #22C55E;
+  --color-success-text: #4ADE80;
+  --color-success-surface: #12261A;
+  --color-success-border: #166534;
+
+  --color-warning: #F97316;
+  --color-warning-text: #FB923C;
+  --color-warning-surface: #2E1E12;
+  --color-warning-border: #9A3412;
+
+  --color-info: #3B82F6;
+  --color-info-text: #60A5FA;
+  --color-info-surface: #142033;
+  --color-info-border: #1E40AF;
+}
+
+@layer components {
+  [data-feedback="error"] {
+    color: var(--color-error-text);
+    --feedback-base: var(--color-error);
+    --feedback-surface: var(--color-error-surface);
+    --feedback-border: var(--color-error-border);
+  }
+  [data-feedback="success"] {
+    color: var(--color-success-text);
+    --feedback-base: var(--color-success);
+    --feedback-surface: var(--color-success-surface);
+    --feedback-border: var(--color-success-border);
+  }
+  [data-feedback="warning"] {
+    color: var(--color-warning-text);
+    --feedback-base: var(--color-warning);
+    --feedback-surface: var(--color-warning-surface);
+    --feedback-border: var(--color-warning-border);
+  }
+  [data-feedback="info"] {
+    color: var(--color-info-text);
+    --feedback-base: var(--color-info);
+    --feedback-surface: var(--color-info-surface);
+    --feedback-border: var(--color-info-border);
+  }
+}

@@ -1,0 +1,8 @@
+﻿node_modules/
+dist/
+*.local
+.env
+.env.*
+
+# Unused local Futura files from the original prototype.
+/assets/fonts/*.ttf

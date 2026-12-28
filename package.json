@@ -1,0 +1,35 @@
+{
+  "name": "ctrl-obsc-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint src server vite.config.js eslint.config.js",
+    "prepare:inquiry-email": "node server/buildGoogleInquiry.js"
+  },
+  "dependencies": {
+    "@radix-ui/react-select": "^2.5.1",
+    "@react-email/html": "0.0.12",
+    "@react-email/preview": "0.0.14",
+    "@react-email/text": "0.1.6",
+    "@solar-icons/react": "^2.8.0",
+    "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.4"
+  }
+}

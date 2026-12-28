@@ -1,0 +1,28 @@
+﻿.linked {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Keep independent controls above the card's full-area navigation link. */
+.linked > :not(.destination) :is(a, button, input, select, textarea, summary, [tabindex]),
+.linked > :is(button, a:not(.destination)) {
+  position: relative;
+  z-index: 20;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .linked {
+    transition: translate var(--motion-fast) var(--ease-standard),
+      scale var(--motion-fast) var(--ease-standard);
+  }
+
+  @media (hover: hover) {
+    .linked:has(> .destination:hover) {
+      translate: 0 var(--motion-lift);
+    }
+  }
+
+  .linked:has(> .destination:active) {
+    scale: var(--motion-press);
+  }
+}

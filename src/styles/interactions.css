@@ -1,0 +1,82 @@
+﻿@theme static {
+  --spacing-icon-xs: 0.75rem;
+  --spacing-icon-sm: 1rem;
+  --spacing-icon-md: 1.25rem;
+  --spacing-icon-lg: 1.5rem;
+  --spacing-icon-xl: 2rem;
+  --spacing-icon-2xl: 3rem;
+  --icon-stroke: 1.75;
+  --spacing-target: 2.75rem;
+
+  --color-action: var(--color-brand-primary);
+  --color-action-hover: #8520AE;
+  --color-action-pressed: #570974;
+  --color-action-selected: var(--color-stroke-active);
+  --color-action-focus: var(--color-stroke-focus);
+  --color-action-disabled: #292929;
+  --color-action-muted: #777777;
+}
+
+@layer base {
+  /* Lucide is for interface controls only. Keep original artwork separate. */
+  .lucide {
+    width: var(--spacing-icon-lg);
+    height: var(--spacing-icon-lg);
+    stroke-width: var(--icon-stroke);
+    flex-shrink: 0;
+  }
+
+  :where(a[href], button, summary, input, select, textarea, [role="option"]) {
+    transition-property: color, background-color, border-color, box-shadow, filter, translate, scale, text-decoration-color;
+    transition-duration: var(--motion-fast);
+    transition-timing-function: var(--ease-standard);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :where(a[href]:not(.interactive, [aria-disabled="true"])):hover {
+      color: var(--color-action-focus);
+    }
+
+    :where(button:enabled:not([aria-busy="true"]), summary):hover {
+      filter: brightness(1.12);
+    }
+  }
+}
+
+@layer components {
+  .interactive {
+    min-width: var(--spacing-target);
+    min-height: var(--spacing-target);
+    transition-property: color, background-color, border-color, box-shadow, filter, translate, scale;
+    transition-duration: var(--motion-fast);
+    transition-timing-function: var(--ease-standard);
+  }
+
+  .action-primary {
+    background-color: var(--color-action);
+  }
+
+  @media (hover: hover) {
+    .action-primary:enabled:hover {
+      background-color: var(--color-action-hover);
+    }
+  }
+
+  .action-primary:enabled:active {
+    background-color: var(--color-action-pressed);
+  }
+
+  .interactive:is(:disabled, [aria-busy="true"]) {
+    cursor: not-allowed;
+    background: var(--color-action-disabled);
+    color: var(--color-action-muted);
+  }
+
+  .interactive[aria-busy="true"] {
+    cursor: progress;
+  }
+
+  .interactive[aria-pressed="true"] {
+    border-color: var(--color-action-selected);
+  }
+}

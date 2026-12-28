@@ -1,0 +1,104 @@
+﻿@theme static {
+  --motion-instant: 0ms;
+  --motion-fast: 150ms;
+  --motion-normal: 250ms;
+  --motion-moderate: 350ms;
+  --motion-slow: 500ms;
+  --motion-reveal: 600ms;
+  --ease-standard: ease;
+  --ease-entrance: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: ease-in;
+  --motion-lift: -4px;
+  --motion-enter: 16px;
+  --motion-press: 0.98;
+}
+
+@layer components {
+  @media (hover: hover) {
+    .glow-hover:enabled:hover {
+      box-shadow: var(--shadow-brand-glow);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) {
+      .lift-hover:enabled:hover {
+        translate: 0 var(--motion-lift);
+      }
+    }
+
+    .scale-press:enabled:active {
+      scale: var(--motion-press);
+    }
+
+    :where(a[href]:not(.interactive, [aria-disabled="true"]), button:enabled:not([aria-busy="true"]), summary):active {
+      scale: var(--motion-press);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .interactive,
+    :where(a[href], button, summary, input, select, textarea, [role="option"]) {
+      transition-duration: var(--motion-instant);
+    }
+  }
+}
+@keyframes validation-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .validation-shake {
+    animation: validation-shake var(--motion-moderate) var(--ease-standard) 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-entrance {
+    animation: page-entrance var(--motion-reveal) var(--ease-entrance);
+  }
+
+  .opening-panel:not([hidden]),
+  details[open] > :not(summary) {
+    transform-origin: top center;
+    animation: panel-entrance var(--motion-normal) var(--ease-entrance);
+  }
+
+  [data-reveal-on-view][data-in-view] {
+    animation: section-entrance var(--motion-reveal) var(--ease-entrance) var(--reveal-delay, 0ms) backwards;
+  }
+
+  .illustration-bob[data-in-view] {
+    animation: illustration-bob 1.8s ease-in-out 2;
+  }
+
+  .illustration-pulse[data-in-view] {
+    animation: illustration-pulse 2s ease-in-out 2;
+  }
+
+  @keyframes illustration-bob {
+    50% { translate: 0 -.45rem; }
+  }
+
+  @keyframes illustration-pulse {
+    50% { opacity: .45; }
+  }
+
+  @keyframes page-entrance {
+    from { opacity: .25; translate: 0 var(--motion-enter); }
+    65% { opacity: 1; }
+    to { opacity: 1; }
+  }
+
+  @keyframes section-entrance {
+    from { opacity: .45; translate: var(--reveal-x, 0px) var(--reveal-y, 12px); }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @keyframes panel-entrance {
+    from { opacity: 0; translate: 0 -8px; scale: .985; }
+    to { opacity: 1; translate: 0 0; scale: 1; }
+  }
+}

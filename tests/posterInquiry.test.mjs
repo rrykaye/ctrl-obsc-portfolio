@@ -1,0 +1,112 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { categories, custom, designerLed, steps, visibleFields, visibleSteps, toggleChoice, updateAnswers, validate, prepareLocalBrief } from '../src/data/posterInquiry.js'
+
+test('each category contains its own questions and exports only the current answers', async () => {
+  let answers = {}
+  for (const [category, labels] of Object.entries(categories)) {
+    answers = updateAnswers(answers, 'category', category)
+    const fields = visibleSteps(answers).filter(s => s.stage === 2).flatMap(s => visibleFields(s, answers))
+    assert.deepEqual(fields.slice(1).map(f => f.label), labels)
+    answers = updateAnswers(answers, fields[1].id, 'Only for ' + category)
+    const brief = await (await prepareLocalBrief(answers)).text()
+    for (const other of Object.keys(categories)) assert.equal(brief.includes('Only for ' + other + '\n'), other === category)
+  }
+})
+
+test('changing the approach drops its text, reference files and acknowledgment', () => {
+  let a = { start:custom, assetDrive:'https://drive.google.com/drive/folders/example', purpose:'Personal gift', ack:true, format:'A3', name:'Client' }
+  a = updateAnswers(a, 'start', designerLed)
+  assert.deepEqual(a, {start:designerLed,name:'Client'})
+  assert.deepEqual(visibleSteps(a).map(s=>s.stage), [0,0,0,6,7,7])
+  a = updateAnswers(a, 'quickBrief', 'My poster details')
+  assert.deepEqual(updateAnswers(a,'start',custom), {start:custom,name:'Client'})
+})
+
+test('dependent dimensions, platform details, sponsor and contact answers are pruned', () => {
+  const pairs = [
+    [{format:'Custom dimensions',width:'10',height:'12',unit:'Pixels'},'format','A4'],
+    [{platforms:['Other'],otherPlatform:'Flyer'},'platforms',['Instagram']],
+    [{elements:['Sponsors'],sponsorCount:'2',sponsorFilesAvailable:'Yes'},'elements',['Main subject']],
+    [{preferred:'Instagram',instagram:'someone'},'preferred','Email'],
+    [{materials:['Logos'],start:custom,assetDrive:'https://drive.google.com/drive/folders/example'},"materials",["I don't have assets yet."]],
+  ]
+  for (const [input, id, value] of pairs) {
+    const expected = { [id]:value }
+    if (input.start) expected.start=input.start
+    assert.deepEqual(updateAnswers(input,id,value), expected)
+  }
+})
+
+test('exclusive decisions work in both directions', () => {
+  const exclusive = 'Let the designer decide'
+  assert.deepEqual(toggleChoice(['Editorial'],exclusive,exclusive),[exclusive])
+  assert.deepEqual(toggleChoice([exclusive],'Cinematic',exclusive),['Cinematic'])
+  assert.deepEqual(toggleChoice(['Cinematic'],'Cinematic',exclusive),[])
+})
+
+test('commission selection puts battle rap first and routes other work away from poster questions', async () => {
+  assert.equal(steps[0].fields[0].options[0], 'Battle Rap Poster')
+  let answers = updateAnswers({ start: custom }, 'commission', 'Battle Rap Poster')
+  assert.equal(answers.category, 'Battle Rap Poster')
+  assert.ok(visibleSteps(answers).some(step => step.fields.some(f => f.id === 'battleVenue') && step.fields.some(f => f.id === 'battleGates')))
+  assert.ok(!visibleSteps(answers).some(step => step.fields.some(field => field.id === 'category')))
+  answers = updateAnswers(answers, 'battleLeague', 'Sample League')
+  for (const commission of ['Brand Identity', 'Illustrations', 'Social Media Design', 'Publication Design', 'Other Commission']) {
+    const next = updateAnswers(answers, 'commission', commission)
+    const flow = visibleSteps(next)
+    assert.ok(flow.some(step => step.title === commission + ' details'))
+    assert.ok(!flow.some(step => step.stage === 1 || step.stage === 4))
+    assert.doesNotMatch(await (await prepareLocalBrief(next)).text(), /Sample League/)
+  }
+  answers = updateAnswers(answers, 'commission', 'Other Poster Design')
+  assert.ok(visibleSteps(answers).some(step => step.fields.some(field => field.id === 'category')))
+})
+
+test('related answers share a screen without exposing irrelevant follow-ups', () => {
+  const answers = { commission: 'Battle Rap Poster', category: 'Battle Rap Poster', start: custom }
+  const flow = visibleSteps(answers)
+  assert.equal(flow.length, 13)
+  assert.ok(!flow.some(step => step.stage === 4))
+  const eventFields = flow.filter(step => step.stage === 2).flatMap(step => visibleFields(step, answers))
+  assert.equal(eventFields.length, 9)
+  assert.deepEqual(eventFields.filter(field => !validate(field, '')).map(field => field.id), ['battleNotes'])
+  assert.deepEqual(updateAnswers({ ...answers, elements: ['Sponsors'], sponsorCount: '2' }, 'battleMatchups', 'Sample match'),
+    { ...answers, battleMatchups: 'Sample match' })
+  const format = flow.find(step => step.stage === 1)
+  assert.ok(!visibleFields(format, answers).some(f => f.id === 'width'))
+  assert.deepEqual(visibleFields(format, { ...answers, format: 'Custom dimensions' }).map(f => f.id), ['format', 'width', 'height', 'unit', 'platforms'])
+  const otherPoster = { ...answers, commission: 'Other Poster Design', category: 'Event Poster' }
+  const content = visibleSteps(otherPoster).find(step => step.fields.some(f => f.id === 'sponsorCount'))
+  assert.deepEqual(visibleFields(content, { ...otherPoster, elements: ['Sponsors', 'Headlines'] }).map(f => f.id),
+    ['content/Headlines', 'content/Sponsors', 'sponsorCount', 'sponsorFilesAvailable', 'instructions'])
+  const contact = flow.find(step => step.fields.some(f => f.id === 'name'))
+  const assets = flow.find(step => step.stage === 5)
+  assert.deepEqual(visibleFields(assets, answers).map(f => f.id), ['materials', 'assetDrive', 'links'])
+  assert.ok(visibleFields(assets, answers).every(f => !validate(f, '')))
+  const available = visibleFields(assets, { ...answers, materials: ['Portrait photographs'] })
+  const drive = available.find(f => f.id === 'assetDrive')
+  assert.ok(validate(drive, ''))
+  assert.ok(validate(drive, 'https://example.org/images'))
+  assert.equal(validate(drive, 'https://drive.google.com/drive/folders/example'), '')
+  assert.equal(validate(available.find(f => f.id === 'links'), ''), '')
+  assert.ok(!visibleFields(assets, { ...answers, materials: ["I don't have assets yet."] }).some(f => f.id === 'assetDrive'))
+  assert.ok(visibleFields(contact, { ...answers, preferred: 'Instagram' }).some(f => f.id === 'instagram'))
+  assert.ok(!visibleFields(contact, { ...answers, preferred: 'Instagram' }).some(f => f.id === 'facebook'))
+})
+
+test('invalid dimensions, count, contact details, URLs and acknowledgment block progression', () => {
+  const fields = steps.flatMap(s=>s.fields)
+  for (const [id,bad,good] of [
+    ['width','0','0.5'],['height','-3','12'],['sponsorCount','3.4','3'],['email','x','x@example.org'],
+    ['links','ftp://example.org','https://example.org'],['facebook','example.org','https://example.org/user'],
+    ['instagram','user name','@user'],['ack',false,true],['platforms',[],['Instagram']],
+    ['quickDrive','https://example.org/file','https://drive.google.com/file/d/example/view'],
+    ['assetDrive','https://drive.google.com.example.org/file','https://drive.google.com/drive/folders/example'],
+    ['battleSponsors','https://example.org/file','https://drive.google.com/drive/folders/example'],
+  ]) {
+    const field = fields.find(f=>f.id===id)
+    assert.ok(validate(field,bad),id)
+    assert.equal(validate(field,good),'',id)
+  }
+})

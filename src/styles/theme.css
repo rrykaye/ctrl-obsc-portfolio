@@ -1,0 +1,45 @@
+﻿@theme static {
+  --color-*: initial;
+  --color-brand-primary: #700C96;
+  --color-background: #000000;
+  --color-surface-start: #202020;
+  --color-surface-end: #141414;
+  --color-copy: #FAF9F6;
+  --color-copy-soft: #DED7E2;
+  --color-copy-muted: #625B68;
+  --organization-blue: #5DE0E6, #004AAD;
+  --organization-pink: #E894FF, #FF6A92;
+  --surface-angle: 135deg;
+  --background-image-card: linear-gradient(
+    var(--surface-angle), var(--color-surface-start), var(--color-surface-end)
+  );
+
+  --font-sans: "Glacial Indifference", "Century Gothic", sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --text-display: 4rem;
+  --text-display--line-height: 4.5rem;
+  --text-h1: 3rem;
+  --text-h1--line-height: 3.5rem;
+  --text-h2: 2.5rem;
+  --text-h2--line-height: 3rem;
+  --text-h3: 2rem;
+  --text-h3--line-height: 2.5rem;
+  --text-h4: 1.5rem;
+  --text-h4--line-height: 2rem;
+  --text-h5: 1.25rem;
+  --text-h5--line-height: 1.75rem;
+  --text-h6: 1.125rem;
+  --text-h6--line-height: 1.5rem;
+  --text-body-large: 1.125rem;
+  --text-body-large--line-height: 1.75rem;
+  --text-body-default: 1rem;
+  --text-body-default--line-height: 1.5rem;
+  --text-body-small: 0.875rem;
+  --text-body-small--line-height: 1.25rem;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+}

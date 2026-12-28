@@ -1,0 +1,55 @@
+.shell {
+  position: relative;
+  isolation: isolate;
+}
+
+.artwork {
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * var(--spacing-page-gutter));
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.artwork img {
+  position: absolute;
+  height: auto;
+}
+
+.leftCoil,
+.rightCoil { display: none; }
+
+@media (min-width: 64rem) {
+  .mascot {
+    inset: auto auto calc(3px - 5 * var(--spacing)) .25rem;
+    width: 100%;
+    height: auto;
+  }
+
+  .leftCoil,
+  .rightCoil {
+    display: block;
+    width: clamp(26rem, 43vw, 48rem);
+    opacity: .72;
+  }
+
+  .leftCoil {
+    inset-block-start: -3rem;
+    inset-inline-start: -5rem;
+  }
+
+  .rightCoil {
+    inset-block-end: -5rem;
+    inset-inline-end: -5rem;
+    scale: -1 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.leftCoil, .rightCoil, .mascot) { animation: artwork-pulse 1.4s ease-in-out infinite; }
+}
+
+@keyframes artwork-pulse {
+  50% { opacity: .5; }
+}

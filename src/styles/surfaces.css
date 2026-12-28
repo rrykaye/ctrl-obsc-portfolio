@@ -1,0 +1,44 @@
+﻿@theme static {
+  --radius-obsc-xs: 0.25rem;
+  --radius-obsc-sm: 0.5rem;
+  --radius-obsc-md: 0.75rem;
+  --radius-obsc-lg: 1rem;
+  --radius-obsc-xl: 1.25rem;
+  --radius-obsc-2xl: 1.5rem;
+  --radius-obsc-3xl: 2rem;
+  --radius-obsc-full: 9999px;
+
+  --radius-button: var(--radius-obsc-md);
+  --radius-tag: var(--radius-obsc-full);
+  --radius-social: var(--radius-obsc-full);
+  --radius-thumbnail: var(--radius-obsc-lg);
+  --radius-profile: var(--radius-obsc-xl);
+  --radius-bento: var(--radius-obsc-3xl);
+  --radius-container: var(--radius-obsc-3xl);
+
+  --color-stroke-transparent: transparent;
+  --color-stroke-subtle: #2A2A2A;
+  --color-stroke-default: #404040;
+  --color-stroke-hover: #575757;
+  --color-stroke-active: var(--color-brand-primary);
+  --color-stroke-focus: #BA77D4;
+
+  --stroke-none: 0px;
+  --stroke-default: 1px;
+  --stroke-emphasis: 2px;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+
+  --shadow-obsc-none: none;
+  --shadow-obsc-sm: 0 2px 8px rgba(0, 0, 0, 0.20);
+  --shadow-obsc-md: 0 4px 16px rgba(0, 0, 0, 0.25);
+  --shadow-obsc-lg: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --shadow-brand-glow: 0 0 20px rgba(112, 12, 150, 0.25);
+}
+
+@layer base {
+  :focus-visible {
+    outline: var(--focus-width) solid var(--color-stroke-focus);
+    outline-offset: var(--focus-offset);
+  }
+}

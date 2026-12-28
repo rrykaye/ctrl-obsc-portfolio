@@ -1,0 +1,76 @@
+﻿@reference "../../styles/index.css";
+
+@layer components {
+  .control {
+    @apply block w-full min-w-0 rounded-obsc-md border-(length:--stroke-default) border-stroke-default bg-surface-start px-3 text-body-default;
+    transition: border-color var(--motion-fast) var(--ease-standard);
+  }
+
+  .control::placeholder, .control[data-placeholder] > span:first-child {
+    color: currentColor;
+    opacity: 0.7;
+  }
+
+  @media (hover: hover) {
+    .control:where(:enabled:hover) {
+      border-color: var(--color-stroke-hover);
+    }
+  }
+
+  .control[readonly] {
+    background: var(--color-surface-end);
+    border-style: dashed;
+  }
+
+  .control:focus-visible {
+    border-color: var(--color-stroke-focus);
+  }
+
+  /* Keep the keyboard outline separate from the validation border. */
+  .control[data-tone="success"] { border-color: var(--color-success); }
+  .control[data-tone="info"] { border-color: var(--color-info); }
+  .control[data-tone="warning"] { border-color: var(--color-warning); }
+  .control[data-tone="error"], .control[aria-invalid="true"] { border-color: var(--color-error); }
+
+  .control:disabled {
+    background: var(--color-action-disabled);
+    border-color: var(--color-stroke-default);
+    color: color-mix(in srgb, var(--color-action-muted), white 25%);
+    cursor: not-allowed;
+  }
+
+  .option { cursor: pointer; }
+
+  .option[data-disabled] {
+    color: color-mix(in srgb, var(--color-action-muted), white 15%);
+    cursor: not-allowed;
+  }
+
+  .panel {
+    width: var(--radix-select-trigger-width);
+    min-width: min(5rem, var(--radix-select-content-available-width));
+    max-width: var(--radix-select-content-available-width);
+    max-height: min(18rem, var(--radix-select-content-available-height));
+    transform-origin: var(--radix-select-content-transform-origin);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .panel[data-state="open"] { animation: openPanel var(--motion-normal) var(--ease-entrance); }
+    .panel[data-state="closed"] { animation: closePanel var(--motion-fast) var(--ease-exit); }
+    .chevron { transition: rotate var(--motion-fast) var(--ease-standard); }
+  }
+
+  .control[data-state="open"] .chevron { rotate: 180deg; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .control { transition-duration: var(--motion-instant); }
+  }
+}
+
+@keyframes openPanel {
+  from { opacity: 0; translate: 0 -4px; scale: 0.97; }
+}
+
+@keyframes closePanel {
+  to { opacity: 0; translate: 0 -3px; scale: 0.97; }
+}

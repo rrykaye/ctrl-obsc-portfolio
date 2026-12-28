@@ -1,0 +1,25 @@
+﻿@import "tailwindcss";
+@import "./fonts.css";
+@import "./theme.css";
+@import "./layout.css";
+@import "./surfaces.css";
+@import "./interactions.css";
+@import "./feedback.css";
+@import "./motion.css";
+
+@layer base {
+  body {
+    @apply bg-background font-sans text-body-default font-regular;
+    color-scheme: dark;
+    color: var(--color-copy);
+    caret-color: transparent;
+  }
+
+  :where(input:not([readonly]), textarea:not([readonly]), [contenteditable]:not([contenteditable="false"])) {
+    caret-color: currentColor;
+  }
+}
+
+@media (forced-colors: active) {
+  body { color: CanvasText; }
+}

@@ -1,0 +1,50 @@
+﻿@theme static {
+  --container-page: 90rem;
+  --spacing-page-gutter: --spacing(5);
+  --spacing-section-gap: --spacing(8);
+  --spacing-grid-gap: --spacing(3);
+  --spacing-card-padding: --spacing(4);
+  --spacing-content-gap: --spacing(3);
+}
+
+@layer base {
+  /* Canva's desktop artboard scales its artwork, type and gutters together. */
+  @media (min-width: 80rem) {
+    :root:has(#main-content) {
+      font-size: clamp(100%, calc(.25rem + .96vw), 150%);
+    }
+  }
+
+  :root {
+    @variant md {
+      --spacing-page-gutter: --spacing(8);
+      --spacing-section-gap: --spacing(12);
+      --spacing-grid-gap: --spacing(4);
+      --spacing-card-padding: --spacing(5);
+    }
+
+    @variant lg {
+      --spacing-page-gutter: --spacing(16);
+      --spacing-section-gap: --spacing(16);
+      --spacing-grid-gap: --spacing(5);
+      --spacing-card-padding: --spacing(6);
+      --spacing-content-gap: --spacing(4);
+    }
+  }
+}
+
+@layer components {
+  .page-container {
+    @apply mx-auto max-w-page;
+    width: calc(100% - 2 * var(--spacing-page-gutter));
+  }
+
+  .bento-grid {
+    @apply grid grid-cols-1 gap-grid-gap md:grid-cols-2 lg:grid-cols-4;
+  }
+
+  .bento-grid > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
