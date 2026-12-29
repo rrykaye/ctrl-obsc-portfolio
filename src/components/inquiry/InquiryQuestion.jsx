@@ -76,8 +76,8 @@ export default function InquiryQuestion({ field, value, change, reuse, error, at
             </span>}
             <span className={'min-w-0 flex-1 wrap-anywhere' + (contactOptions || featuredService ? ' flex flex-wrap items-center gap-x-2 gap-y-1' : '')}>
               <span className={field.ratios ? 'inline' : 'inline-flex items-center gap-1.5'}>
-                {id === 'style' && option === 'FlipTop Style' && <Star aria-hidden="true" size={16} className="shrink-0 fill-current text-action-focus" />}
                 {option}
+                {id === 'style' && option === 'FlipTop Style' && <Star aria-hidden="true" size={16} className="shrink-0 fill-current text-action-focus" />}
               </span>
               {contactOptions && option === 'Email' && (
                 <InquiryHighlight>Recommended</InquiryHighlight>
