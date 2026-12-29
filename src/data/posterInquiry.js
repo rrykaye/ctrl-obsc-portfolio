@@ -29,13 +29,19 @@ const commissionDetails = {
 const isPoster = a => !a.commission || [battleRap, otherPoster].includes(a.commission)
 const battleFields = [
   field('battleLeague', 'League Name & Organizer', 'text', { required: true, helperText: 'Enter the battle rap league and, if applicable, the organizer’s name.' }),
-  field('battleMatchups', 'Featured Battles', 'tags', { required: true, helperText: 'Add each battle with Enter or a comma, most important first. Each matchup gets its own row.' }),
+  field('battleMatchups', 'Featured Battles', 'tags', { required: true, helperText: 'Add the main event first. Press Enter or type a comma after each matchup.' }),
+  field('battleTournamentName', 'Tournament name', 'text', {
+    required: true,
+    when: answers => isMatchupAnswer(answers.battleMatchups) && answers.battleMatchups.matchups.some(matchup => matchup.tournament),
+    placeholder: 'Isa Buhay 2027',
+  }),
   field('battleTitle', 'Event Title', 'text', { required: true, helperText: 'Enter the official event title.' }),
   notes('battleVenue', 'Event Venue', { required: true, helperText: 'Include the complete venue name and address.' }),
+  field('battleDate', 'Event Date', 'date', { required: true }),
   field('battleGates', 'Gates Open', 'time', { required: true }),
   field('battleStarts', 'Event Starts', 'time', { required: true }),
   field('battleTickets', 'Ticket Pricing', 'text', { required: true, helperText: 'Enter presale and walk-in prices separated by a comma. The peso sign is added automatically.' }),
-  field('battleSponsors', 'Sponsors & Partner Logos', 'url', { required: true, drive: true, helperText: 'Share a Google Drive link to the logos. Enable viewing and downloading for recipients.' }),
+  field('battleSponsors', 'Sponsors & Partner Logos', 'url', { drive: true, helperText: 'If you have sponsor or partner logos, share a Google Drive link. Enable viewing and downloading for recipients.' }),
   notes('battleNotes', 'Additional Notes & Instructions', { helperText: 'Include special requests, required elements, or other important poster details.' }),
 ]
 export const noAssets = "I don't have assets yet."
@@ -44,7 +50,7 @@ export const categories = {
   'Event Poster': ['Event name', 'Event date', 'Venue', 'Event schedule', 'Organizer', 'Ticket information', 'Important announcements'],
   'Promotional Poster': ['Product or service', 'Promotional offer', 'Main selling point', 'Call to action', 'Target audience'],
   'Gaming / Esports Poster': ['Game title', 'Featured characters', 'Player or team names', 'Preferred skins or character appearances', 'Tournament or event information'],
-  [battleRap]: battleFields.map(f => f.label),
+  [battleRap]: battleFields.filter(f => !f.when).map(f => f.label),
   'Personal / Portrait Poster': ['Main subject', 'Occasion or purpose', 'Preferred visual treatment', 'Required text'],
   // Proposed branch copy for Carlo's review.
   'Product Advertisement': ['Product name', 'Product description', 'Key product features', 'Target audience', 'Promotional message', 'Required call to action', 'Available product photographs'],
@@ -72,10 +78,10 @@ const step = (stage, title, fields, extra = {}) => ({ stage, title, fields, ...e
 const hasMaterials = a => !a.materials?.includes(noAssets)
 const categorySteps = Object.entries(categories).flatMap(([category, labels]) =>
   category === battleRap ? [
-    step(2, 'Battle Rap Poster details', battleFields.slice(0, 3), {
+    step(2, 'Battle Rap Poster details', battleFields.slice(0, 4), {
       when: when('category', category), intro: 'Share the event name, league, and matchups you want featured.',
     }),
-    step(2, 'Venue, schedule, tickets and sponsors', battleFields.slice(3), {
+    step(2, 'Venue, schedule, tickets and sponsors', battleFields.slice(4), {
       when: when('category', category), intro: 'Add the venue, times, ticket prices, and a sharing link for sponsor and partner logos.',
     }),
   ] : [step(2, category + ' details',
@@ -188,13 +194,31 @@ export function toggleChoice(selected,option,exclusive) {
 const webLink = s => { try { return ['https:','http:'].includes(new URL(s).protocol) } catch { return false } }
 export const isDriveLink = value => /^https?:\/\/(?:drive|docs)\.google\.com(?:[/?#][^\s]*)?$/i.test(value)
 export const splitMatchups = value => value.split(/[,\r\n]+/).map(entry => entry.trim()).filter(Boolean)
+export const isMatchupAnswer = value => Boolean(value && typeof value.draft === 'string' &&
+  Array.isArray(value.matchups) && value.matchups.every(matchup => matchup &&
+    typeof matchup.name === 'string' && matchup.name.trim() && typeof matchup.tournament === 'boolean'))
+
+function matchupLines(value) {
+  if (typeof value === 'string') return splitMatchups(value)
+  if (!isMatchupAnswer(value)) return []
+  return [
+    ...value.matchups.map(({ name, tournament }) => tournament ? `${name} (Tournament)` : name),
+    ...splitMatchups(value.draft),
+  ]
+}
 export const formatTicketPrices = value => value.replace(
   /(^|[^\p{L}\p{N}₱])(?:₱\s*|(?:PHP|P)\s*)?(\d+(?:,\d{3})*(?:\.\d+)?)(?![\p{L}\p{N}])/giu,
   '$1₱$2',
 )
 export function validate(f,v) {
-  if (f.type === 'tags') v = splitMatchups(v ?? '').join('\n')
+  if (f.type === 'tags') v = matchupLines(v).join('\n')
   if (!v || !String(v).trim()) return f.required ? 'Please complete this question.' : ''
+  if (f.type === 'date') {
+    const date = new Date(`${v}T00:00:00Z`)
+    if (!/^(?!0000)\d{4}-\d{2}-\d{2}$/.test(v) || !Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== v) {
+      return 'Enter a valid date.'
+    }
+  }
   if (f.type === 'number' && (!(Number.isFinite(+v) && +v > 0) || (f.integer && !Number.isInteger(+v)))) return f.integer ? 'Enter a positive whole number.' : 'Enter a dimension greater than zero.'
   if (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'Enter a valid email address.'
   if (f.type === 'url' && !webLink(v)) return 'Enter a complete http:// or https:// link.'
@@ -208,7 +232,7 @@ export function briefSections(answers) {
     title:step.title,step,rows:visibleFields(step,answers).flatMap(f=>{
       let v=answers[f.id]
       if (!v || !String(v).trim()) return []
-      if (f.type === 'tags') v = splitMatchups(v).join('\n')
+      if (f.type === 'tags') v = matchupLines(v).join('\n')
       if (f.id === 'battleTickets') v = formatTicketPrices(v)
       if (!v) return []
       return [{

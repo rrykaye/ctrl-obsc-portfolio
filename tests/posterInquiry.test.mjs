@@ -48,12 +48,43 @@ test('exclusive decisions work in both directions', () => {
 
 test('battle matchups and prices keep their order and formatting in the brief', () => {
   const answers = { commission: 'Battle Rap Poster', category: 'Battle Rap Poster', start: custom,
-    battleMatchups: 'Maxy Presko vs. Si7ick, Keyaru vs. Threb\n',
+    battleDate: '2027-02-12', battleMatchups: 'Maxy Presko vs. Si7ick, Keyaru vs. Threb\n',
     battleTickets: '250 presale, P350 walk-in, ₱1,200.50 VIP' }
   const rows = briefSections(answers).flatMap(section => section.rows)
   assert.equal(rows.find(row => row.id === 'battleMatchups').value, 'Maxy Presko vs. Si7ick\nKeyaru vs. Threb')
+  assert.equal(rows.find(row => row.id === 'battleDate').value, '2027-02-12')
   assert.equal(rows.find(row => row.id === 'battleTickets').value, '₱250 presale, ₱350 walk-in, ₱1,200.50 VIP')
   assert.ok(validate(steps.flatMap(step => step.fields).find(field => field.id === 'battleMatchups'), ',\n'))
+})
+
+test('Tournament is included only for flagged matchups in their original order', () => {
+  const answers = { commission: 'Battle Rap Poster', category: 'Battle Rap Poster', start: custom }
+  const value = {
+    matchups: [{ name: 'Loonie vs. Mhot', tournament: false }, { name: 'Keyaru vs. Threb', tournament: true }],
+    draft: 'Another battle',
+  }
+  const next = updateAnswers(answers, 'battleMatchups', value)
+  const row = briefSections(next).flatMap(section => section.rows).find(row => row.id === 'battleMatchups')
+  assert.equal(row.value, 'Loonie vs. Mhot\nKeyaru vs. Threb (Tournament)\nAnother battle')
+  const field = steps.flatMap(step => step.fields).find(field => field.id === 'battleMatchups')
+  assert.equal(validate(field, value), '')
+  assert.ok(validate(field, { matchups: [], draft: '' }))
+})
+
+test('one shared tournament name is required when any matchup is flagged', () => {
+  const base = { commission: 'Battle Rap Poster', category: 'Battle Rap Poster', start: custom }
+  const matchups = [{ name: 'A vs. B', tournament: true }, { name: 'C vs. D', tournament: true }]
+  const answers = { ...base, battleMatchups: { matchups, draft: '' }, battleTournamentName: 'Isa Buhay 2027' }
+  const details = visibleSteps(answers).find(step => step.fields.some(field => field.id === 'battleMatchups'))
+  const shown = visibleFields(details, answers)
+  assert.deepEqual(shown.map(field => field.id), ['battleLeague', 'battleMatchups', 'battleTournamentName', 'battleTitle'])
+  assert.ok(validate(shown[2], ''))
+  assert.equal(briefSections(answers).flatMap(section => section.rows).find(row => row.id === 'battleTournamentName').value, 'Isa Buhay 2027')
+  const oneOn = updateAnswers(answers, 'battleMatchups', { matchups: [{ ...matchups[0], tournament: false }, matchups[1]], draft: '' })
+  assert.equal(oneOn.battleTournamentName, 'Isa Buhay 2027')
+  const allOff = updateAnswers(answers, 'battleMatchups', { matchups: matchups.map(matchup => ({ ...matchup, tournament: false })), draft: '' })
+  assert.equal(allOff.battleTournamentName, undefined)
+  assert.ok(!visibleFields(details, allOff).some(field => field.id === 'battleTournamentName'))
 })
 
 test('custom theme is required only when none of the styles fits', () => {
@@ -93,8 +124,9 @@ test('related answers share a screen without exposing irrelevant follow-ups', ()
   assert.equal(flow.length, 13)
   assert.ok(!flow.some(step => step.stage === 4))
   const eventFields = flow.filter(step => step.stage === 2).flatMap(step => visibleFields(step, answers))
-  assert.equal(eventFields.length, 9)
-  assert.deepEqual(eventFields.filter(field => !validate(field, '')).map(field => field.id), ['battleNotes'])
+  assert.equal(eventFields.length, 10)
+  assert.deepEqual(eventFields.slice(3, 7).map(field => field.id), ['battleVenue', 'battleDate', 'battleGates', 'battleStarts'])
+  assert.deepEqual(eventFields.filter(field => !validate(field, '')).map(field => field.id), ['battleSponsors', 'battleNotes'])
   assert.deepEqual(updateAnswers({ ...answers, elements: ['Sponsors'], sponsorCount: '2' }, 'battleMatchups', 'Sample match'),
     { ...answers, battleMatchups: 'Sample match' })
   const format = flow.find(step => step.stage === 1)
@@ -128,6 +160,7 @@ test('invalid dimensions, count, contact details, URLs and acknowledgment block 
     ['quickDrive','https://example.org/file','https://drive.google.com/file/d/example/view'],
     ['assetDrive','https://drive.google.com.example.org/file','https://drive.google.com/drive/folders/example'],
     ['battleSponsors','https://example.org/file','https://drive.google.com/drive/folders/example'],
+    ['battleDate','2027-02-29','2028-02-29'],
   ]) {
     const field = fields.find(f=>f.id===id)
     assert.ok(validate(field,bad),id)

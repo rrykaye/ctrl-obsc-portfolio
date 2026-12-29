@@ -30,7 +30,7 @@ export default function InquiryTooltip({ label, id, children }) {
         if (event.pointerType === 'mouse' && !anchor.current?.contains(document.activeElement)) setOpen(false)
       }}>
       <button type="button" aria-label={'Help for ' + label} aria-describedby={tooltipId}
-        className="grid size-11 min-h-11! shrink-0 cursor-pointer place-items-center rounded-full text-[#bdbdbd] hover:text-[#eeeeee] pointer-fine:size-8 pointer-fine:min-h-8!"
+        className="grid size-11 min-h-11! shrink-0 cursor-pointer place-items-center rounded-full text-info-text hover:bg-info-surface pointer-fine:size-8 pointer-fine:min-h-8!"
         onFocus={event => { if (event.currentTarget.matches(':focus-visible')) setOpen(true) }}
         onBlur={() => setOpen(false)}
         onClick={event => {

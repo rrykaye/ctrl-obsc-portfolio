@@ -95,8 +95,7 @@ function TimeChoices({ value, select }) {
   </>
 }
 
-export default function InquiryDateTimePicker({ kind, label, value, onSelect }) {
-  const [open, setOpen] = useState(false)
+export default function InquiryDateTimePicker({ kind, label, value, onSelect, inputRef, open, setOpen }) {
   const anchor = useRef(null)
   const trigger = useRef(null)
   const popup = useId()
@@ -108,19 +107,18 @@ export default function InquiryDateTimePicker({ kind, label, value, onSelect }) 
   useEffect(() => {
     if (!open) return
     const dismiss = event => {
-      if (!anchor.current?.contains(event.target)) setOpen(false)
+      if (!anchor.current?.contains(event.target) && !inputRef.current?.contains(event.target)) setOpen(false)
     }
     document.addEventListener('pointerdown', dismiss)
     return () => document.removeEventListener('pointerdown', dismiss)
-  }, [open])
+  }, [inputRef, open, setOpen])
 
   function close() {
     setOpen(false)
-    trigger.current?.focus()
+    trigger.current?.focus({ preventScroll: true })
   }
 
   return <div ref={anchor} className="absolute inset-y-0 left-1 flex items-center"
-    onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}
     onKeyDown={event => {
       if (open && event.key === 'Escape' && !event.defaultPrevented) {
         event.preventDefault()
@@ -129,17 +127,17 @@ export default function InquiryDateTimePicker({ kind, label, value, onSelect }) 
     }}>
     <button ref={trigger} type="button" aria-label={`Open ${date ? 'calendar' : 'time picker'} for ${label}`}
       aria-expanded={open} aria-controls={open ? popup : undefined}
-      className="grid size-11 min-h-11! cursor-pointer place-items-center rounded-full text-[#bdbdbd] hover:text-action-focus aria-expanded:text-action-focus motion-safe:transition-colors motion-safe:duration-(--motion-fast)"
+      className="grid size-11 min-h-11! cursor-pointer place-items-center rounded-full text-(--inquiry-field-border) hover:text-action-focus focus-visible:text-action-focus aria-expanded:text-action-focus motion-safe:transition-colors motion-safe:duration-(--motion-fast)"
       onClick={() => setOpen(previous => !previous)}>
       <Icon aria-hidden="true" size={20} />
     </button>
     <AnimatePresence initial={false}>
       {open && <motion.div id={popup} role="group" aria-label={date ? 'Calendar' : 'Time picker'}
-        initial={reduced ? false : { opacity: 0, y: -4, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={reduced ? undefined : { opacity: 0, y: -4, scale: 0.98, pointerEvents: 'none', transition: { duration: 0.15 } }}
-        transition={{ duration: reduced ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
-        className={`absolute top-full left-0 z-30 mt-1 w-[17rem] max-w-[calc(100vw-4.5rem)] origin-top-left rounded-obsc-lg bg-surface-end p-3 text-[#eeeeee] shadow-obsc-lg ${date ? 'border border-brand-primary' : ''}`}>
+        initial={reduced ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={reduced ? undefined : { opacity: 0, pointerEvents: 'none' }}
+        transition={{ duration: reduced ? 0 : 0.15, ease: 'easeOut' }}
+        className={`absolute top-full left-0 z-30 mt-1 w-[17rem] max-w-[calc(100vw-4.5rem)] rounded-obsc-lg bg-surface-end p-3 text-[#eeeeee] shadow-obsc-lg ${date ? 'border border-brand-primary' : ''}`}>
         <Choices value={value} select={next => { onSelect(next); close() }} />
       </motion.div>}
     </AnimatePresence>

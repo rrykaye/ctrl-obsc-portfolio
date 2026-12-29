@@ -1,4 +1,4 @@
-import { briefSections, isDriveLink, steps, validate, visibleFields, visibleSteps } from '../src/data/posterInquiry.js'
+import { briefSections, isDriveLink, isMatchupAnswer, steps, validate, visibleFields, visibleSteps } from '../src/data/posterInquiry.js'
 
 const recipient = 'ctrl.obsc@gmail.com'
 const fields = new Map(steps.flatMap(step => step.fields).map(field => [field.id, field]))
@@ -35,6 +35,7 @@ function emailSections(answers) {
 
 function validAnswer(field, value) {
   if (field.type === 'checkbox') return value === true
+  if (field.type === 'tags') return typeof value === 'string' || isMatchupAnswer(value)
   if (field.type !== 'choice') return typeof value === 'string'
   if (!field.multiple) return field.options.includes(value)
   // Accept briefs from a portfolio tab opened before the style options changed.

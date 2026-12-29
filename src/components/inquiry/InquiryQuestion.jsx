@@ -1,29 +1,19 @@
 import { CheckIcon } from '@solar-icons/react/linear/check'
-import { CloseIcon } from '@solar-icons/react/linear/close'
-import { useId, useRef, useState } from 'react'
+import { useId, useState } from 'react'
 import { DangerCircleIcon } from '@solar-icons/react/bold/danger-circle'
-import { HashtagIcon } from '@solar-icons/react/bold/hashtag'
 import { InfoCircleIcon } from '@solar-icons/react/bold/info-circle'
-import { LetterIcon } from '@solar-icons/react/bold/letter'
-import { LinkIcon } from '@solar-icons/react/bold/link'
-import { MentionCircleIcon } from '@solar-icons/react/bold/mention-circle'
-import { PhoneIcon } from '@solar-icons/react/bold/phone'
-import { TextHeadingIcon } from '@solar-icons/react/bold/text-heading'
-import { UserRoundedIcon } from '@solar-icons/react/bold/user-rounded'
 import { CameraSquareIcon } from '@solar-icons/react/linear/camera-square'
 import { ChatRoundDotsIcon } from '@solar-icons/react/linear/chat-round-dots'
 import { LetterIcon as LetterOutlineIcon } from '@solar-icons/react/linear/letter'
 import { PhoneIcon as PhoneOutlineIcon } from '@solar-icons/react/linear/phone'
 import { Star } from 'lucide-react'
-import { FormField, Input, Textarea } from '../ui'
-import { disclaimer, formatTicketPrices, toggleChoice } from '../../data/posterInquiry'
+import { FormField } from '../ui'
+import { disclaimer, toggleChoice } from '../../data/posterInquiry'
 import InquiryTooltip from './InquiryTooltip'
-import InquiryDateTimePicker from './InquiryDateTimePicker'
 import MatchupField from './MatchupField'
-import styles from './InquiryField.module.css'
+import InquiryTextControl from './InquiryTextControl'
+import InquiryHighlight from './InquiryHighlight'
 
-const fieldIcons = { number: HashtagIcon, url: LinkIcon, links: LinkIcon, email: LetterIcon }
-const contactFieldIcons = { name: UserRoundedIcon, otherContact: PhoneIcon, instagram: MentionCircleIcon, facebook: LinkIcon }
 const contactOptionIcons = { Email: LetterOutlineIcon, 'Facebook / Messenger': ChatRoundDotsIcon, Instagram: CameraSquareIcon, Other: PhoneOutlineIcon }
 const previewRatios = { Square: '1', Portrait: '4 / 5', Vertical: '9 / 16', Landscape: '16 / 9', A3: '297 / 420', A4: '210 / 297', A5: '148 / 210' }
 
@@ -36,41 +26,6 @@ function InquiryCheckbox({ className = '', ...props }) {
   </span>
 }
 
-function IconField({ kind, name, fieldLabel, value, onValueChange, onBlur, ...props }) {
-  const input = useRef(null)
-  const multiline = kind === 'links'
-  const dateTime = kind === 'date' || kind === 'time'
-  const Control = multiline ? Textarea : Input
-  const FieldIcon = contactFieldIcons[name] ?? fieldIcons[kind] ?? TextHeadingIcon
-  const canClear = !dateTime && kind !== 'number' && Boolean(value)
-  const fieldClass = styles.field + ' min-h-(--inquiry-button-height) bg-(--inquiry-field-surface) pl-[52px] text-body-default font-regular text-[#eeeeee] [--color-stroke-default:var(--inquiry-field-border)] placeholder:text-[length:calc(var(--text-body-default)_-_2px)] placeholder:text-[#494949] placeholder:italic placeholder:opacity-100 focus-visible:outline-offset-[-2px] aria-invalid:focus-visible:outline-offset-2'
-  const padding = canClear ? ' pr-[52px]' : ' pr-5'
-  return <div className="group relative">
-    <Control ref={input} name={name} value={value} onChange={event => onValueChange(event.target.value)}
-      onBlur={event => {
-        if (name === 'battleTickets') {
-          const formatted = formatTicketPrices(event.target.value)
-          if (formatted !== value) onValueChange(formatted)
-        }
-        onBlur?.(event)
-      }} {...props} {...(multiline
-      ? { rows: 1, wrap: 'soft', resizable: false, className: fieldClass + padding + ' h-(--inquiry-button-height) overflow-y-auto rounded-[26px] py-[calc((var(--inquiry-button-height)_-_var(--text-body-default--line-height)_-_2px)/2)]! [scrollbar-width:none]' }
-      : { type: kind === 'textarea' ? 'text' : kind, step: kind === 'number' ? 'any' : undefined,
-          className: fieldClass + padding + ' text-ellipsis focus:text-clip' + (dateTime ? ' [&::-webkit-calendar-picker-indicator]:hidden' : '') +
-            (kind === 'time' ? ' text-[length:calc(var(--text-body-default)_+_2px)]!' : '') })} />
-    {dateTime ? <InquiryDateTimePicker kind={kind} label={fieldLabel} value={value} onSelect={onValueChange} /> :
-      <FieldIcon aria-hidden="true" size={20}
-        className="pointer-events-none absolute top-1/2 left-[20px] -translate-y-1/2 text-[#494949] group-has-aria-invalid:text-error" />}
-    {canClear && <button type="button" aria-label={'Clear ' + fieldLabel}
-      className="group/clear absolute top-1/2 right-2 grid size-10 min-h-10! -translate-y-1/2 cursor-pointer place-items-center rounded-full text-[#bdbdbd] hover:text-[#ffffff]"
-      onMouseDown={event => event.preventDefault()}
-      onClick={() => { onValueChange(''); input.current?.focus() }}>
-      <span className="grid size-6 place-items-center rounded-full group-hover/clear:bg-surface-start motion-safe:transition-colors motion-safe:duration-(--motion-fast)">
-        <CloseIcon aria-hidden="true" size={14} />
-      </span>
-    </button>}
-  </div>
-}
 
 export default function InquiryQuestion({ field, value, change, reuse, error, attempt, placeholder, exampleDetails, followUp, hideLabel = false, emailEnabled = false, flipTopSize = false }) {
   const { id, label, type, required } = field
@@ -80,15 +35,25 @@ export default function InquiryQuestion({ field, value, change, reuse, error, at
   const hasPreview = Boolean(field.descriptions && !field.ratios)
   const preview = previewOption ?? (field.multiple ? value?.at(-1) : value)
   if (type === 'choice') return (
-    <fieldset className="min-w-0" aria-describedby={error ? id + '-error' : undefined}>
-      <legend className={['start', 'commission'].includes(id) ? 'sr-only' : 'mb-2 text-body-default font-medium'}>
-        {label}{field.multiple && <span className="text-body-small font-regular text-[#bdbdbd]"> · Select all that apply</span>}
+    <fieldset className="min-w-0" aria-labelledby={optionHelpId + '-label'} aria-describedby={error ? id + '-error' : undefined}>
+      <legend className={['start', 'commission'].includes(id) ? 'sr-only' : 'mb-2 w-full text-body-default font-medium'}>
+        <span className="flex items-center justify-between gap-2">
+          <span id={optionHelpId + '-label'}>
+            {label}{field.multiple && <span className="text-body-small font-regular text-[#bdbdbd]"> · Select all that apply</span>}
+          </span>
+          {field.multiple && <button type="button" aria-disabled={!value?.length}
+            className="min-h-8! shrink-0 cursor-pointer rounded-full px-2 text-body-small font-regular text-action-focus aria-disabled:cursor-default aria-disabled:opacity-50 hover:bg-action/20 aria-disabled:hover:bg-transparent"
+            onClick={() => { if (value?.length) change(id, []) }}>
+            Unselect all
+          </button>}
+        </span>
       </legend>
       <div className="grid gap-x-3 gap-y-2.5 sm:grid-cols-2">
         {field.options.map((option, index) => {
           const checked = field.multiple ? (value ?? []).includes(option) : value === option
           const ContactIcon = contactOptions ? contactOptionIcons[option] : undefined
           const ratio = field.ratios && previewRatios[option]
+          const featuredService = id === 'commission' && option === 'Battle Rap Poster'
           const otherCommission = id === 'commission' && option === 'Other Commission'
           const description = field.descriptions?.[option]
           const helpId = description && !field.ratios ? `${optionHelpId}-${index}` : undefined
@@ -109,18 +74,17 @@ export default function InquiryQuestion({ field, value, change, reuse, error, at
               {ratio && <span className="h-3.5 rounded-xs border border-current" style={{ aspectRatio: ratio }} />}
               {ContactIcon && <ContactIcon size={26} strokeWidth={1.5} />}
             </span>}
-            <span className={'min-w-0 flex-1 wrap-anywhere' + (contactOptions ? ' flex flex-wrap items-center gap-x-2 gap-y-1' : '')}>
+            <span className={'min-w-0 flex-1 wrap-anywhere' + (contactOptions || featuredService ? ' flex flex-wrap items-center gap-x-2 gap-y-1' : '')}>
               <span className={field.ratios ? 'inline' : 'inline-flex items-center gap-1.5'}>
                 {id === 'style' && option === 'FlipTop Style' && <Star aria-hidden="true" size={16} className="shrink-0 fill-current text-action-focus" />}
                 {option}
               </span>
               {contactOptions && option === 'Email' && (
-                <span className="rounded-full border border-brand-primary bg-action/15 px-2 py-0.5 text-caption text-action-focus">
-                  Recommended
-                </span>
+                <InquiryHighlight>Recommended</InquiryHighlight>
               )}
+              {featuredService && <InquiryHighlight>Most requested</InquiryHighlight>}
               {field.ratios && description && <small className="text-body-small whitespace-nowrap text-[#bdbdbd]"> [{description}]</small>}
-              {id === 'format' && flipTopSize && option === 'Portrait' && <small className="ml-2 inline-block rounded-full border border-brand-primary bg-action/15 px-2 py-0.5 text-caption text-action-focus">FlipTop default</small>}
+              {id === 'format' && flipTopSize && option === 'Portrait' && <span className="ml-2 inline-block"><InquiryHighlight>FlipTop default</InquiryHighlight></span>}
             </span>
             {helpId && <span id={helpId} hidden>{description}</span>}
           </label>
@@ -128,7 +92,7 @@ export default function InquiryQuestion({ field, value, change, reuse, error, at
         {followUp}
       </div>
       {hasPreview && <p aria-hidden="true" className="mt-3 flex items-center gap-2 text-body-small text-[#bdbdbd]">
-        <InfoCircleIcon size={20} className="shrink-0 text-action-focus" />
+        <InfoCircleIcon size={20} className="shrink-0 text-info-text" />
         <span>{field.descriptions[preview] ? <><span className="font-medium">{preview}</span> · {field.descriptions[preview]}</>
           : 'Preview a style by hovering or selecting it.'}</span>
       </p>}
@@ -165,7 +129,7 @@ export default function InquiryQuestion({ field, value, change, reuse, error, at
     {type === 'tags' ? (
       <MatchupField value={value ?? ''} placeholder={placeholder} onValueChange={next => change(id, next)} />
     ) : (
-      <IconField kind={type} name={id} fieldLabel={label} value={value ?? ''} placeholder={placeholder}
+      <InquiryTextControl kind={type} name={id} fieldLabel={label} value={value ?? ''} placeholder={placeholder}
         autoComplete={field.autoComplete ?? 'off'} onValueChange={next => change(id, next)} />
     )}
   </FormField>{reuse && !value && <button type="button" className="w-fit min-h-target text-action-focus underline" onClick={() => change(id,reuse)}>Use earlier answer</button>}</div>
