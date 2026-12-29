@@ -29,7 +29,7 @@ function NavigationButton({ path, onSelect, children, ...props }) {
 }
 
 export function ProjectLink({ onSelect }) {
-  return <NavigationButton path="/start-a-project" shape="circle" onSelect={onSelect}>Inquire</NavigationButton>
+  return <NavigationButton path="/start-a-project" shape="circle" onSelect={onSelect}>Start a Commission</NavigationButton>
 }
 
 

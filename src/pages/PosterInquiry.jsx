@@ -237,7 +237,7 @@ export default function PosterInquiry() {
           event.currentTarget.open = false
           event.currentTarget.querySelector('summary').focus()
         }}>
-          <summary className="interactive flex min-w-[112px] cursor-pointer list-none items-center justify-center rounded-button border border-stroke-default px-4 text-body-default font-medium hover:border-stroke-hover [&::-webkit-details-marker]:hidden">
+          <summary className="interactive flex min-h-10! cursor-pointer list-none items-center justify-center rounded-button border border-stroke-default px-4 text-body-default font-medium hover:border-stroke-hover [&::-webkit-details-marker]:hidden">
             Summary
           </summary>
           <Card as="aside" variant="outlined" aria-label="Project summary"
@@ -246,7 +246,7 @@ export default function PosterInquiry() {
             <Summary sections={sections} />
           </Card>
         </details> : (
-          <Button variant="outline" disabled className="ml-auto min-w-[112px] max-sm:hidden!">Summary</Button>
+          <Button variant="outline" shape="circle" disabled className="ml-auto min-h-10! max-sm:hidden!">Summary</Button>
         )}
       </div>
       <progress className="sr-only" aria-label="Inquiry progress" value={progress} max={100} />
