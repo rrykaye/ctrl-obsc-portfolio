@@ -33,6 +33,7 @@ var InquiryMail = (function(exports) {
 	var custom = "I want a custom design";
 	var designerLed = "I’ll leave the design to you";
 	var battleRap = "Battle Rap Poster";
+	var customStyle = "None of the above";
 	var otherPoster = "Other Poster Design";
 	var commissionDetails = {
 		"Brand Identity": ["Brand or organization name", "Which brand assets do you need?"],
@@ -47,9 +48,9 @@ var InquiryMail = (function(exports) {
 			required: true,
 			helperText: "Enter the battle rap league and, if applicable, the organizer’s name."
 		}),
-		notes("battleMatchups", "Featured Battles", {
+		field("battleMatchups", "Featured Battles", "tags", {
 			required: true,
-			helperText: "List matchups in priority order, separated by commas. Example: Loonie vs. Mhot, Plazma vs. Nasha."
+			helperText: "Add each battle with Enter or a comma, most important first. Each matchup gets its own row."
 		}),
 		field("battleTitle", "Event Title", "text", {
 			required: true,
@@ -63,7 +64,7 @@ var InquiryMail = (function(exports) {
 		field("battleStarts", "Event Starts", "time", { required: true }),
 		field("battleTickets", "Ticket Pricing", "text", {
 			required: true,
-			helperText: "Separate presale and walk-in prices with a comma. Example: P350 (Presale), P550 (Walk-in)."
+			helperText: "Enter presale and walk-in prices separated by a comma. The peso sign is added automatically."
 		}),
 		field("battleSponsors", "Sponsors & Partner Logos", "url", {
 			required: true,
@@ -134,6 +135,7 @@ var InquiryMail = (function(exports) {
 		Other: ["Describe the project in detail"]
 	};
 	var moods = {
+		"FlipTop Style": "Battle rap artwork with bold event typography and a clear matchup hierarchy.",
 		Cinematic: "Dramatic lighting and a film-like composition.",
 		Minimalist: "Clean space and only the essentials.",
 		Futuristic: "Sharp shapes and technology-inspired details.",
@@ -142,10 +144,9 @@ var InquiryMail = (function(exports) {
 		"Vintage / Retro": "Nostalgic type, textures and colors.",
 		Editorial: "Strong typography and magazine-like layouts.",
 		"Experimental / Abstract": "Unexpected shapes and expressive compositions.",
-		"Luxury / Premium": "Refined typography and restrained accents.",
 		"Sports-inspired": "Movement, energy and bold type.",
 		"Street-inspired": "Raw textures and urban lettering.",
-		"Let the designer decide": "Leave the visual style to Carlo."
+		[customStyle]: "Describe the theme or visual direction you have in mind."
 	};
 	var ratios = {
 		Square: "1:1",
@@ -224,7 +225,6 @@ var InquiryMail = (function(exports) {
 			notes("purpose", "What is the project for?", { required: true }),
 			notes("communicate", "What do you want the design to communicate?"),
 			notes("theme", "Do you have a preferred theme or inspiration?"),
-			notes("specific", "Are there any specific elements you want included?"),
 			notes("composition", "How do you envision the composition?"),
 			notes("typeColors", "Do you have preferred typography or colors?"),
 			notes("preserve", "Which parts of your original concept must be preserved?")
@@ -280,9 +280,12 @@ var InquiryMail = (function(exports) {
 		})),
 		step(3, "What should the design feel like?", [choice("style", "Visual style", Object.keys(moods), {
 			multiple: true,
-			exclusive: "Let the designer decide",
+			exclusive: customStyle,
 			descriptions: moods
-		})], { intro: "Choose the styles that fit your idea, or leave the visual direction open." }),
+		}), notes("customStyle", "What theme or style would you like?", {
+			required: true,
+			when: when("style", customStyle)
+		})], { intro: "Choose the styles that fit your idea, or describe your own." }),
 		step(3, "Fine-tune the creative direction", [
 			notes("palette", "Do you have a preferred color palette?"),
 			notes("mood", "What mood should the design communicate?"),
@@ -376,7 +379,10 @@ var InquiryMail = (function(exports) {
 		}
 	};
 	var isDriveLink = (value) => /^https?:\/\/(?:drive|docs)\.google\.com(?:[/?#][^\s]*)?$/i.test(value);
+	var splitMatchups = (value) => value.split(/[,\r\n]+/).map((entry) => entry.trim()).filter(Boolean);
+	var formatTicketPrices = (value) => value.replace(/(^|[^\p{L}\p{N}₱])(?:₱\s*|(?:PHP|P)\s*)?(\d+(?:,\d{3})*(?:\.\d+)?)(?![\p{L}\p{N}])/giu, "$1₱$2");
 	function validate(f, v) {
+		if (f.type === "tags") v = splitMatchups(v ?? "").join("\n");
 		if (!v || !String(v).trim()) return f.required ? "Please complete this question." : "";
 		if (f.type === "number" && (!(Number.isFinite(+v) && +v > 0) || f.integer && !Number.isInteger(+v))) return f.integer ? "Enter a positive whole number." : "Enter a dimension greater than zero.";
 		if (f.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return "Enter a valid email address.";
@@ -391,8 +397,11 @@ var InquiryMail = (function(exports) {
 			title: step.title,
 			step,
 			rows: visibleFields(step, answers).flatMap((f) => {
-				const v = answers[f.id];
+				let v = answers[f.id];
 				if (!v || !String(v).trim()) return [];
+				if (f.type === "tags") v = splitMatchups(v).join("\n");
+				if (f.id === "battleTickets") v = formatTicketPrices(v);
+				if (!v) return [];
 				return [{
 					id: f.id,
 					label: f.label,
@@ -440,6 +449,10 @@ var InquiryMail = (function(exports) {
 		if (field.type === "checkbox") return value === true;
 		if (field.type !== "choice") return typeof value === "string";
 		if (!field.multiple) return field.options.includes(value);
+		if (field.id === "style" && Array.isArray(value)) {
+			if (value.includes("Let the designer decide")) return value.length === 1;
+			if (value.includes("Luxury / Premium")) return validAnswer(field, value.filter((option) => option !== "Luxury / Premium")) && !value.includes(field.exclusive);
+		}
 		return Array.isArray(value) && value.length <= field.options.length && value.every((option) => field.options.includes(option)) && (!value.includes(field.exclusive) || value.length === 1);
 	}
 	function briefProblem(answers) {
@@ -448,6 +461,7 @@ var InquiryMail = (function(exports) {
 		for (const [id, value] of Object.entries(answers)) {
 			const field = fields.get(id);
 			if (id === "category" && answers.commission === "Battle Rap Poster" && value === "Battle Rap Poster") continue;
+			if (id === "specific" && typeof value === "string") continue;
 			if (!field) return "This brief uses a different version of the form. Reload the portfolio before starting a new brief.";
 			if (!validAnswer(field, value)) return field.label + ": Check your answer and submit again.";
 		}

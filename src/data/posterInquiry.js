@@ -17,6 +17,7 @@ const availability = (id, label) => choice(id, label, ['Yes', 'No', 'Not sure ye
 export const custom = 'I want a custom design'
 export const designerLed = 'I’ll leave the design to you'
 const battleRap = 'Battle Rap Poster'
+const customStyle = 'None of the above'
 const otherPoster = 'Other Poster Design'
 const commissionDetails = {
   'Brand Identity': ['Brand or organization name', 'Which brand assets do you need?'],
@@ -28,12 +29,12 @@ const commissionDetails = {
 const isPoster = a => !a.commission || [battleRap, otherPoster].includes(a.commission)
 const battleFields = [
   field('battleLeague', 'League Name & Organizer', 'text', { required: true, helperText: 'Enter the battle rap league and, if applicable, the organizer’s name.' }),
-  notes('battleMatchups', 'Featured Battles', { required: true, helperText: 'List matchups in priority order, separated by commas. Example: Loonie vs. Mhot, Plazma vs. Nasha.' }),
+  field('battleMatchups', 'Featured Battles', 'tags', { required: true, helperText: 'Add each battle with Enter or a comma, most important first. Each matchup gets its own row.' }),
   field('battleTitle', 'Event Title', 'text', { required: true, helperText: 'Enter the official event title.' }),
   notes('battleVenue', 'Event Venue', { required: true, helperText: 'Include the complete venue name and address.' }),
   field('battleGates', 'Gates Open', 'time', { required: true }),
   field('battleStarts', 'Event Starts', 'time', { required: true }),
-  field('battleTickets', 'Ticket Pricing', 'text', { required: true, helperText: 'Separate presale and walk-in prices with a comma. Example: P350 (Presale), P550 (Walk-in).' }),
+  field('battleTickets', 'Ticket Pricing', 'text', { required: true, helperText: 'Enter presale and walk-in prices separated by a comma. The peso sign is added automatically.' }),
   field('battleSponsors', 'Sponsors & Partner Logos', 'url', { required: true, drive: true, helperText: 'Share a Google Drive link to the logos. Enable viewing and downloading for recipients.' }),
   notes('battleNotes', 'Additional Notes & Instructions', { helperText: 'Include special requests, required elements, or other important poster details.' }),
 ]
@@ -52,12 +53,13 @@ export const categories = {
   Other: ['Describe the project in detail'],
 }
 const moods = {
+  'FlipTop Style': 'Battle rap artwork with bold event typography and a clear matchup hierarchy.',
   Cinematic: 'Dramatic lighting and a film-like composition.', Minimalist: 'Clean space and only the essentials.',
   Futuristic: 'Sharp shapes and technology-inspired details.', 'Dark / Atmospheric': 'Deep tones and a moody atmosphere.',
   'Vibrant / Colorful': 'Bright colors and energetic contrasts.', 'Vintage / Retro': 'Nostalgic type, textures and colors.',
   Editorial: 'Strong typography and magazine-like layouts.', 'Experimental / Abstract': 'Unexpected shapes and expressive compositions.',
-  'Luxury / Premium': 'Refined typography and restrained accents.', 'Sports-inspired': 'Movement, energy and bold type.',
-  'Street-inspired': 'Raw textures and urban lettering.', 'Let the designer decide': 'Leave the visual style to Carlo.',
+  'Sports-inspired': 'Movement, energy and bold type.', 'Street-inspired': 'Raw textures and urban lettering.',
+  [customStyle]: 'Describe the theme or visual direction you have in mind.',
 }
 const ratios = { Square: '1:1', Portrait: '4:5', Vertical: '9:16', Landscape: '16:9', A3: '297 × 420 mm', A4: '210 × 297 mm', A5: '148 × 210 mm' }
 const pieces = [
@@ -104,7 +106,7 @@ export const steps = [
   ], { when: when('start', designerLed), intro: 'Tell me what you need in your own words. A link to source images is optional.' }),
   step(0, 'Project goals and concept', [
     notes('purpose', 'What is the project for?', { required: true }), notes('communicate', 'What do you want the design to communicate?'),
-    notes('theme', 'Do you have a preferred theme or inspiration?'), notes('specific', 'Are there any specific elements you want included?'),
+    notes('theme', 'Do you have a preferred theme or inspiration?'),
     notes('composition', 'How do you envision the composition?'), notes('typeColors', 'Do you have preferred typography or colors?'),
     notes('preserve', 'Which parts of your original concept must be preserved?'),
   ], { when: when('start', custom), intro: 'Start with what the project is for, then share any ideas you already have.' }),
@@ -121,8 +123,10 @@ export const steps = [
   ...Object.entries(commissionDetails).map(([commission, labels]) => step(2, commission + ' details',
     labels.map((label, index) => notes('commissionDetail' + index, label, { required: index === 0 })),
     { when: when('commission', commission), intro: 'Tell me what you need designed and share any details specific to this service.' })),
-  step(3, 'What should the design feel like?', [choice('style','Visual style',Object.keys(moods), { multiple: true, exclusive: 'Let the designer decide', descriptions: moods })],
-    { intro: 'Choose the styles that fit your idea, or leave the visual direction open.' }),
+  step(3, 'What should the design feel like?', [
+    choice('style','Visual style',Object.keys(moods), { multiple: true, exclusive: customStyle, descriptions: moods }),
+    notes('customStyle', 'What theme or style would you like?', { required: true, when: when('style', customStyle) }),
+  ], { intro: 'Choose the styles that fit your idea, or describe your own.' }),
   step(3, 'Fine-tune the creative direction', [notes('palette','Do you have a preferred color palette?'),notes('mood','What mood should the design communicate?'),notes('inspiration','Are there specific designs or artists that inspire you?')],
     { intro: 'Share any colors, moods, or inspirations you’d like me to work with.' }),
   step(4, 'What needs to appear in your poster?', [choice('elements','Required content',pieces.map(([name]) => name).concat('Not sure yet'), { multiple: true, exclusive: 'Not sure yet' })],
@@ -183,7 +187,13 @@ export function toggleChoice(selected,option,exclusive) {
 }
 const webLink = s => { try { return ['https:','http:'].includes(new URL(s).protocol) } catch { return false } }
 export const isDriveLink = value => /^https?:\/\/(?:drive|docs)\.google\.com(?:[/?#][^\s]*)?$/i.test(value)
+export const splitMatchups = value => value.split(/[,\r\n]+/).map(entry => entry.trim()).filter(Boolean)
+export const formatTicketPrices = value => value.replace(
+  /(^|[^\p{L}\p{N}₱])(?:₱\s*|(?:PHP|P)\s*)?(\d+(?:,\d{3})*(?:\.\d+)?)(?![\p{L}\p{N}])/giu,
+  '$1₱$2',
+)
 export function validate(f,v) {
+  if (f.type === 'tags') v = splitMatchups(v ?? '').join('\n')
   if (!v || !String(v).trim()) return f.required ? 'Please complete this question.' : ''
   if (f.type === 'number' && (!(Number.isFinite(+v) && +v > 0) || (f.integer && !Number.isInteger(+v)))) return f.integer ? 'Enter a positive whole number.' : 'Enter a dimension greater than zero.'
   if (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'Enter a valid email address.'
@@ -196,8 +206,11 @@ export function validate(f,v) {
 export function briefSections(answers) {
   return visibleSteps(answers).filter(s=>!s.review).map(step => ({
     title:step.title,step,rows:visibleFields(step,answers).flatMap(f=>{
-      const v=answers[f.id]
+      let v=answers[f.id]
       if (!v || !String(v).trim()) return []
+      if (f.type === 'tags') v = splitMatchups(v).join('\n')
+      if (f.id === 'battleTickets') v = formatTicketPrices(v)
+      if (!v) return []
       return [{
         id: f.id,
         label: f.label,

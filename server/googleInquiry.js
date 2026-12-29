@@ -37,6 +37,13 @@ function validAnswer(field, value) {
   if (field.type === 'checkbox') return value === true
   if (field.type !== 'choice') return typeof value === 'string'
   if (!field.multiple) return field.options.includes(value)
+  // Accept briefs from a portfolio tab opened before the style options changed.
+  if (field.id === 'style' && Array.isArray(value)) {
+    if (value.includes('Let the designer decide')) return value.length === 1
+    if (value.includes('Luxury / Premium')) {
+      return validAnswer(field, value.filter(option => option !== 'Luxury / Premium')) && !value.includes(field.exclusive)
+    }
+  }
   return Array.isArray(value) && value.length <= field.options.length &&
     value.every(option => field.options.includes(option)) &&
     (!value.includes(field.exclusive) || value.length === 1)
@@ -48,6 +55,7 @@ function briefProblem(answers) {
   for (const [id, value] of Object.entries(answers)) {
     const field = fields.get(id)
     if (id === 'category' && answers.commission === 'Battle Rap Poster' && value === 'Battle Rap Poster') continue
+    if (id === 'specific' && typeof value === 'string') continue
     if (!field) return 'This brief uses a different version of the form. Reload the portfolio before starting a new brief.'
     if (!validAnswer(field, value)) return field.label + ': Check your answer and submit again.'
   }

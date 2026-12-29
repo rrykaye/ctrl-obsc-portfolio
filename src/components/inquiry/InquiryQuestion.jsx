@@ -14,10 +14,12 @@ import { CameraSquareIcon } from '@solar-icons/react/linear/camera-square'
 import { ChatRoundDotsIcon } from '@solar-icons/react/linear/chat-round-dots'
 import { LetterIcon as LetterOutlineIcon } from '@solar-icons/react/linear/letter'
 import { PhoneIcon as PhoneOutlineIcon } from '@solar-icons/react/linear/phone'
+import { Star } from 'lucide-react'
 import { FormField, Input, Textarea } from '../ui'
-import { disclaimer, toggleChoice } from '../../data/posterInquiry'
+import { disclaimer, formatTicketPrices, toggleChoice } from '../../data/posterInquiry'
 import InquiryTooltip from './InquiryTooltip'
 import InquiryDateTimePicker from './InquiryDateTimePicker'
+import MatchupField from './MatchupField'
 import styles from './InquiryField.module.css'
 
 const fieldIcons = { number: HashtagIcon, url: LinkIcon, links: LinkIcon, email: LetterIcon }
@@ -34,7 +36,7 @@ function InquiryCheckbox({ className = '', ...props }) {
   </span>
 }
 
-function IconField({ kind, name, fieldLabel, value, onValueChange, ...props }) {
+function IconField({ kind, name, fieldLabel, value, onValueChange, onBlur, ...props }) {
   const input = useRef(null)
   const multiline = kind === 'links'
   const dateTime = kind === 'date' || kind === 'time'
@@ -44,7 +46,14 @@ function IconField({ kind, name, fieldLabel, value, onValueChange, ...props }) {
   const fieldClass = styles.field + ' min-h-(--inquiry-button-height) bg-(--inquiry-field-surface) pl-[52px] text-body-default font-regular text-[#eeeeee] [--color-stroke-default:var(--inquiry-field-border)] placeholder:text-[length:calc(var(--text-body-default)_-_2px)] placeholder:text-[#494949] placeholder:italic placeholder:opacity-100 focus-visible:outline-offset-[-2px] aria-invalid:focus-visible:outline-offset-2'
   const padding = canClear ? ' pr-[52px]' : ' pr-5'
   return <div className="group relative">
-    <Control ref={input} name={name} value={value} onChange={event => onValueChange(event.target.value)} {...props} {...(multiline
+    <Control ref={input} name={name} value={value} onChange={event => onValueChange(event.target.value)}
+      onBlur={event => {
+        if (name === 'battleTickets') {
+          const formatted = formatTicketPrices(event.target.value)
+          if (formatted !== value) onValueChange(formatted)
+        }
+        onBlur?.(event)
+      }} {...props} {...(multiline
       ? { rows: 1, wrap: 'soft', resizable: false, className: fieldClass + padding + ' h-(--inquiry-button-height) overflow-y-auto rounded-[26px] py-[calc((var(--inquiry-button-height)_-_var(--text-body-default--line-height)_-_2px)/2)]! [scrollbar-width:none]' }
       : { type: kind === 'textarea' ? 'text' : kind, step: kind === 'number' ? 'any' : undefined,
           className: fieldClass + padding + ' text-ellipsis focus:text-clip' + (dateTime ? ' [&::-webkit-calendar-picker-indicator]:hidden' : '') +
@@ -63,7 +72,7 @@ function IconField({ kind, name, fieldLabel, value, onValueChange, ...props }) {
   </div>
 }
 
-export default function InquiryQuestion({ field, value, change, reuse, error, attempt, placeholder, exampleDetails, followUp, hideLabel = false, emailEnabled = false }) {
+export default function InquiryQuestion({ field, value, change, reuse, error, attempt, placeholder, exampleDetails, followUp, hideLabel = false, emailEnabled = false, flipTopSize = false }) {
   const { id, label, type, required } = field
   const optionHelpId = useId()
   const [previewOption, setPreviewOption] = useState(null)
@@ -101,13 +110,17 @@ export default function InquiryQuestion({ field, value, change, reuse, error, at
               {ContactIcon && <ContactIcon size={26} strokeWidth={1.5} />}
             </span>}
             <span className={'min-w-0 flex-1 wrap-anywhere' + (contactOptions ? ' flex flex-wrap items-center gap-x-2 gap-y-1' : '')}>
-              <span className={field.ratios ? 'inline' : 'block'}>{option}</span>
+              <span className={field.ratios ? 'inline' : 'inline-flex items-center gap-1.5'}>
+                {id === 'style' && option === 'FlipTop Style' && <Star aria-hidden="true" size={16} className="shrink-0 fill-current text-action-focus" />}
+                {option}
+              </span>
               {contactOptions && option === 'Email' && (
                 <span className="rounded-full border border-brand-primary bg-action/15 px-2 py-0.5 text-caption text-action-focus">
                   Recommended
                 </span>
               )}
               {field.ratios && description && <small className="text-body-small whitespace-nowrap text-[#bdbdbd]"> [{description}]</small>}
+              {id === 'format' && flipTopSize && option === 'Portrait' && <small className="ml-2 inline-block rounded-full border border-brand-primary bg-action/15 px-2 py-0.5 text-caption text-action-focus">FlipTop default</small>}
             </span>
             {helpId && <span id={helpId} hidden>{description}</span>}
           </label>
@@ -149,7 +162,11 @@ export default function InquiryQuestion({ field, value, change, reuse, error, at
     required={!!required} helperText={hint}
     labelAction={hint && <InquiryTooltip label={label}>{hint}</InquiryTooltip>}
     error={error} errorIcon={DangerCircleIcon} submitted={attempt > 0} attempt={attempt}>
-    <IconField kind={type} name={id} fieldLabel={label} value={value ?? ''} placeholder={placeholder}
-      autoComplete={field.autoComplete ?? 'off'} onValueChange={next => change(id, next)} />
+    {type === 'tags' ? (
+      <MatchupField value={value ?? ''} placeholder={placeholder} onValueChange={next => change(id, next)} />
+    ) : (
+      <IconField kind={type} name={id} fieldLabel={label} value={value ?? ''} placeholder={placeholder}
+        autoComplete={field.autoComplete ?? 'off'} onValueChange={next => change(id, next)} />
+    )}
   </FormField>{reuse && !value && <button type="button" className="w-fit min-h-target text-action-focus underline" onClick={() => change(id,reuse)}>Use earlier answer</button>}</div>
 }

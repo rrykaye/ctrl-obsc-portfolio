@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { categories, custom, designerLed, steps, visibleFields, visibleSteps, toggleChoice, updateAnswers, validate, prepareLocalBrief } from '../src/data/posterInquiry.js'
+import { briefSections, categories, custom, designerLed, steps, visibleFields, visibleSteps, toggleChoice, updateAnswers, validate, prepareLocalBrief } from '../src/data/posterInquiry.js'
 
 test('each category contains its own questions and exports only the current answers', async () => {
   let answers = {}
@@ -39,10 +39,34 @@ test('dependent dimensions, platform details, sponsor and contact answers are pr
 })
 
 test('exclusive decisions work in both directions', () => {
-  const exclusive = 'Let the designer decide'
+  const { exclusive } = steps.flatMap(step => step.fields).find(field => field.id === 'style')
+  assert.equal(exclusive, 'None of the above')
   assert.deepEqual(toggleChoice(['Editorial'],exclusive,exclusive),[exclusive])
   assert.deepEqual(toggleChoice([exclusive],'Cinematic',exclusive),['Cinematic'])
   assert.deepEqual(toggleChoice(['Cinematic'],'Cinematic',exclusive),[])
+})
+
+test('battle matchups and prices keep their order and formatting in the brief', () => {
+  const answers = { commission: 'Battle Rap Poster', category: 'Battle Rap Poster', start: custom,
+    battleMatchups: 'Maxy Presko vs. Si7ick, Keyaru vs. Threb\n',
+    battleTickets: '250 presale, P350 walk-in, ₱1,200.50 VIP' }
+  const rows = briefSections(answers).flatMap(section => section.rows)
+  assert.equal(rows.find(row => row.id === 'battleMatchups').value, 'Maxy Presko vs. Si7ick\nKeyaru vs. Threb')
+  assert.equal(rows.find(row => row.id === 'battleTickets').value, '₱250 presale, ₱350 walk-in, ₱1,200.50 VIP')
+  assert.ok(validate(steps.flatMap(step => step.fields).find(field => field.id === 'battleMatchups'), ',\n'))
+})
+
+test('custom theme is required only when none of the styles fits', () => {
+  const step = steps.find(step => step.fields[0]?.id === 'style')
+  const styles = step.fields[0].options
+  assert.equal(styles[0], 'FlipTop Style')
+  assert.ok(!styles.includes('Luxury / Premium'))
+  assert.ok(!steps.flatMap(step => step.fields).some(field => field.id === 'specific'))
+  const answers = { style: ['None of the above'], customStyle: 'My own theme' }
+  const theme = visibleFields(step, answers).find(field => field.id === 'customStyle')
+  assert.ok(validate(theme, ''))
+  assert.equal(validate(theme, answers.customStyle), '')
+  assert.deepEqual(updateAnswers(answers, 'style', ['FlipTop Style']), { style: ['FlipTop Style'] })
 })
 
 test('commission selection puts battle rap first and routes other work away from poster questions', async () => {

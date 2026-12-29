@@ -273,6 +273,7 @@ export default function PosterInquiry() {
               transition={{ duration: reduced ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}>
               {fields.filter(f => f !== otherCommission).map(f=><motion.div key={f.id} data-field={f.id} initial={reduced ? false : {opacity:0}} animate={{opacity:1}} transition={{duration:reduced?0:.15}}>
                 <InquiryQuestion field={f} value={answers[f.id]} change={change} reuse={priorAnswer(f.id,answers)} emailEnabled={Boolean(inquiryEndpoint)}
+                  flipTopSize={answers.commission === 'Battle Rap Poster'}
                   placeholder={inquiryExample(f, answers.commission)} exampleDetails={inquiryExampleDetails(f, answers.commission)}
                   attempt={attempt} error={attempt ? validate(f,answers[f.id]) : ''}
                   followUp={f.id === 'commission' && otherCommission && (
