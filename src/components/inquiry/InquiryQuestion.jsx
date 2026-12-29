@@ -82,9 +82,9 @@ export default function InquiryQuestion({ field, value, change, reuse, error, at
               {contactOptions && option === 'Email' && (
                 <InquiryHighlight>Recommended</InquiryHighlight>
               )}
-              {featuredService && <InquiryHighlight>Most requested</InquiryHighlight>}
+              {featuredService && <InquiryHighlight>Signature</InquiryHighlight>}
               {field.ratios && description && <small className="text-body-small whitespace-nowrap text-(--color-interface-muted)"> [{description}]</small>}
-              {id === 'format' && flipTopSize && option === 'Portrait' && <span className="ml-2 inline-block"><InquiryHighlight>Battle Rap Poster default</InquiryHighlight></span>}
+              {id === 'format' && flipTopSize && option === 'Portrait' && <span className="ml-2 inline-block"><InquiryHighlight>Battle Rap Poster</InquiryHighlight></span>}
             </span>
             {helpId && <span id={helpId} hidden>{description}</span>}
           </label>
