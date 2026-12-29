@@ -30,10 +30,10 @@ const isPoster = a => !a.commission || [battleRap, otherPoster].includes(a.commi
 const battleFields = [
   field('battleLeague', 'League Name & Organizer', 'text', { required: true, helperText: 'Enter the battle rap league and, if applicable, the organizer’s name.' }),
   field('battleMatchups', 'Featured Battles', 'tags', { required: true, helperText: 'Add the main event first. Press Enter or type a comma after each matchup.' }),
-  field('battleTournamentName', 'Tournament name', 'text', {
+  field('battleTournamentName', 'Tournament Name', 'text', {
     required: true,
     when: answers => isMatchupAnswer(answers.battleMatchups) && answers.battleMatchups.matchups.some(matchup => matchup.tournament),
-    placeholder: 'Isa Buhay 2027',
+    placeholder: 'Isabuhay 2027',
   }),
   field('battleTitle', 'Event Title', 'text', { required: true, helperText: 'Enter the official event title.' }),
   notes('battleVenue', 'Event Venue', { required: true, helperText: 'Include the complete venue name and address.' }),
