@@ -174,6 +174,9 @@
   border-color: var(--color-stroke-subtle);
   background: transparent;
 }
+:global([data-theme='light']) .frame .social {
+  background: var(--background-image-card);
+}
 @media (hover: hover) and (pointer: fine) {
   .frame .social:hover { border-color: var(--color-stroke-hover); }
 }
@@ -212,10 +215,6 @@
   }
 
   .home .banner[data-animate-artwork][data-in-view] .symbol { animation-iteration-count: infinite; }
-
-  .home[data-motion-paused="true"] [data-animate-artwork] :is(.icons img, .social img, .symbol, .years, .faces, .coil img) {
-    animation-play-state: paused;
-  }
 
   @keyframes tile-artwork-pulse {
     50% { opacity: .5; }

@@ -4,7 +4,7 @@ import { home } from '../../../data/home'
 import styles from './Home.module.css'
 
 export function SymbolMark() {
-  return <img src={home.symbol} alt="" width="799" height="562" className={styles.symbol} />
+  return <img data-theme-ink src={home.symbol} alt="" width="799" height="562" className={styles.symbol} />
 }
 
 export default function HomeTile({ item, children, summary = false, className = '', label = item.title, animateArtwork = false }) {

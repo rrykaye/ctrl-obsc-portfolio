@@ -1,0 +1,59 @@
+:root {
+  --color-interface-text: #eeeeee;
+  --color-interface-muted: #bdbdbd;
+  --color-interface-placeholder: #494949;
+  --color-highlight-gold: #d6ac43;
+  --inquiry-field-surface: #292929;
+  --inquiry-field-border: #494949;
+  --inquiry-choice-surface: transparent;
+  --inquiry-choice-hover: var(--color-surface-start);
+  --inquiry-highlight-surface: color-mix(in srgb, var(--color-highlight-gold) 10%, transparent);
+  --inquiry-highlight-border: color-mix(in srgb, currentColor 60%, transparent);
+  --monochrome-art-filter: none;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-background: #faf8f6;
+  --color-surface-start: #ffffff;
+  --color-surface-end: #eee9f1;
+  --color-copy: #18101e;
+  --color-copy-soft: #302039;
+  --color-copy-muted: #4a3654;
+  --color-interface-text: var(--color-copy);
+  --color-interface-muted: var(--color-copy-soft);
+  --color-interface-placeholder: #897e90;
+  --color-highlight-gold: oklch(79.5% 0.184 86.047);
+  --inquiry-highlight-surface: color-mix(in srgb, var(--color-highlight-gold) 12%, white);
+  --inquiry-highlight-border: currentColor;
+  --color-stroke-subtle: #d9d0de;
+  --color-stroke-default: #b4a7bc;
+  --color-stroke-hover: #85748f;
+  --color-stroke-focus: #700c96;
+  --color-action-disabled: #ece5ef;
+  --color-action-muted: #625767;
+  --color-info-text: #1b5ca6;
+  --color-success-text: #19713e;
+  --color-error-text: #b32635;
+  --color-warning-text: #825014;
+  --color-info-surface: #e4eefb;
+  --color-success-surface: #e1f2e6;
+  --color-error-surface: #fde8eb;
+  --color-warning-surface: #fff2db;
+  --inquiry-field-surface: var(--inquiry-choice-surface);
+  --inquiry-field-border: #b4a7bc;
+  --inquiry-choice-surface: #f7f3f8;
+  --inquiry-choice-hover: #ede2f2;
+  --monochrome-art-filter: invert(1);
+}
+
+[data-theme='light'] body { color-scheme: light; }
+
+[data-theme='light'] .action-primary { color: #fff; }
+
+[data-theme='light'] .brand-dark,
+:root:not([data-theme='light']) .brand-light { display: none; }
+
+[data-theme='light'] [data-theme-ink] { filter: var(--monochrome-art-filter); }
+[data-theme='light'] [data-light-purple] { filter: url('#light-icon-purple'); }
+[data-theme='light'] [data-light-brand] { filter: url('#light-brand-purple'); }

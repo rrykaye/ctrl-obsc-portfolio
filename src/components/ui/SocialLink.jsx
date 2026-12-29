@@ -15,7 +15,7 @@ export default function SocialLink({
   ].filter(Boolean).join(' ')
   const name = label || platform
   const content = iconSrc && iconSrc !== failed
-    ? <img src={iconSrc} alt="" className={icons[size] + ' object-contain'} onError={() => setFailed(iconSrc)} />
+    ? <img src={iconSrc} alt="" data-light-purple className={icons[size] + ' object-contain'} onError={() => setFailed(iconSrc)} />
     : icon
       ? <Icon icon={icon} size={size} />
       : <span aria-hidden="true" className="text-caption">{platform.slice(0, 2).toUpperCase()}</span>

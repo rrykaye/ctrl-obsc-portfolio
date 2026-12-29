@@ -185,7 +185,7 @@
 }
 
 .copy h1 {
-  color: #faf9f6;
+  color: var(--color-copy);
   font-size: clamp(1.75rem, 4cqw, 3.125rem);
   text-transform: uppercase;
   line-height: 1.05;
@@ -196,7 +196,7 @@
 .copy > p {
   border-left: var(--stroke-emphasis) solid var(--color-stroke-default);
   padding-left: var(--spacing-content-gap);
-  color: #ded7e2;
+  color: var(--color-copy-soft);
   font-size: clamp(1rem, 1.55cqw, 1.167rem);
   line-height: 1.4;
 }

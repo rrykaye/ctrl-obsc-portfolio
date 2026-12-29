@@ -8,7 +8,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
 const twoDigits = number => String(number).padStart(2, '0')
 const buttonStyle = 'min-h-8! cursor-pointer rounded-obsc-sm px-2 text-[14px] hover:bg-action/20 focus-visible:bg-action/20 motion-safe:transition-colors motion-safe:duration-(--motion-fast)'
-const timeControl = 'h-10 min-w-0 w-full rounded-obsc-sm border border-(--inquiry-field-border) bg-(--inquiry-field-surface) px-2 text-body-default text-[#eeeeee]'
+const timeControl = 'h-10 min-w-0 w-full rounded-obsc-sm border border-(--inquiry-field-border) bg-(--inquiry-field-surface) px-2 text-body-default text-(--color-interface-text)'
 
 function DateChoices({ value, select }) {
   const today = new Date()
@@ -32,7 +32,7 @@ function DateChoices({ value, select }) {
       </button>
     </div>
     <div className="grid grid-cols-7 gap-0.5 text-center">
-      {['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map(day => <span key={day} aria-hidden="true" className="text-[12px] text-[#bdbdbd]">{day}</span>)}
+      {['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map(day => <span key={day} aria-hidden="true" className="text-[12px] text-(--color-interface-muted)">{day}</span>)}
       {Array.from({ length: firstDay }, (_, index) => <span key={'space-' + index} />)}
       {Array.from({ length: days }, (_, index) => {
         const day = index + 1
@@ -68,13 +68,13 @@ function TimeChoices({ value, select }) {
       event.preventDefault()
       applyTime()
     }}>
-      <label className="grid gap-1 text-[15px] text-[#bdbdbd]">Hour
+      <label className="grid gap-1 text-[15px] text-(--color-interface-muted)">Hour
         <input ref={hour} required type="number" min={1} max={12} defaultValue={initialHour % 12 || 12} className={timeControl} />
       </label>
-      <label className="grid gap-1 text-[15px] text-[#bdbdbd]">Minute
+      <label className="grid gap-1 text-[15px] text-(--color-interface-muted)">Minute
         <input ref={minute} required type="number" min={0} max={59} defaultValue={twoDigits(initialMinute)} className={timeControl} />
       </label>
-      <div className="grid gap-1 text-[15px] text-[#bdbdbd]">
+      <div className="grid gap-1 text-[15px] text-(--color-interface-muted)">
         <span aria-hidden="true">Period</span>
         <button type="button" aria-label={`Period: ${period.toLowerCase()}. Switch to ${period === 'AM' ? 'pm' : 'am'}`}
           className={timeControl + ' flex min-h-10! cursor-pointer items-center justify-between gap-1 hover:bg-action/15 motion-safe:transition-colors motion-safe:duration-(--motion-fast)'}
@@ -137,7 +137,7 @@ export default function InquiryDateTimePicker({ kind, label, value, onSelect, in
         animate={{ opacity: 1 }}
         exit={reduced ? undefined : { opacity: 0, pointerEvents: 'none' }}
         transition={{ duration: reduced ? 0 : 0.15, ease: 'easeOut' }}
-        className={`absolute top-full left-0 z-30 mt-1 w-[17rem] max-w-[calc(100vw-4.5rem)] rounded-obsc-lg bg-surface-end p-3 text-[#eeeeee] shadow-obsc-lg ${date ? 'border border-brand-primary' : ''}`}>
+        className={`absolute top-full left-0 z-30 mt-1 w-[17rem] max-w-[calc(100vw-4.5rem)] rounded-obsc-lg bg-surface-end p-3 text-(--color-interface-text) shadow-obsc-lg ${date ? 'border border-brand-primary' : ''}`}>
         <Choices value={value} select={next => { onSelect(next); close() }} />
       </motion.div>}
     </AnimatePresence>

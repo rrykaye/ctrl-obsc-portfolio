@@ -17,7 +17,7 @@ import { inquiryExample, inquiryExampleDetails } from '../data/inquiryExamples'
 import { inquiryEndpoint, openSubmission } from '../data/inquiryDelivery'
 import { stages, steps, visibleSteps, visibleFields, updateAnswers, briefSections, validate, prepareLocalBrief } from '../data/posterInquiry'
 
-const inquiryStyles = 'text-body-default [--radius-button:var(--radius-obsc-full)] [--radius-obsc-md:var(--radius-obsc-full)] [--inquiry-button-height:52px] [--inquiry-field-surface:#292929] [--inquiry-field-border:#494949] [&_button]:min-h-(--inquiry-button-height) [&_summary]:min-h-(--inquiry-button-height)'
+const inquiryStyles = 'text-body-default [--radius-button:var(--radius-obsc-full)] [--radius-obsc-md:var(--radius-obsc-full)] [--inquiry-button-height:52px] [&_button]:min-h-(--inquiry-button-height) [&_summary]:min-h-(--inquiry-button-height)'
 const inquiryAccent = 'border-brand-primary! bg-action/15 text-action-focus'
 const liveSummaryEnabled = false
 const reviewChip = 'max-w-full rounded-full border border-brand-primary bg-action/15 px-3 py-0.5 text-body-small text-action-focus wrap-anywhere'
@@ -63,15 +63,15 @@ function Summary({ sections, edit }) {
         {rows.map(row => <div key={row.id} className={implicitLabels.has(row.id)
           ? 'min-w-0'
           : 'grid min-w-0 gap-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:items-baseline sm:gap-4'}>
-          <dt className={implicitLabels.has(row.id) ? 'sr-only' : 'text-body-small text-[#bdbdbd]'}>{reviewLabels[row.id] ?? row.label}</dt>
+          <dt className={implicitLabels.has(row.id) ? 'sr-only' : 'text-body-small text-(--color-interface-muted)'}>{reviewLabels[row.id] ?? row.label}</dt>
           {row.id === 'commission' || row.id === 'start' ? (
             <dd className="flex flex-wrap gap-1.5">
               <span className={reviewChip}>{row.value}</span>
             </dd>
           ) : (
             <dd className={row.id === 'quickBrief'
-              ? 'min-w-0 rounded-[12px] border border-(--inquiry-field-border) bg-(--inquiry-field-surface) px-3 py-[calc(0.625rem_-_4px)] text-body-small text-[#eeeeee] whitespace-pre-wrap wrap-anywhere'
-              : 'min-w-0 text-body-small text-[#eeeeee] whitespace-pre-line wrap-anywhere'}>
+              ? 'min-w-0 rounded-[12px] border border-(--inquiry-field-border) bg-(--inquiry-field-surface) px-3 py-[calc(0.625rem_-_4px)] text-body-small text-(--color-interface-text) whitespace-pre-wrap wrap-anywhere'
+              : 'min-w-0 text-body-small text-(--color-interface-text) whitespace-pre-line wrap-anywhere'}>
               {row.value}
             </dd>
           )}
@@ -210,11 +210,11 @@ export default function PosterInquiry() {
   if (blob) return <div ref={resultRef} tabIndex={-1} className={inquiryStyles}><Result blob={blob} sections={sections} resume={()=>{ setBlob(null); go(review); change('ack',false) }} /></div>
   return <div className={styles.shell}>
     <div className={styles.artwork} aria-hidden="true">
-      <img className={styles.leftCoil} src={coil} width="800" height="800" alt="" />
-      <img className={styles.rightCoil} src={coil} width="800" height="800" alt="" />
+      <img className={styles.leftCoil} data-theme-ink src={coil} width="800" height="800" alt="" />
+      <img className={styles.rightCoil} data-theme-ink src={coil} width="800" height="800" alt="" />
     </div>
     <div className="mx-auto mb-3 max-w-5xl md:hidden"><BackToPortfolio /></div>
-    <div className={inquiryStyles + ' mx-auto grid max-w-5xl gap-5 rounded-obsc-2xl border border-[#bdbdbd] bg-background px-3 py-5 sm:p-8'}>
+    <div className={inquiryStyles + ' mx-auto grid max-w-5xl gap-5 rounded-obsc-2xl border border-stroke-default bg-background px-3 py-5 sm:p-8'}>
     <header className="grid gap-4">
       <div className="relative flex flex-wrap items-center justify-between gap-3">
         <div className="grid min-w-0 flex-1 grid-cols-[clamp(48px,9cqw,76px)_minmax(0,1fr)] gap-3 sm:gap-4 lg:grid-cols-[clamp(84px,9cqw,116px)_minmax(0,1fr)]">
@@ -223,10 +223,10 @@ export default function PosterInquiry() {
               className={styles.mascot + ' pointer-events-none absolute inset-0 size-full object-contain select-none'} />
           </div>
           <div className="grid min-w-0 gap-1">
-          <h1 className="text-[clamp(24px,2.6cqw,32px)] leading-[1.1] font-bold tracking-[-0.025em] text-[#f5f5f5] wrap-anywhere max-sm:text-[22px]">
+          <h1 className="text-[clamp(24px,2.6cqw,32px)] leading-[1.1] font-bold tracking-[-0.025em] text-copy wrap-anywhere max-sm:text-[22px]">
             {index > 0 && answers.commission ? answers.commission : 'Design Commission Inquiry'}
           </h1>
-          <p className="text-body-small font-regular text-[#bdbdbd] max-sm:text-[13px]">
+          <p className="text-body-small font-regular text-(--color-interface-muted) max-sm:text-[13px]">
             {stages[step.stage]}
             {sectionLength > 1 && <> · Step {sectionSteps.indexOf(step) + 1} of {sectionLength}</>}
           </p>
@@ -252,15 +252,15 @@ export default function PosterInquiry() {
       <progress className="sr-only" aria-label="Inquiry progress" value={progress} max={100} />
     </header>
     <form ref={panel} onSubmit={advance} noValidate className="relative isolate grid min-w-0 gap-5">
-      <section aria-labelledby="inquiry-question" className="relative z-10 grid min-w-0 gap-5 rounded-obsc-2xl bg-surface-start px-3 py-5 sm:px-5 sm:py-6">
+      <section aria-labelledby="inquiry-question" className="relative z-10 grid min-w-0 gap-5 rounded-obsc-2xl bg-card px-3 py-5 sm:px-5 sm:py-6">
         <div ref={titleRef} tabIndex={-1} className="flex items-center gap-3.5 border-b border-stroke-subtle pb-4 focus:outline-none sm:gap-4">
-          <ChatRoundQuestionMarkIcon aria-hidden="true" size="clamp(50px,5.6cqw,64px)" strokeWidth={1} className="shrink-0 text-[#eeeeee]" />
+          <ChatRoundQuestionMarkIcon aria-hidden="true" size="clamp(50px,5.6cqw,64px)" strokeWidth={1} className="shrink-0 text-(--color-interface-text)" />
           <motion.div key={steps.indexOf(step)} className="min-w-0"
             initial={reduced ? false : { opacity: 0, x: direction * 6 }}
             animate={{ opacity: 1, x: 0 }} transition={{ duration: reduced ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}>
             {step.headline && <p className="text-body-small text-action-focus">{step.headline}</p>}
-            <h2 id="inquiry-question" className="text-[clamp(18px,2cqw,24px)] leading-[1.2] font-regular tracking-[-0.02em] text-[#eeeeee] wrap-anywhere">{step.title}</h2>
-            {step.intro && <p className="mt-1 text-body-small font-regular text-[#bdbdbd]">{step.intro}</p>}
+            <h2 id="inquiry-question" className="text-[clamp(18px,2cqw,24px)] leading-[1.2] font-medium tracking-[-0.02em] text-(--color-interface-text) wrap-anywhere">{step.title}</h2>
+            {step.intro && <p className="mt-1 text-body-small font-regular text-(--color-interface-muted)">{step.intro}</p>}
           </motion.div>
         </div>
           <AnimatePresence initial={false} mode="popLayout" custom={direction}>
@@ -292,7 +292,7 @@ export default function PosterInquiry() {
       </section>
       <div className={last ? 'grid gap-3 sm:flex sm:flex-wrap sm:justify-end' : 'flex flex-wrap justify-end gap-3'}>
         <Button variant="outline" aria-label="Previous" disabled={!index || busy} onClick={()=>go(flow[index-1],editing)}
-          className="min-h-10! border-white/65 disabled:border-stroke-default disabled:bg-transparent">Prev</Button>
+          className="min-h-10! border-stroke-default disabled:border-stroke-default disabled:bg-transparent">Prev</Button>
         <Button type="submit" variant="outline" loading={busy} loadingIcon={HourglassIcon}
           className={inquiryAccent + ' min-h-10! hover:border-action-focus! hover:bg-action/25' + (last ? ' max-sm:w-full' : '')}>
           {last?'SUBMIT CREATIVE BRIEF':editing?'Save and review':'Next'}

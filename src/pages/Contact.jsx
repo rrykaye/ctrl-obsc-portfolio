@@ -22,18 +22,18 @@ function ContactInfo() {
       <Typography as="h2" weight="bold" className="uppercase">Contact info</Typography>
       <address className={styles.info}>
         <div>
-          <img src={mail} alt="" />
+          <span className={styles.infoIcon}><img data-light-purple src={mail} alt="" /></span>
           <div>
             <h3>Mail me</h3>
             {emails.map(email => <a key={email} href={`mailto:${email}`}>{email}</a>)}
           </div>
         </div>
         <div>
-          <img src={phone} alt="" />
+          <span className={styles.infoIcon}><img data-light-purple src={phone} alt="" /></span>
           <div><h3>Contact me</h3>{credentials.name}</div>
         </div>
         <div>
-          <img src={locationIcon} alt="" />
+          <span className={styles.infoIcon}><img data-light-purple src={locationIcon} alt="" /></span>
           <div><h3>Location</h3>Metro Manila,<br />Philippines</div>
         </div>
       </address>
@@ -117,7 +117,7 @@ export default function Contact() {
       <Typography as="h1" className="sr-only">Contact</Typography>
       <ContactInfo />
       <Card as="section" className={styles.panel}>
-        <img className={`illustration-bob ${styles.drip}`} src={home.contact.drip} alt="" />
+        <img className={`illustration-bob ${styles.drip}`} data-light-brand src={home.contact.drip} alt="" />
         <Typography as="h2" variant="h2" weight="bold">Let’s work <span>together.</span></Typography>
         <ContactForm />
       </Card>

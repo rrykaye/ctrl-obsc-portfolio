@@ -8,14 +8,46 @@ const briefExamples = {
   'Other Commission': 'I’d like four soft pastel stickers based on our original characters. We plan to print them together on one sheet.',
 }
 
-const shortBriefExamples = {
-  'Battle Rap Poster': 'I want a gritty red and black poster for our next battle.',
-  'Other Poster Design': 'I want a green and blue poster with a playful art fair theme.',
-  'Brand Identity': 'I’d like a cream and forest-green logo for our coffee shop.',
-  Illustrations: 'I’d like a cyclist in green rice fields for our travel guide.',
-  'Social Media Design': 'I want bright yellow and blue posts for our cold brew launch.',
-  'Publication Design': 'I’d like a clean blue and white program for our event.',
-  'Other Commission': 'I want four character stickers in soft pastel colors.',
+const serviceExamples = {
+  "Battle Rap Poster": {
+    "quickBrief": "a gritty fight-card poster for our league's comeback event, with the main battle up top",
+    "purpose": "we're announcing our first battle card of the year on Facebook and printing a few copies for the venue",
+    "communicate": "the headliner should grab people first, but the date, venue and presale price need to be easy to spot",
+    "theme": "something with the energy of a FlipTop event poster, with gritty textures and dramatic portraits",
+    "composition": "put the main two emcees up top, stack the rest of the battles below, then keep the sponsors at the bottom"
+  },
+  "Other Poster Design": {
+    "quickBrief": "a playful green and blue poster for our campus art fair",
+    "purpose": "we need a poster for our campus art fair, for Instagram and the boards around school",
+    "communicate": "make it feel open to everyone and mention that admission is free"
+  },
+  "Brand Identity": {
+    "quickBrief": "a logo and a simple brand look for our new neighborhood coffee shop",
+    "purpose": "we're opening a small coffee shop and need a logo for our cups, signage and IG page",
+    "communicate": "we want it to feel warm and familiar, like a neighborhood spot people can come back to",
+    "theme": "cream and forest green, with the feel of an old cafe sign but a little cleaner",
+    "composition": "maybe a wordmark with a small icon that also works by itself on a cup"
+  },
+  "Illustrations": {
+    "quickBrief": "a cyclist passing rice fields for the cover of a travel guide",
+    "purpose": "we need a cover illustration for a small guide to cycling routes in the province",
+    "communicate": "it should feel calm and outdoorsy, like an early morning ride"
+  },
+  "Social Media Design": {
+    "quickBrief": "three Instagram graphics for our cold brew launch",
+    "purpose": "we're launching a cold brew next month and need a few feed posts and a story",
+    "communicate": "show the bottle, the price and where to order without cramming everything in"
+  },
+  "Publication Design": {
+    "quickBrief": "a simple program for our two-day event with the schedule and speaker bios",
+    "purpose": "we need a printed program for a two-day design conference",
+    "communicate": "guests should be able to find the next session and room number quickly"
+  },
+  "Other Commission": {
+    "quickBrief": "four pastel character stickers that we can print on one sheet",
+    "purpose": "we're making a small merch run for our booth and want a sticker sheet",
+    "communicate": "we want the characters to feel playful and still read well at a small size"
+  }
 }
 
 export function inquiryExampleDetails(field, commission) {
@@ -23,12 +55,12 @@ export function inquiryExampleDetails(field, commission) {
 }
 
 const fieldExamples = {
-  purpose: 'We’re promoting our campus art fair on Instagram and around school.',
-  communicate: 'I want it to feel welcoming. Please make it clear that admission is free.',
-  theme: 'I like the look of ’90s gig posters with grainy textures and oversized letters.',
-  composition: 'I’m picturing a big headline, two portraits in the middle, and the event details at the bottom.',
-  typeColors: 'I like cream lettering on black, with deep red accents.',
-  preserve: 'Please keep our original logo and the order of the two portraits.',
+  purpose: "we need something to announce our event on Instagram and around campus",
+  communicate: "we want people to know it's free and feel like they can just drop in",
+  theme: "something like a '90s gig poster with big letters and a bit of grain",
+  composition: "maybe a big headline up top, then the main image and the details below",
+  typeColors: "cream lettering on black, with a little deep red",
+  preserve: "please keep our logo and the order of the two portraits",
   width: '1080',
   height: '1350',
   otherPlatform: 'A banner on the event’s registration page.',
@@ -38,21 +70,21 @@ const fieldExamples = {
   battleVenue: 'Main Hall, 123 Sample Street, Quezon City',
   battleTickets: '₱350 presale, ₱550 walk-in',
   battleSponsors: 'https://drive.google.com/drive/folders/EXAMPLE_FOLDER_ID',
-  battleNotes: 'Make the main matchup the focal point and leave space for sponsor logos at the bottom.',
-  palette: 'I’d like a charcoal background, off-white text, and a little deep purple.',
-  customStyle: 'Post-apocalyptic theme with worn textures and bold typography.',
-  mood: 'I want it to feel loud and competitive, like a street poster for a big match.',
-  inspiration: 'Vintage boxing posters with oversized type and high-contrast portraits.',
+  battleNotes: "can you make the main battle the biggest and keep the sponsor logos near the bottom?",
+  palette: "mostly charcoal and off-white, with a little purple",
+  customStyle: "kind of a post-apocalyptic look, with rough textures and big type",
+  mood: "something intense right away, like a fight-night poster",
+  inspiration: "old boxing posters with big type and punchy portraits",
   peopleNames: 'Alex Reyes — Host; Sam Cruz — Guest performer',
   sponsorCount: '3',
-  instructions: 'Keep the smallest text readable on phones and leave space for a QR code.',
-  considerations: 'We need time for one review before the event announcement.',
+  instructions: "please keep the small text readable on a phone and leave space for a QR code",
+  considerations: "we'd like a day to review it before the announcement",
   name: 'Alex Reyes',
   email: 'alex@example.com',
   facebook: 'https://www.facebook.com/your.profile',
   instagram: '@yourusername',
   otherContact: 'Viber: +63 9XX XXX XXXX',
-  message: 'Please reach me by email after 5:00 PM on weekdays.',
+  message: "email works best for me, usually after 5 pm",
 }
 
 const labelExamples = {
@@ -118,8 +150,7 @@ const labelExamples = {
 }
 
 export function inquiryExample(field, commission) {
-  const example = field.id === 'quickBrief' ? shortBriefExamples[commission] :
-    field.placeholder ?? fieldExamples[field.id] ?? labelExamples[field.label] ??
+  const example = field.placeholder ?? serviceExamples[commission]?.[field.id] ?? fieldExamples[field.id] ?? labelExamples[field.label] ??
     (field.type === 'links' ? 'https://example.com/references' : undefined)
   return example ? 'ex. ' + example : undefined
 }

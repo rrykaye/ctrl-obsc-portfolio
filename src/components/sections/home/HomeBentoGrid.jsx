@@ -9,9 +9,8 @@ import ContactCTA from './ContactCTA'
 import styles from './Home.module.css'
 
 export default function HomeBentoGrid() {
-  const [paused, setPaused] = useState(false)
   return (
-    <div className={styles.home} data-motion-paused={paused}>
+    <div className={styles.home}>
       <div className={styles.grid}>
         <ProfileCard />
         <InstructionBanner />
@@ -22,14 +21,6 @@ export default function HomeBentoGrid() {
         <ExperienceCard />
         <ContactCTA animateArtwork />
       </div>
-      <div className="mt-3 flex justify-end motion-reduce:hidden">
-        <IconButton variant="ghost" size="sm" icon={paused ? Play : Pause}
-          aria-label={paused ? 'Resume decorative animations' : 'Pause decorative animations'}
-          onClick={() => setPaused(previous => !previous)} />
-      </div>
     </div>
   )
 }
-import { useState } from 'react'
-import { Pause, Play } from 'lucide-react'
-import { IconButton } from '../../ui'

@@ -63,11 +63,11 @@ export default function MatchupField({ value, onValueChange, onBlur, required, .
           </span>
           {index === 0 && <InquiryHighlight>Main event</InquiryHighlight>}
           <button type="button" role="switch" aria-label={'Tournament for ' + name} aria-checked={tournament}
-            className="group/tournament relative inline-grid min-h-6! shrink-0 cursor-pointer grid-cols-[1.75rem_4.75rem] items-center rounded-full border border-stroke-default bg-surface-end p-px text-[11px] leading-4 font-medium text-[#bdbdbd] hover:border-stroke-hover"
+            className="group/tournament relative inline-grid min-h-6! shrink-0 cursor-pointer grid-cols-[1.75rem_4.75rem] items-center rounded-full border border-stroke-default bg-surface-end p-px text-[11px] leading-4 font-medium text-(--color-interface-muted) hover:border-stroke-hover"
             onClick={() => save(matchups.map((matchup, position) => position === index ? { ...matchup, tournament: !tournament } : matchup), draft)}>
             <span aria-hidden="true" className="pointer-events-none absolute inset-y-px left-px w-7 rounded-full bg-stroke-default group-aria-checked/tournament:w-[4.75rem] group-aria-checked/tournament:translate-x-7 group-aria-checked/tournament:bg-[#bdbdbd] motion-safe:transition-[translate,width,background-color] motion-safe:duration-(--motion-normal) motion-safe:ease-(--ease-entrance)" />
-            <span aria-hidden="true" className="relative justify-self-center text-[#ffffff] group-aria-checked/tournament:text-[#bdbdbd] motion-safe:transition-colors motion-safe:duration-(--motion-fast)">Off</span>
-            <span aria-hidden="true" className="relative inline-flex items-center justify-center gap-0.5 group-aria-checked/tournament:text-background motion-safe:transition-colors motion-safe:duration-(--motion-fast)">
+            <span aria-hidden="true" className="relative justify-self-center text-[#ffffff] group-aria-checked/tournament:text-(--color-interface-muted) motion-safe:transition-colors motion-safe:duration-(--motion-fast)">Off</span>
+            <span aria-hidden="true" className="relative inline-flex items-center justify-center gap-0.5 group-aria-checked/tournament:text-[#141414] motion-safe:transition-colors motion-safe:duration-(--motion-fast)">
               <StarsIcon size={11} /> Tournament
             </span>
           </button>

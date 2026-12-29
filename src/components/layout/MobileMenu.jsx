@@ -4,7 +4,7 @@ import { Menu, X } from 'lucide-react'
 import { Card, IconButton } from '../ui'
 import { ProjectLink, Navigation } from './Navigation'
 
-export default function MobileMenu() {
+export default function MobileMenu({ themeToggle }) {
   const [open, setOpen] = useState(false)
   const toggle = useRef(null)
   const id = useId()
@@ -32,9 +32,12 @@ export default function MobileMenu() {
 
   return (
     <div className="contents md:hidden">
-      <IconButton ref={toggle} icon={open ? X : Menu} variant="ghost" size="lg"
+      <div className="flex items-center justify-self-end gap-2">
+        {themeToggle}
+        <IconButton ref={toggle} icon={open ? X : Menu} variant="ghost" size="lg"
         className="justify-self-end" aria-label={open ? 'Close menu' : 'Open menu'}
         aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} />
+      </div>
       <div id={id} hidden={!open} className="opening-panel absolute inset-x-0 top-full max-h-[calc(100dvh_-_4rem)] overflow-y-auto pb-4">
         <Card className="flex flex-col items-center gap-content-gap">
           <Navigation label="Mobile" className="flex-col gap-1" onSelect={close} />

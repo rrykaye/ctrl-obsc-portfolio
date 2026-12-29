@@ -39,7 +39,7 @@ export default function InquiryQuestion({ field, value, change, reuse, error, at
       <legend className={['start', 'commission'].includes(id) ? 'sr-only' : 'mb-2 w-full text-body-default font-medium'}>
         <span className="flex items-center justify-between gap-2">
           <span id={optionHelpId + '-label'}>
-            {label}{field.multiple && <span className="text-body-small font-regular text-[#bdbdbd]"> · Select all that apply</span>}
+            {label}{field.multiple && <span className="text-body-small font-regular text-(--color-interface-muted)"> · Select all that apply</span>}
           </span>
           {field.multiple && <button type="button" aria-disabled={!value?.length}
             className="min-h-8! shrink-0 cursor-pointer rounded-full px-2 text-body-small font-regular text-action-focus aria-disabled:cursor-default aria-disabled:opacity-50 hover:bg-action/20 aria-disabled:hover:bg-transparent"
@@ -57,7 +57,7 @@ export default function InquiryQuestion({ field, value, change, reuse, error, at
           const otherCommission = id === 'commission' && option === 'Other Commission'
           const description = field.descriptions?.[option]
           const helpId = description && !field.ratios ? `${optionHelpId}-${index}` : undefined
-          const cardClass = `flex min-w-0 min-h-target cursor-pointer items-center gap-2.5 rounded-full border border-stroke-default hover:border-stroke-hover hover:bg-surface-start has-checked:border-action-focus/65 has-checked:bg-action/15 has-disabled:cursor-not-allowed has-disabled:opacity-50 motion-safe:transition-[background-color,border-color,scale] motion-safe:duration-(--motion-fast) motion-safe:active:scale-[.99] ${field.multiple ? 'py-[calc(0.5rem_-_4px)] pr-3 pl-[calc(1.25rem_+_2px)]' : 'px-3 py-2'} ${otherCommission && followUp ? 'h-[52px] self-start' : ''} ${contactOptions ? 'has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-action-focus' : ''}`
+          const cardClass = `flex min-w-0 min-h-target cursor-pointer items-center gap-2.5 rounded-full border border-stroke-default bg-(--inquiry-choice-surface) hover:border-stroke-hover hover:bg-(--inquiry-choice-hover) has-checked:border-action-focus/65 has-checked:bg-action/15 has-disabled:cursor-not-allowed has-disabled:opacity-50 motion-safe:transition-[background-color,border-color,scale] motion-safe:duration-(--motion-fast) motion-safe:active:scale-[.99] ${field.multiple ? 'py-[calc(0.5rem_-_4px)] pr-3 pl-[calc(1.25rem_+_2px)]' : 'px-3 py-2'} ${otherCommission && followUp ? 'h-[52px] self-start' : ''} ${contactOptions ? 'has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-action-focus' : ''}`
           const control = field.multiple ? <InquiryCheckbox name={id} value={option} checked={checked} className="order-last"
               aria-describedby={helpId}
               onChange={() => change(id, toggleChoice(value ?? [], option, field.exclusive))} />
@@ -70,7 +70,7 @@ export default function InquiryQuestion({ field, value, change, reuse, error, at
             onFocus={helpId ? () => setPreviewOption(option) : undefined}
             onBlur={helpId ? () => setPreviewOption(null) : undefined}>
             {control}
-            {(ratio || ContactIcon) && <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center text-[#eeeeee]">
+            {(ratio || ContactIcon) && <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center text-(--color-interface-text)">
               {ratio && <span className="h-3.5 rounded-xs border border-current" style={{ aspectRatio: ratio }} />}
               {ContactIcon && <ContactIcon size={26} strokeWidth={1.5} />}
             </span>}
@@ -83,7 +83,7 @@ export default function InquiryQuestion({ field, value, change, reuse, error, at
                 <InquiryHighlight>Recommended</InquiryHighlight>
               )}
               {featuredService && <InquiryHighlight>Most requested</InquiryHighlight>}
-              {field.ratios && description && <small className="text-body-small whitespace-nowrap text-[#bdbdbd]"> [{description}]</small>}
+              {field.ratios && description && <small className="text-body-small whitespace-nowrap text-(--color-interface-muted)"> [{description}]</small>}
               {id === 'format' && flipTopSize && option === 'Portrait' && <span className="ml-2 inline-block"><InquiryHighlight>Battle Rap Poster default</InquiryHighlight></span>}
             </span>
             {helpId && <span id={helpId} hidden>{description}</span>}
@@ -91,7 +91,7 @@ export default function InquiryQuestion({ field, value, change, reuse, error, at
         })}
         {followUp}
       </div>
-      {hasPreview && <p aria-hidden="true" className="mt-3 flex items-center gap-2 text-body-small text-[#bdbdbd]">
+      {hasPreview && <p aria-hidden="true" className="mt-3 flex items-center gap-2 text-body-small text-(--color-interface-muted)">
         <InfoCircleIcon size={20} className="shrink-0 text-info-text" />
         <span>{field.descriptions[preview] ? <><span className="font-medium">{preview}</span> · {field.descriptions[preview]}</>
           : 'Preview a style by hovering or selecting it.'}</span>
@@ -100,7 +100,7 @@ export default function InquiryQuestion({ field, value, change, reuse, error, at
     </fieldset>
   )
   if (type === 'checkbox') return <div className="grid gap-4">
-    <p id={id + '-local-preview'} className="flex items-start gap-2 text-body-small text-[#bdbdbd]">
+    <p id={id + '-local-preview'} className="flex items-start gap-2 text-body-small text-(--color-interface-muted)">
       <InfoCircleIcon aria-hidden="true" size={16} className="mt-0.5 shrink-0 text-info-text" />
       <span>{emailEnabled
         ? 'Your answers, contact details, and reference links will be sent to Carlo. The sending result opens in a new tab.'
@@ -108,7 +108,7 @@ export default function InquiryQuestion({ field, value, change, reuse, error, at
     </p>
     <section aria-labelledby={id + '-disclaimer'} className="grid gap-2.5 rounded-obsc-lg bg-(--inquiry-field-surface) px-4 py-4 sm:px-5">
       <h3 id={id + '-disclaimer'} className="text-body-default font-medium">PLEASE NOTE:</h3>
-      {disclaimer.map(paragraph => <p key={paragraph} className="text-body-small text-[#bdbdbd]">{paragraph}</p>)}
+      {disclaimer.map(paragraph => <p key={paragraph} className="text-body-small text-(--color-interface-muted)">{paragraph}</p>)}
     </section>
     <label className="flex min-h-target cursor-pointer items-start gap-3 py-2.5 text-body-default font-regular">
       <InquiryCheckbox required checked={!!value} className="mt-0.5"

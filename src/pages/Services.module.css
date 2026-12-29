@@ -72,7 +72,7 @@
 
 .serviceTitle {
   margin-block-end: 0.5rem;
-  color: #aaa1af;
+  color: var(--color-interface-muted);
   text-transform: uppercase;
 }
 
@@ -279,8 +279,6 @@
   .related > :last-child > div:first-of-type { margin-block-start: calc(-1 * var(--inset)); }
 }
 
-.motionToggle { justify-self: end; }
-
 @media (prefers-reduced-motion: no-preference) {
   .header img, .categories li img, .coil, .coilRight {
     animation: artwork-pulse 1.4s ease-in-out infinite;
@@ -304,11 +302,6 @@
   .coilRight img { animation: coil-spin 12s linear infinite; }
 
   .eyes { animation: artwork-pulse 1.4s ease-in-out infinite, eyes-breathe 1.4s ease-in-out infinite; }
-
-  .page[data-motion-paused="true"] img,
-  .page[data-motion-paused="true"] :is(.coilRight, .smileys) {
-    animation-play-state: paused;
-  }
 
   @keyframes artwork-pulse {
     50% { opacity: .6; }
@@ -335,6 +328,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .page .motionToggle { display: none; }
-}

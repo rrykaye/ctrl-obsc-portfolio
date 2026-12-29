@@ -65,8 +65,8 @@ function EducationCard() {
 
 export default function Credentials() {
   return <div className={styles.layout}>
-    <img className={`illustration-pulse ${styles.spiral}`} src={home.contact.spiral} alt="" loading="lazy" />
-    <img className={`illustration-pulse ${styles.spiral} ${styles.spiralRight}`} src={home.contact.spiral} alt="" loading="lazy" />
+    <img className={`illustration-pulse ${styles.spiral}`} data-theme-ink src={home.contact.spiral} alt="" loading="lazy" />
+    <img className={`illustration-pulse ${styles.spiral} ${styles.spiralRight}`} data-theme-ink src={home.contact.spiral} alt="" loading="lazy" />
     <div className={styles.sidebar}><ProfileSidebar /><SkillsCard /></div>
     <div className={styles.main}><BiographyCard /><ExperienceTimeline /><EducationCard /></div>
   </div>

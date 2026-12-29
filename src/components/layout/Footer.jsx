@@ -5,7 +5,7 @@ import { Navigation } from './Navigation'
 
 export default function Footer() {
   return (
-    <footer className="bg-background text-[#fff]">
+    <footer className="bg-background text-copy">
       <Container className="flex flex-col items-center gap-content-gap py-8">
         <BrandLink />
         <Navigation label="Footer" className="flex-wrap justify-center gap-x-5 md:gap-x-8" />

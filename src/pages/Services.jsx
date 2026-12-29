@@ -1,5 +1,3 @@
-﻿import { useState } from 'react'
-import { Pause, Play } from 'lucide-react'
 import leftHand from '../assets/services/hand-left.png'
 import rightHand from '../assets/services/hand-right.png'
 import smileys from '../assets/services/smileys.png'
@@ -7,7 +5,7 @@ import eyes from '../assets/services/eyes.png'
 import CredentialsCard from '../components/sections/home/CredentialsCard'
 import ContactCTA from '../components/sections/home/ContactCTA'
 import SocialProfilesCard from '../components/sections/home/SocialProfilesCard'
-import { Card, IconButton, Typography } from '../components/ui'
+import { Card, Typography } from '../components/ui'
 import { home } from '../data/home'
 import styles from './Services.module.css'
 
@@ -21,28 +19,26 @@ const descriptions = [
 ]
 
 export default function Services() {
-  const [paused, setPaused] = useState(false)
-
   return (
-    <div className={styles.page} data-motion-paused={paused}>
+    <div className={styles.page}>
       <div className={styles.overview}>
-        <img className={styles.coil} src={home.contact.spiral} alt="" />
+        <img className={styles.coil} data-theme-ink src={home.contact.spiral} alt="" />
         <div className={styles.coilRight} aria-hidden="true">
-          <img src={home.contact.spiral} alt="" width="800" height="800" />
+          <img data-theme-ink src={home.contact.spiral} alt="" width="800" height="800" />
         </div>
         <header className={styles.header}>
-          <img src={leftHand} alt="" />
+          <img data-theme-ink src={leftHand} alt="" />
           <Typography as="h1" variant="h1" weight="bold">Services</Typography>
-          <img src={rightHand} alt="" />
+          <img data-theme-ink src={rightHand} alt="" />
         </header>
         <Card className={styles.categories}>
           <div className={styles.smileys} aria-hidden="true">
-            <img src={smileys} width="800" height="800" alt="" />
+            <img data-theme-ink src={smileys} width="800" height="800" alt="" />
           </div>
           <ul aria-label="Service categories">
             {categories.map((name, index) => (
               <li key={name}>
-                <img src={home.services.images[index]} width="800" height="800" alt="" />
+                <img data-theme-ink src={home.services.images[index]} width="800" height="800" alt="" />
                 <span>{name}</span>
               </li>
             ))}
@@ -59,13 +55,9 @@ export default function Services() {
       </div>
       <div className={styles.related}>
         <SocialProfilesCard />
-        <ContactCTA showSpiral={false} decoration={<img className={styles.eyes} src={eyes} alt="" />} className={styles.contact} />
+        <ContactCTA showSpiral={false} decoration={<img className={styles.eyes} data-theme-ink src={eyes} alt="" />} className={styles.contact} />
         <CredentialsCard />
       </div>
-      <IconButton type="button" variant="ghost" size="sm"
-        icon={paused ? Play : Pause} className={styles.motionToggle}
-        aria-label={paused ? 'Resume decorative animations' : 'Pause decorative animations'}
-        onClick={() => setPaused(previous => !previous)} />
     </div>
   )
 }

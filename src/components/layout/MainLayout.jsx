@@ -33,6 +33,24 @@ export default function MainLayout() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-background">
+      <svg aria-hidden="true" focusable="false" width="0" height="0" className="absolute">
+        <filter id="light-brand-purple" colorInterpolationFilters="sRGB">
+          <feColorMatrix type="saturate" values="0" />
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues="0.98 0.439216" />
+            <feFuncG type="table" tableValues="0.97 0.047059" />
+            <feFuncB type="table" tableValues="0.98 0.588235" />
+          </feComponentTransfer>
+        </filter>
+        <filter id="light-icon-purple" colorInterpolationFilters="sRGB">
+          <feColorMatrix type="saturate" values="0" />
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues="0.97 0.31" />
+            <feFuncG type="table" tableValues="0.95 0.03" />
+            <feFuncB type="table" tableValues="0.98 0.42" />
+          </feComponentTransfer>
+        </filter>
+      </svg>
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-30 focus:bg-background focus:p-3"
         onClick={event => {
           event.preventDefault()

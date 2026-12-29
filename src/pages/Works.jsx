@@ -31,17 +31,17 @@ function Gallery({ items, title, headingAs }) {
               priority={!isSketches && groupIndex === 0 && index < 3}
               titleAction={project.detail && (
                 <Link className={styles.arrow} to={`/works/${project.slug}`} aria-label={`View ${project.title}`}>
-                  <img src={symbol} alt="" width="799" height="562" />
+                  <img data-theme-ink src={symbol} alt="" width="799" height="562" />
                 </Link>
               )}
               className={styles.project}
             />
           ))}
-          <img className={`illustration-bob ${styles.smiley}`} src={groupIndex === 2 ? alternateSmiley : smiley}
+          <img className={`illustration-bob ${styles.smiley}`} data-light-brand src={groupIndex === 2 ? alternateSmiley : smiley}
             alt="" width="800" height="800" loading="lazy" />
         </div>
       ))}
-      <img className={styles.divider} src={divider} alt="" loading="lazy" />
+      <img className={styles.divider} data-theme-ink src={divider} alt="" loading="lazy" />
     </section>
   )
 }

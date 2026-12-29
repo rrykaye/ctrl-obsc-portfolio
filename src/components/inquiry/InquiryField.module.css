@@ -1,18 +1,18 @@
 .field:autofill,
 .field:-webkit-autofill {
   box-shadow: inset 0 0 0 100px var(--inquiry-field-surface);
-  -webkit-text-fill-color: #eeeeee;
+  -webkit-text-fill-color: var(--color-interface-text);
 }
 
 .example::placeholder {
-  color: var(--inquiry-field-border);
+  color: var(--color-interface-placeholder);
   font-size: calc(var(--text-body-default) - 2px);
   font-style: italic;
   opacity: 1;
 }
 
 .field[data-empty-date-time]:not(:focus) {
-  color: var(--inquiry-field-border);
+  color: var(--color-interface-placeholder);
 
   &::-webkit-datetime-edit {
     color: inherit;
