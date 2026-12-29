@@ -105,7 +105,7 @@ export default function MatchupField({ value, onValueChange, onBlur, required, .
             save([...matchups, ...names.map(newMatchup)])
           }} />
       </div>
-      <button type="button" className={`shrink-0 cursor-pointer rounded-full px-3 text-body-small disabled:opacity-50 ${editing ? 'text-action-focus hover:bg-action/20' : 'text-success-text enabled:hover:bg-success-surface'}`}
+      <button type="button" className={`min-h-target! shrink-0 cursor-pointer rounded-full px-3 text-body-small disabled:opacity-50 ${editing ? 'text-action-focus hover:bg-action/20' : 'text-success-text enabled:hover:bg-success-surface'}`}
         disabled={!canSave} onMouseDown={event => event.preventDefault()} onClick={() => { saveText(); input.current?.focus() }}>
         {editing ? 'Save' : 'Add'}
       </button>
