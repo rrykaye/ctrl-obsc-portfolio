@@ -292,9 +292,9 @@ export default function PosterInquiry() {
       </section>
       <div className={last ? 'grid gap-3 sm:flex sm:flex-wrap sm:justify-end' : 'flex flex-wrap justify-end gap-3'}>
         <Button variant="outline" aria-label="Previous" disabled={!index || busy} onClick={()=>go(flow[index-1],editing)}
-          className="min-w-[112px] border-white/65 disabled:border-stroke-default disabled:bg-transparent">Prev</Button>
+          className="min-h-10! border-white/65 disabled:border-stroke-default disabled:bg-transparent">Prev</Button>
         <Button type="submit" variant="outline" loading={busy} loadingIcon={HourglassIcon}
-          className={inquiryAccent + ' min-w-[112px] hover:border-action-focus! hover:bg-action/25' + (last ? ' max-sm:w-full' : '')}>
+          className={inquiryAccent + ' min-h-10! hover:border-action-focus! hover:bg-action/25' + (last ? ' max-sm:w-full' : '')}>
           {last?'SUBMIT CREATIVE BRIEF':editing?'Save and review':'Next'}
         </Button>
       </div>
