@@ -143,7 +143,7 @@ export default function InquiryDateTimePicker({ kind, label, value, onSelect, in
         animate={{ opacity: 1, pointerEvents: 'auto' }}
         exit={reduced ? undefined : { opacity: 0, pointerEvents: 'none' }}
         transition={{ duration: reduced ? 0 : 0.15, ease: 'easeOut' }}
-        className={`pointer-events-auto absolute top-full left-0 z-30 mt-1 w-[17rem] max-w-full rounded-obsc-lg bg-surface-end p-3 text-(--color-interface-text) shadow-obsc-lg ${date ? 'border border-brand-primary' : ''}`}>
+        className="pointer-events-auto absolute top-full left-0 z-30 mt-1 w-[17rem] max-w-full rounded-obsc-lg bg-surface-end p-3 text-(--color-interface-text) shadow-obsc-lg">
         <Choices value={value} select={next => { onSelect(next); close() }} />
       </motion.div>}
     </AnimatePresence>
