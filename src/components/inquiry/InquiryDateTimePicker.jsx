@@ -8,6 +8,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
 const twoDigits = number => String(number).padStart(2, '0')
 const buttonStyle = 'min-h-8! cursor-pointer rounded-obsc-sm px-2 text-[14px] hover:bg-action/20 focus-visible:bg-action/20 motion-safe:transition-colors motion-safe:duration-(--motion-fast)'
+const timeAction = buttonStyle.replace('min-h-8!', 'min-h-11!')
 const timeControl = 'h-10 min-w-0 w-full rounded-obsc-sm border border-(--inquiry-field-border) bg-(--inquiry-field-surface) px-2 text-body-default text-(--color-interface-text)'
 
 function DateChoices({ value, select }) {
@@ -51,33 +52,34 @@ function DateChoices({ value, select }) {
 
 function TimeChoices({ value, select }) {
   const [initialHour, initialMinute] = /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value) ? value.split(':').map(Number) : [12, 0]
-  const hour = useRef(null)
-  const minute = useRef(null)
+  const [hour, setHour] = useState(initialHour % 12 || 12)
+  const [minute, setMinute] = useState(initialMinute)
   const [period, setPeriod] = useState(initialHour < 12 ? 'AM' : 'PM')
   const togglePeriod = () => setPeriod(previous => previous === 'AM' ? 'PM' : 'AM')
 
   function applyTime() {
-    if (!hour.current.reportValidity() || !minute.current.reportValidity()) return
-    const hours = Number(hour.current.value) % 12 + (period === 'PM' ? 12 : 0)
-    select(twoDigits(hours) + ':' + twoDigits(Number(minute.current.value)))
+    const hours = hour % 12 + (period === 'PM' ? 12 : 0)
+    select(twoDigits(hours) + ':' + twoDigits(minute))
   }
 
   return <>
-    <div className="grid grid-cols-3 gap-2" onKeyDown={event => {
-      if (event.key !== 'Enter' || event.target.type !== 'number') return
-      event.preventDefault()
-      applyTime()
-    }}>
-      <label className="grid gap-1 text-[15px] text-(--color-interface-muted)">Hour
-        <input ref={hour} required type="number" min={1} max={12} defaultValue={initialHour % 12 || 12} className={timeControl} />
+    <div className="grid grid-cols-3 gap-2">
+      <label className="grid min-w-0 gap-1 text-[15px] text-(--color-interface-muted)">Hour
+        <select value={hour} onChange={event => setHour(Number(event.target.value))}
+          className={timeControl + ' min-h-11 cursor-pointer'}>
+          {Array.from({ length: 12 }, (_, index) => <option key={index + 1} value={index + 1}>{index + 1}</option>)}
+        </select>
       </label>
-      <label className="grid gap-1 text-[15px] text-(--color-interface-muted)">Minute
-        <input ref={minute} required type="number" min={0} max={59} defaultValue={twoDigits(initialMinute)} className={timeControl} />
+      <label className="grid min-w-0 gap-1 text-[15px] text-(--color-interface-muted)">Minute
+        <select value={minute} onChange={event => setMinute(Number(event.target.value))}
+          className={timeControl + ' min-h-11 cursor-pointer'}>
+          {Array.from({ length: 60 }, (_, index) => <option key={index} value={index}>{twoDigits(index)}</option>)}
+        </select>
       </label>
       <div className="grid gap-1 text-[15px] text-(--color-interface-muted)">
         <span aria-hidden="true">Period</span>
         <button type="button" aria-label={`Period: ${period.toLowerCase()}. Switch to ${period === 'AM' ? 'pm' : 'am'}`}
-          className={timeControl + ' flex min-h-10! cursor-pointer items-center justify-between gap-1 hover:bg-action/15 motion-safe:transition-colors motion-safe:duration-(--motion-fast)'}
+          className={timeControl + ' flex min-h-11! cursor-pointer items-center justify-between gap-1 hover:bg-action/15 motion-safe:transition-colors motion-safe:duration-(--motion-fast)'}
           onClick={togglePeriod} onKeyDown={event => {
             if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return
             event.preventDefault()
@@ -89,8 +91,8 @@ function TimeChoices({ value, select }) {
       </div>
     </div>
     <div className="mt-3 flex justify-between text-action-focus">
-      <button type="button" className={buttonStyle + ' text-[16px]!'} onClick={() => select('')}>Clear</button>
-      <button type="button" className={buttonStyle + ' rounded-full! border border-brand-primary bg-action/15 text-[16px]! hover:border-action-focus'} onClick={applyTime}>Set time</button>
+      <button type="button" className={timeAction + ' text-[16px]!'} onClick={() => select('')}>Clear</button>
+      <button type="button" className={timeAction + ' rounded-full! border border-brand-primary bg-action/15 text-[16px]! hover:border-action-focus'} onClick={applyTime}>Set time</button>
     </div>
   </>
 }
