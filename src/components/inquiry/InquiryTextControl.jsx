@@ -41,9 +41,7 @@ export default function InquiryTextControl({ controlRef, kind, name, fieldLabel,
   const canClear = !dateTime && kind !== 'number' && Boolean(value)
   const fieldClass = `${styles.field} ${styles.example} h-target! min-h-target bg-(--inquiry-choice-surface) pl-[52px] text-body-default font-regular text-(--color-interface-text) [--color-stroke-default:var(--inquiry-field-border)] focus-visible:outline-offset-[-2px] aria-invalid:focus-visible:outline-offset-2`
   const padding = canClear ? ' pr-[52px]' : ' pr-5'
-  return <div className="group relative min-w-0" onBlur={dateTime ? event => {
-    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setPickerOpen(false)
-  } : undefined}>
+  return <div className={'group relative min-w-0' + (pickerOpen ? ' z-30' : '')}>
     <Control ref={input} name={name} value={dateTime && !editingSchedule ? displayScheduleValue(kind, value) : value}
       placeholder={dateTime ? (kind === 'date' ? 'yyyy-mm-dd' : 'hh:mm (24-hour)') : placeholder}
       onFocus={dateTime ? () => setEditingSchedule(true) : undefined}

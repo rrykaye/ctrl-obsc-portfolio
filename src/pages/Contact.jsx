@@ -33,7 +33,7 @@ function ContactInfo() {
           <div>
             <h3>Contact me</h3>
             <p>{credentials.name}</p>
-            <p>09XX XXX XXXX</p>
+            <p>09** *** ****</p>
           </div>
         </div>
         <div>
