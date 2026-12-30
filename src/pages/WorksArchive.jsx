@@ -2,6 +2,7 @@ import { Star } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { artworkUrl, folders } from '../data/worksArchive'
 import { projects, sketches } from '../data/works'
+import RevealImage from '../components/ui/RevealImage'
 import styles from './WorksArchive.module.css'
 
 const projectFolder = { id: 'projects', title: 'Showcase', items: projects }
@@ -49,7 +50,7 @@ function Folder({ folder, first }) {
       <span className={styles.back} aria-hidden="true" />
       <span className={styles.teasers} aria-hidden="true">
         {teasers.map((src, index) => (
-          <img key={src} data-position={index} src={src} alt=""
+          <RevealImage key={src} data-position={index} src={src} alt=""
             loading={first ? 'eager' : 'lazy'} decoding="async" />
         ))}
       </span>

@@ -92,3 +92,14 @@
   .teasers { transition: none; }
   .folder:is(:hover, :focus-visible) .teasers { transform: none; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .teasers img[data-photo-reveal="ready"] {
+    animation: teaser-photo-entrance var(--motion-moderate) var(--ease-entrance) both;
+  }
+
+  @keyframes teaser-photo-entrance {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}

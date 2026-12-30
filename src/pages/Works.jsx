@@ -79,7 +79,7 @@ export default function Works() {
               setQuery('')
               searchInput.current?.focus()
             }}>
-              <X size={15} aria-hidden="true" />
+              <X size={12} aria-hidden="true" />
             </button>}
           </div>
           <details className={styles.archiveSort}
