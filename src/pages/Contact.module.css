@@ -51,6 +51,9 @@
   padding-top: 1.25rem;
   border-top: var(--stroke-default) solid var(--color-stroke-default);
 }
+:global([data-theme='light']) .form :is(input, textarea) {
+  background-color: var(--inquiry-field-surface);
+}
 .form input, .form button { border-radius: var(--radius-tag); }
 .form textarea {
   min-block-size: 7rem;

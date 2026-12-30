@@ -30,7 +30,11 @@ function ContactInfo() {
         </div>
         <div>
           <span className={styles.infoIcon}><img data-light-purple src={phone} alt="" /></span>
-          <div><h3>Contact me</h3>{credentials.name}</div>
+          <div>
+            <h3>Contact me</h3>
+            <p>{credentials.name}</p>
+            <p>09XX XXX XXXX</p>
+          </div>
         </div>
         <div>
           <span className={styles.infoIcon}><img data-light-purple src={locationIcon} alt="" /></span>

@@ -25,6 +25,7 @@ const reviewHeadings = {
   commission: 'Service',
   start: 'Design approach',
   quickBrief: 'Project brief',
+  purpose: 'Project brief',
   category: 'Poster category',
   style: 'Visual style',
   elements: 'Poster elements',
@@ -56,29 +57,34 @@ function Summary({ sections, edit }) {
   const empty = edit ? sections.filter(section => !section.rows.length) : []
   if (!filled.length && !empty.length) return <p>Your selections will appear here.</p>
   return <div className="grid min-w-0 grid-cols-1 gap-6">
-    {filled.map(({ title, step, rows }) => (
-    <section key={steps.indexOf(step)} className="grid min-w-0 grid-cols-1 gap-3 border-t border-stroke-subtle pt-5 first:border-t-0 first:pt-0">
-      <ReviewSectionHeading title={reviewHeadings[step.fields[0]?.id] ?? title} onAction={edit && (() => edit(step))} />
-      <dl className="grid min-w-0 grid-cols-1 gap-3">
-        {rows.map(row => <div key={row.id} className={implicitLabels.has(row.id)
-          ? 'min-w-0'
-          : 'grid min-w-0 gap-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:items-baseline sm:gap-4'}>
-          <dt className={implicitLabels.has(row.id) ? 'sr-only' : 'text-body-small text-(--color-interface-muted)'}>{reviewLabels[row.id] ?? row.label}</dt>
-          {row.id === 'commission' || row.id === 'start' ? (
-            <dd className="flex flex-wrap gap-1.5">
-              <span className={reviewChip}>{row.value}</span>
-            </dd>
-          ) : (
-            <dd className={row.id === 'quickBrief'
-              ? 'min-w-0 rounded-[12px] border border-(--inquiry-field-border) bg-(--inquiry-field-surface) px-3 py-[calc(0.625rem_-_4px)] text-body-small text-(--color-interface-text) whitespace-pre-wrap wrap-anywhere'
-              : 'min-w-0 text-body-small text-(--color-interface-text) whitespace-pre-line wrap-anywhere'}>
-              {row.value}
-            </dd>
-          )}
-        </div>)}
-      </dl>
-    </section>
-    ))}
+    {filled.map(({ title, step, rows }) => {
+      const firstField = step.fields[0]?.id
+      const isProjectBrief = firstField === 'quickBrief' || firstField === 'purpose'
+      return (
+      <section key={steps.indexOf(step)} className="grid min-w-0 grid-cols-1 gap-3 border-t border-stroke-subtle pt-5 first:border-t-0 first:pt-0">
+        <ReviewSectionHeading title={reviewHeadings[firstField] ?? title} onAction={edit && (() => edit(step))} />
+        <dl className="grid min-w-0 grid-cols-1 gap-3">
+          {rows.map(row => <div key={row.id} className={implicitLabels.has(row.id)
+            ? 'min-w-0'
+            : isProjectBrief
+              ? 'grid min-w-0 gap-1'
+              : 'grid min-w-0 gap-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:items-baseline sm:gap-4'}>
+            <dt className={implicitLabels.has(row.id) ? 'sr-only' : 'text-body-small text-(--color-interface-muted)'}>{reviewLabels[row.id] ?? row.label}</dt>
+            {row.id === 'commission' || row.id === 'start' ? (
+              <dd className="flex flex-wrap gap-1.5">
+                <span className={reviewChip}>{row.value}</span>
+              </dd>
+            ) : (
+              <dd className={isProjectBrief
+                ? 'min-w-0 rounded-[12px] border border-(--inquiry-field-border) bg-(--inquiry-field-surface) px-3 py-[calc(0.625rem_-_4px)] text-body-small text-(--color-interface-text) whitespace-pre-wrap wrap-anywhere'
+                : 'min-w-0 text-body-small text-(--color-interface-text) whitespace-pre-line wrap-anywhere'}>
+                {row.value}
+              </dd>
+            )}
+          </div>)}
+        </dl>
+      </section>
+      )})}
     {empty.length > 0 && <details className="border-t border-stroke-subtle pt-5">
       <summary className="cursor-pointer text-body-default font-medium text-action-focus">Add optional details</summary>
       <ul className="mt-2 grid gap-3">
