@@ -4,13 +4,15 @@ import { lazy, Suspense, useEffect } from 'react'
 import Contact from './pages/Contact'
 import Home from './pages/Home'
 import Services from './pages/Services'
-import Works from './pages/Works'
+import Works, { WorksGallery } from './pages/Works'
 import WorkDetail from './pages/WorkDetail'
+import WorkFolderDetail from './pages/WorkFolderDetail'
 import Credentials from './pages/Credentials'
 import MainLayout from './components/layout/MainLayout'
 import { Typography } from './components/ui'
 import { pages } from './data/navigation'
 import { projects } from './data/works'
+import folders from './data/worksArchive.json'
 import mascot from './assets/home/mascot.png'
 
 const PosterInquiry = lazy(() => import('./pages/PosterInquiry'))
@@ -24,7 +26,11 @@ function PageTitle() {
     const page = pages.find(({ path }) => matchPath(path, pathname))
     const work = matchPath('/works/:slug', pathname)
     const project = work && projects.find(({ slug, detail }) => detail && slug === work.params.slug)
-    const title = page?.label ?? project?.title ?? (
+    const archive = matchPath('/works/folders/:folderId', pathname)
+    const folder = archive && folders.find(({ id }) => id === archive.params.folderId)
+    const galleryTitle = archive?.params.folderId === 'projects' ? 'Highlights'
+      : archive?.params.folderId === 'sketches' ? 'Sketches' : undefined
+    const title = page?.label ?? project?.title ?? folder?.title ?? galleryTitle ?? (
       matchPath('/start-a-project', pathname) ? 'Inquire' : 'Page not found'
     )
 
@@ -67,6 +73,9 @@ export default function App() {
               <PosterInquiry />
             </Suspense>
           } />
+          <Route path="/works/folders/projects" element={<WorksGallery collection="projects" />} />
+          <Route path="/works/folders/sketches" element={<WorksGallery collection="sketches" />} />
+          <Route path="/works/folders/:folderId" element={<WorkFolderDetail />} />
           <Route path="/works/:slug" element={<WorkDetail />} />
           <Route path="*" element={<NotFound />} />
         </Route>

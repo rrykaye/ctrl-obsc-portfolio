@@ -4,9 +4,41 @@
   container-type: inline-size;
 }
 
-.title {
+.pageTitle, .recentTitle, .title {
   text-transform: uppercase;
   margin-bottom: var(--spacing-grid-gap);
+}
+
+.archiveHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-grid-gap);
+  margin-bottom: var(--spacing-grid-gap);
+}
+.archiveHeader .pageTitle { margin: 0; }
+.archiveArt {
+  display: flex;
+  align-items: center;
+  gap: clamp(.5rem, 1.6cqw, 1.25rem);
+  pointer-events: none;
+}
+.archiveArt img {
+  width: clamp(1.75rem, 4.75cqw, 3.5rem);
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.archiveArt img:first-child { rotate: -12deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .archiveArt img:first-child { animation: illustration-pulse 5.6s ease-in-out infinite; }
+  .archiveArt img:last-child { animation: illustration-bob 4.8s ease-in-out infinite; }
+}
+
+.recentTitle {
+  padding-inline-start: var(--spacing-card-padding);
+  margin-bottom: var(--spacing-content-gap);
+  font-size: clamp(1.5rem, 3cqw, 2.5rem);
+  line-height: 1.1;
 }
 
 .group {
@@ -19,6 +51,7 @@
 .group + .group { margin-top: var(--spacing-grid-gap); }
 .smiley { display: none; }
 .divider { width: min(75%, 34rem); margin: 3rem auto; }
+.archiveDivider { width: min(75%, 34rem); margin: 0 auto var(--spacing-card-padding); }
 .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--spacing-content-gap); }
 
 .works [data-category] {
@@ -33,6 +66,12 @@
 .works [data-category="Poster Design"] { --badge: #8738d4; }
 .works [data-category="Social Media"] { --badge: #bc3080; }
 .works [data-category="Publication"] { --badge: #330840; }
+.works [data-category="Advertising"] { --badge: #9a3412; }
+.works [data-category="Animation Concept"] { --badge: #1d4ed8; }
+.works [data-category="Product Listings"] { --badge: #0f766e; }
+.works [data-category="Thumbnail Design"] { --badge: #a61b29; }
+.works [data-category="Apparel Design"] { --badge: #3f6212; }
+.works [data-category="Mockups"] { --badge: #475569; }
 
 @media (min-width: 48rem) {
   .group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -40,6 +79,16 @@
 
 @container (min-width: 55rem) {
   .section { position: relative; padding-top: 2.6cqw; }
+  .recentSection { padding-top: 0; }
+  .recentTitle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 26.7%;
+    margin: 0;
+    padding-inline-start: 1.65cqw;
+    font-size: clamp(1.5rem, 3.3cqw, 2.5rem);
+  }
   .section + .section { margin-top: 9.4cqw; }
   .title {
     position: absolute;

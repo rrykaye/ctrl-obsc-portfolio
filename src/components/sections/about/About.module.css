@@ -39,8 +39,8 @@
 
 .intro {
   display: grid;
-  align-content: space-between;
-  gap: var(--spacing-content-gap);
+  align-content: start;
+  gap: clamp(.625rem, 1.1cqw, .875rem);
   padding: var(--spacing-card-padding);
 }
 .intro h2 {
@@ -51,7 +51,7 @@
 .intro > p:first-of-type { line-height: 1.45; }
 .intro .instruction {
   grid-area: auto;
-  margin: 1.25rem 0 0;
+  margin: .375rem 0 0;
   padding-inline: 0.5rem;
   border: 1px solid var(--color-stroke-hover);
   border-radius: var(--radius-bento);
@@ -100,13 +100,12 @@
   }
   .heading { grid-column: 2; }
   .intro {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     padding: 0;
-    gap: var(--spacing-content-gap);
   }
   .intro h2 {
-    margin: var(--spacing-card-padding) 0 0 var(--spacing-card-padding);
-    align-self: end;
+    margin: .5rem 0 0 var(--spacing-card-padding);
+    align-self: center;
   }
   .intro > p:first-of-type {
     grid-column: 1 / -1;
@@ -117,17 +116,23 @@
     margin: 0;
     padding-right: 1rem;
     align-self: start;
-    min-height: max(4rem, 8cqw);
+    min-height: max(4rem, 6.5cqw);
   }
   .instruction > img {
-    width: clamp(4rem, 10cqw, 9rem);
+    width: clamp(4rem, 8.5cqw, 7.5rem);
     margin-top: -2cqw;
   }
+}
+
+@container (min-width: 54rem) {
+  .photo { min-height: 20cqw; }
+  .intro { align-content: center; }
 }
 
 @container (42rem <= width < 54rem) {
   .summary { grid-template-columns: 30% 1fr; }
   .intro { grid-template-columns: 1fr; }
+  .intro h2 { margin-top: var(--spacing-card-padding); }
   .intro .instruction { grid-area: auto; margin: 0 1rem 1rem; }
   .intro > p:first-of-type { margin-bottom: 0.75rem; }
 

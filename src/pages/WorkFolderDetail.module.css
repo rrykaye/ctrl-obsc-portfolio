@@ -1,0 +1,159 @@
+.sections {
+  display: grid;
+  gap: var(--spacing-section-gap);
+  margin-block: var(--spacing-section-gap);
+}
+
+.panels {
+  display: grid;
+  gap: var(--spacing-grid-gap);
+  min-width: 0;
+}
+.squareGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.35rem, 1.29cqw, .875rem);
+}
+.squareGrid > div {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--color-surface-end);
+}
+
+.squareGrid > [data-wide="true"] { grid-column: 1 / -1; }
+
+.artwork {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+  background: var(--color-surface-end);
+}
+.artwork:hover { filter: none; }
+.artwork:focus-visible { outline-offset: calc(-1 * var(--stroke-emphasis)); }
+.panels .artwork img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  scale: none;
+  pointer-events: none;
+}
+.panels .artwork[data-detail] img {
+  object-fit: cover;
+  transform-origin: 50% 30%;
+  scale: 1.65;
+}
+.panels .artwork[data-detail="2"] img { transform-origin: 60% 82%; }
+
+.sections[data-poster-layout="false"] {
+  gap: var(--spacing-card-padding);
+  margin-block: var(--spacing-card-padding);
+}
+.sections[data-poster-layout="false"] > .detailSection { margin-top: 0; }
+.sections[data-poster-layout="true"] { margin-block: 0; }
+.posterCopy h2 {
+  color: var(--color-copy);
+  font-size: clamp(1.75rem, 4cqw, 3.125rem);
+  text-transform: uppercase;
+  line-height: 1.05;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+.detailSection[data-poster="true"] .panels .artwork img { object-fit: cover; }
+.detailSection[data-poster="true"] .panels .artwork[data-detail] img {
+  object-position: var(--poster-focus, center);
+  transform-origin: var(--poster-focus, center);
+  scale: 1.85;
+}
+@container (width < 55rem) {
+  .detailSection > .panels { grid-row: 3; }
+}
+@container (min-width: 55rem) {
+  .detailSection[data-reverse="true"] {
+    grid-template-columns: minmax(0, 775fr) minmax(0, 382fr);
+  }
+  .detailSection[data-reverse="true"] > .panels { grid-area: 1 / 1; }
+  .detailSection[data-reverse="true"] > .posterCopy { grid-area: 1 / 2; }
+}
+
+.featuredFolder {
+  --featured-gap: clamp(.35rem, 1.29cqw, .875rem);
+  display: grid;
+  gap: var(--featured-gap);
+}
+.featuredFolder .squareGrid { gap: var(--featured-gap); }
+@container (min-width: 55rem) {
+  .featuredFolder > .detailSection {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--featured-gap);
+  }
+  .featuredFolder > .detailSection > .panels { grid-column: 2 / -1; }
+}
+.featuredFolder .detailSection .squareGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.featuredFolder .detailSection .squareGrid > :only-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 775 / 516;
+}
+@container (width < 55rem) {
+  .featuredTitle { display: grid; }
+  .featuredFolder .detailSection > .panels { grid-row: auto; }
+}
+
+.featuredFolder[data-paired-gallery="true"] .squareGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.featuredFolder[data-wide-pairs="true"] .squareGrid > div { aspect-ratio: 16 / 9; }
+@container (min-width: 55rem) {
+  .featuredFolder[data-paired-gallery="true"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .featuredFolder[data-paired-gallery="true"] > .detailSection { grid-column: 1 / -1; }
+  .featuredFolder[data-paired-gallery="true"] > section:last-child { grid-column: 2 / -1; }
+}
+
+.viewer {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(72rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: var(--spacing-card-padding);
+  border: var(--stroke-default) solid var(--color-stroke-default);
+  border-radius: var(--radius-obsc-2xl);
+  background: var(--color-surface-end);
+  color: var(--color-copy);
+}
+.viewer::backdrop { background: rgb(0 0 0 / 78%); }
+.viewerHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-content-gap);
+  margin-bottom: var(--spacing-content-gap);
+  overflow-wrap: anywhere;
+}
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+.viewport {
+  max-height: 70dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.viewport img {
+  width: 100%;
+  height: auto;
+  max-height: 70dvh;
+  object-fit: contain;
+}
+.viewport[data-zoomed="true"] img {
+  width: 200%;
+  max-width: none;
+  max-height: none;
+}

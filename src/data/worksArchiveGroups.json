@@ -1,0 +1,254 @@
+{
+  "affinnity": [
+    {
+      "title": "Ilo character variations",
+      "paths": [
+        "affinnity/ilo-confident.webp",
+        "affinnity/ilo-curious.webp",
+        "affinnity/ilo-default.webp",
+        "affinnity/ilo-playful.webp",
+        "affinnity/ilo-relaxed.webp",
+        "affinnity/ilo-surprised.webp"
+      ]
+    },
+    {
+      "title": "Circular economy",
+      "paths": [
+        "affinnity/jan16-circular-economy.webp",
+        "affinnity/jan18-ce-vs-recyc.webp",
+        "affinnity/jan23-ce-way-of-life.webp"
+      ]
+    },
+    {
+      "title": "Papelmeroti",
+      "paths": [
+        "affinnity/feb5-papelmeroti2-01.webp",
+        "affinnity/feb5-papelmeroti2-02.webp",
+        "affinnity/feb5-papelmeroti2-03.webp",
+        "affinnity/feb5-papelmeroti2-04.webp"
+      ]
+    },
+    {
+      "title": "Affinnity social graphics",
+      "paths": [
+        "affinnity/feb2-pathway2.webp",
+        "affinnity/feb8-leap.webp",
+        "affinnity/jan10-embassy-of-finland.webp",
+        "affinnity/jan12-cta.webp",
+        "affinnity/jan26-initiative.webp",
+        "affinnity/jan5-teaser.webp",
+        "affinnity/jan8-introduction-ilo.webp"
+      ]
+    }
+  ],
+  "art-tests": [
+    {
+      "title": "Product hero and ad campaign",
+      "paths": [
+        "art-tests/01-producthero.webp",
+        "art-tests/02-banner.webp",
+        "art-tests/03-socialad.webp",
+        "art-tests/04-infographic.webp",
+        "art-tests/05-animation.webp"
+      ]
+    },
+    {
+      "title": "Ad variations",
+      "paths": [
+        "art-tests/ad1.webp",
+        "art-tests/ad2.webp",
+        "art-tests/ad3.webp",
+        "art-tests/ad4.webp"
+      ]
+    }
+  ],
+  "gigil": [
+    {
+      "title": "Grab",
+      "paths": [
+        "gigil/grabcar.webp",
+        "gigil/grabfood.webp",
+        "gigil/grabmart.webp"
+      ]
+    }
+  ],
+  "mlbb": [
+    {
+      "title": "M4 Championship",
+      "paths": [
+        "mlbb/jan11-m4-congratulatory.webp",
+        "mlbb/jan16-champions.webp"
+      ]
+    }
+  ],
+  "nadcore": [
+    {
+      "title": "Nadcore ad variations",
+      "paths": [
+        "nadcore/static-04-01h1.webp",
+        "nadcore/static-05-01h1.webp",
+        "nadcore/static-06-01h1.webp",
+        "nadcore/static-08-01h1.webp"
+      ]
+    }
+  ],
+  "new-aura": [
+    {
+      "title": "Product listing graphics",
+      "paths": [
+        "new-aura/000.webp",
+        "new-aura/001.webp",
+        "new-aura/002.webp",
+        "new-aura/003.webp",
+        "new-aura/004.webp",
+        "new-aura/005.webp",
+        "new-aura/006.webp",
+        "new-aura/007.webp",
+        "new-aura/008.webp",
+        "new-aura/009.webp",
+        "new-aura/010.webp",
+        "new-aura/011.webp"
+      ]
+    },
+    {
+      "title": "Hero Image FAM",
+      "paths": [
+        "new-aura/hero-image-fam-1.webp",
+        "new-aura/hero-image-fam-10.webp",
+        "new-aura/hero-image-fam-11.webp",
+        "new-aura/hero-image-fam-12.webp",
+        "new-aura/hero-image-fam-13.webp",
+        "new-aura/hero-image-fam-14.webp",
+        "new-aura/hero-image-fam-2.webp",
+        "new-aura/hero-image-fam-3.webp",
+        "new-aura/hero-image-fam-4.webp",
+        "new-aura/hero-image-fam-5.webp",
+        "new-aura/hero-image-fam-6.webp",
+        "new-aura/hero-image-fam-7.webp",
+        "new-aura/hero-image-fam-8.webp",
+        "new-aura/hero-image-fam-9.webp"
+      ]
+    }
+  ],
+  "shirt-designs": [
+    {
+      "title": "On-model front and back",
+      "paths": [
+        "shirt-designs/carlo-back-01.webp",
+        "shirt-designs/carlo-front-01.webp"
+      ]
+    },
+    {
+      "title": "Oversized shirt colorways",
+      "paths": [
+        "shirt-designs/oversized-shirt-mockup-black.webp",
+        "shirt-designs/oversized-shirt-mockup-white.webp"
+      ]
+    },
+    {
+      "title": "OS colorways",
+      "paths": [
+        "shirt-designs/os-black-01.webp",
+        "shirt-designs/os-moss-green-01.webp"
+      ]
+    }
+  ],
+  "simply-herbal": [
+    {
+      "title": "Simply Herbal final ads",
+      "paths": [
+        "simply-herbal/01-final.webp",
+        "simply-herbal/02-final.webp",
+        "simply-herbal/03-final.webp"
+      ]
+    },
+    {
+      "title": "Simply Herbal 2",
+      "paths": [
+        "simply-herbal/simply-herbal-2artboard-1.webp",
+        "simply-herbal/simply-herbal-2artboard-2.webp",
+        "simply-herbal/simply-herbal-2artboard-3.webp"
+      ]
+    }
+  ],
+  "the-golden-hour": [
+    {
+      "title": "Menu mockup and colorways",
+      "paths": [
+        "the-golden-hour/the-golden-hour-menu-2-mockup.webp",
+        "the-golden-hour/the-golden-hour-menu-3-cream.webp",
+        "the-golden-hour/the-golden-hour-menu-3-pink.webp"
+      ]
+    }
+  ],
+  "vistory": [
+    {
+      "title": "AKS portfolio layouts",
+      "paths": [
+        "vistory/body-of-works-aks-copy.webp",
+        "vistory/body-of-works-aks.webp"
+      ]
+    },
+    {
+      "title": "MLBB portfolio layouts",
+      "paths": [
+        "vistory/body-of-works-mlbb-copy.webp",
+        "vistory/body-of-works-mlbb.webp"
+      ]
+    },
+    {
+      "title": "PBL portfolio layouts",
+      "paths": [
+        "vistory/body-of-works-pbl-copy.webp",
+        "vistory/body-of-works-pbl.webp"
+      ]
+    },
+    {
+      "title": "PW portfolio layouts",
+      "paths": [
+        "vistory/body-of-works-pw.webp",
+        "vistory/body-of-works-pwcopy.webp"
+      ]
+    },
+    {
+      "title": "Body of Works title layouts",
+      "paths": [
+        "vistory/body-of-works-ppt-title.webp",
+        "vistory/body-of-works-title-25.webp",
+        "vistory/body-of-works-title-65.webp"
+      ]
+    },
+    {
+      "title": "Logo studies",
+      "paths": [
+        "vistory/logo-study-01.webp",
+        "vistory/logo-study-02.webp",
+        "vistory/logo-study-intro.webp",
+        "vistory/logo-study-title.webp"
+      ]
+    },
+    {
+      "title": "Moodboards",
+      "paths": [
+        "vistory/moodboard-01.webp",
+        "vistory/moodboard-02.webp",
+        "vistory/moodboard-03.webp",
+        "vistory/moodboard-title.webp"
+      ]
+    },
+    {
+      "title": "Social media mockups",
+      "paths": [
+        "vistory/post-mockup.webp",
+        "vistory/facebook-mobile-post-mockup.webp"
+      ]
+    },
+    {
+      "title": "Stationery mockups",
+      "paths": [
+        "vistory/letterhead-and-envelope-mockup.webp",
+        "vistory/mockup-business-card-copy.webp"
+      ]
+    }
+  ]
+}

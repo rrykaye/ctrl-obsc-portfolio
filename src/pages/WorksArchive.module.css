@@ -1,0 +1,91 @@
+.archive { margin-bottom: var(--spacing-card-padding); }
+
+.folders {
+  --folder-columns: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-card-padding) var(--spacing-grid-gap);
+}
+
+@container (min-width: 30rem) {
+  .folders { --folder-columns: 2; }
+}
+
+@container (min-width: 50rem) {
+  .folders { --folder-columns: 4; }
+}
+
+.folder {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 606 / 592;
+  min-width: 0;
+  flex: 0 0 calc((100% - (var(--folder-columns) - 1) * var(--spacing-grid-gap)) / var(--folder-columns));
+  cursor: pointer;
+  color: #fff;
+  text-align: left;
+  container-type: inline-size;
+}
+
+.back, .teasers, .front { position: absolute; inset: 0; }
+.back {
+  top: calc(140 / 592 * 100%);
+  z-index: 0;
+  border-radius: 7.92cqw;
+  background: linear-gradient(#a21caf, #1e1b4b);
+}
+.teasers {
+  z-index: 1;
+  transition: transform var(--motion-normal) ease-in-out;
+}
+.teasers img {
+  position: absolute;
+  top: var(--top, 10.06%);
+  left: var(--left, 6.93%);
+  width: 58.91%;
+  aspect-ratio: 357 / 447;
+  border-radius: 3.96cqw;
+  object-fit: cover;
+  transform-origin: top left;
+  transform: rotate(var(--rotation, 0deg));
+  z-index: var(--layer, 3);
+}
+.teasers img[data-position="0"] { aspect-ratio: 357 / 451; }
+.teasers img[data-position="1"] { --top: 4.12%; --left: 25.39%; --rotation: 6.9deg; --layer: 2; }
+.teasers img[data-position="2"] { --top: 0%; --left: 41.76%; --rotation: 17.98deg; --layer: 1; }
+
+.front {
+  top: calc(238 / 592 * 100%);
+  z-index: 2;
+  background:
+    linear-gradient(159deg, rgb(255 255 255 / 30%), transparent 42%),
+    linear-gradient(to bottom, transparent 52%, rgb(28 8 38 / 66%)),
+    rgb(139 57 169 / 20%);
+  -webkit-backdrop-filter: blur(1.98cqw);
+  backdrop-filter: blur(1.98cqw);
+  mask: url('./works-folder-mask.svg') center / 100% 100% no-repeat;
+}
+.caption {
+  position: absolute;
+  inset: auto 7% 5.5% 7%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  font-size: clamp(.875rem, 5.9cqw, 1.55rem);
+  line-height: 1.1;
+  text-shadow: 0 1px 4px #261131;
+  overflow-wrap: anywhere;
+}
+.caption strong { flex-shrink: 0; font-size: 1.28em; line-height: 1; }
+.folder:focus-visible .teasers { transform: translateY(-3%); }
+
+@media (hover: hover) {
+  .folder:hover .teasers { transform: translateY(-3%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .teasers { transition: none; }
+  .folder:is(:hover, :focus-visible) .teasers { transform: none; }
+}
