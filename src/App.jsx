@@ -28,7 +28,7 @@ function PageTitle() {
     const project = work && projects.find(({ slug, detail }) => detail && slug === work.params.slug)
     const archive = matchPath('/works/folders/:folderId', pathname)
     const folder = archive && folders.find(({ id }) => id === archive.params.folderId)
-    const galleryTitle = archive?.params.folderId === 'projects' ? 'Highlights'
+    const galleryTitle = archive?.params.folderId === 'projects' ? 'Showcase'
       : archive?.params.folderId === 'sketches' ? 'Sketches' : undefined
     const title = page?.label ?? project?.title ?? folder?.title ?? galleryTitle ?? (
       matchPath('/start-a-project', pathname) ? 'Inquire' : 'Page not found'

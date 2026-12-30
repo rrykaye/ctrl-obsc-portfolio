@@ -313,34 +313,34 @@
 }
 
 /* Only the full-card links receive this treatment, never the social panel. */
-.grid > :has(> a) {
+:is(.grid, .linkedCardRow) > :has(> a) {
   --edge: transparent;
   --nudge: 0px;
   transition-duration: var(--motion-normal);
 }
-.grid > * > a {
+:is(.grid, .linkedCardRow) > * > a {
   box-shadow: inset 0 0 0 var(--stroke-default) var(--edge);
   transition-duration: var(--motion-normal);
 }
-.grid > :has(> a:focus-visible) {
+:is(.grid, .linkedCardRow) > :has(> a:focus-visible) {
   --edge: var(--color-stroke-hover);
   --nudge: 0.25rem;
 }
 @media (hover: hover) and (pointer: fine) {
-  .grid > :has(> a:hover) {
+  :is(.grid, .linkedCardRow) > :has(> a:hover) {
     --edge: var(--color-stroke-hover);
     --nudge: 0.25rem;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .grid > :has(> a:focus-visible) { translate: 0 var(--motion-lift); }
-  .grid > :has(> a) .symbol {
+  :is(.grid, .linkedCardRow) > :has(> a:focus-visible) { translate: 0 var(--motion-lift); }
+  :is(.grid, .linkedCardRow) > :has(> a) .symbol {
     translate: var(--nudge) 0;
     transition: translate var(--motion-normal) var(--ease-standard);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .grid > :has(> a), .grid > * > a { transition-duration: var(--motion-instant); }
+  :is(.grid, .linkedCardRow) > :has(> a), :is(.grid, .linkedCardRow) > * > a { transition-duration: var(--motion-instant); }
 }
 
 /* The summary layout puts its labels above the artwork. */

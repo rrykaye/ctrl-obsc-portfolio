@@ -1,8 +1,9 @@
-﻿import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Container from './Container'
 import Footer from './Footer'
 import Navbar from './Navbar'
+import WorksNavigation from './WorksNavigation'
 
 export default function MainLayout() {
   const main = useRef(null)
@@ -62,6 +63,8 @@ export default function MainLayout() {
       <Navbar />
       <Container key={pathname} as="main" ref={main} id="main-content" tabIndex={-1}
         className={`page-entrance flex-1 pt-[calc(--spacing(4)_+_24px)] pb-section-gap focus:outline-none md:pt-[calc(--spacing(6)_+_30px)] ${pathname === '/start-a-project' ? '@container' : ''}`}>
+        {(pathname === '/works' || pathname.startsWith('/works/')) &&
+          <WorksNavigation showBack={pathname !== '/works'} />}
         <Outlet />
       </Container>
       <Footer />

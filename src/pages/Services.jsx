@@ -5,9 +5,11 @@ import eyes from '../assets/services/eyes.png'
 import CredentialsCard from '../components/sections/home/CredentialsCard'
 import ContactCTA from '../components/sections/home/ContactCTA'
 import SocialProfilesCard from '../components/sections/home/SocialProfilesCard'
+import SpiralBackdrop from '../components/layout/SpiralBackdrop'
 import { Card, Typography } from '../components/ui'
 import { home } from '../data/home'
 import styles from './Services.module.css'
+import homeStyles from '../components/sections/home/Home.module.css'
 
 const categories = ['Brand Identity', 'Illustrations', 'Poster Designs', 'Publication', 'Social Media']
 
@@ -21,11 +23,8 @@ const descriptions = [
 export default function Services() {
   return (
     <div className={styles.page}>
+      <SpiralBackdrop />
       <div className={styles.overview}>
-        <img className={styles.coil} data-theme-ink src={home.contact.spiral} alt="" />
-        <div className={styles.coilRight} aria-hidden="true">
-          <img data-theme-ink src={home.contact.spiral} alt="" width="800" height="800" />
-        </div>
         <header className={styles.header}>
           <img data-theme-ink src={leftHand} alt="" />
           <Typography as="h1" variant="h1" weight="bold">Services</Typography>
@@ -53,9 +52,9 @@ export default function Services() {
           ))}
         </Card>
       </div>
-      <div className={styles.related}>
+      <div className={styles.related + ' ' + homeStyles.linkedCardRow}>
         <SocialProfilesCard />
-        <ContactCTA showSpiral={false} decoration={<img className={styles.eyes} data-theme-ink src={eyes} alt="" />} className={styles.contact} />
+        <ContactCTA showSpiral={false} decoration={<img className={styles.eyes} data-light-brand src={eyes} alt="" />} className={styles.contact} />
         <CredentialsCard />
       </div>
     </div>

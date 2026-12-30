@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { Check, ChevronDown, Clapperboard, Eye, RotateCw, ZoomIn, ZoomOut } from 'lucide-react'
 import { Badge, Button, Typography } from '../components/ui'
 import hint from '../assets/works/details/instagram-hint.png'
 import { home } from '../data/home'
@@ -23,12 +24,17 @@ const posterFocus = {
   'songposter-bascun-a-carlo': ['24% 28%', '75% 71%'],
 }
 
-function ArtworkPanels({ artworks, first, onView, posterLayout, wideArtwork }) {
+const gigilPreviewFocus = {
+  'gigil/rccolalitro-kv.webp': '50% 60%',
+  'gigil/grabfood.webp': '50% 33%',
+}
+
+function ArtworkPanels({ artworks, first, onView, posterLayout, wideArtwork, fillPreviews }) {
   const standalone = artworks.length === 1
   const previews = standalone && posterLayout ? Array(3).fill(artworks[0]) : artworks
 
   return (
-    <div className={styles.panels}>
+    <div className={styles.panels} data-fill-previews={fillPreviews || undefined}>
       <div className={posterLayout ? works.collage : styles.squareGrid}>
           {previews.map((artwork, index) => {
             const preview = posterLayout && standalone && index > 0
@@ -36,14 +42,19 @@ function ArtworkPanels({ artworks, first, onView, posterLayout, wideArtwork }) {
             const focus = posterLayout && preview ? posterFocus[slug]?.[index - 1] : undefined
             const label = preview ? `View detail ${index} of ${artwork.label}` : `View artwork: ${artwork.label}`
             return (
-              <div key={preview ? index : artwork.path} data-wide={artwork.path === wideArtwork || undefined}
+              <div key={preview ? index : artwork.path} className={styles.previewFrame} data-wide={artwork.path === wideArtwork || undefined}
                 style={artwork.path === wideArtwork ? { aspectRatio: artwork.width + ' / ' + artwork.height } : undefined}>
                 <button type="button" aria-label={label} aria-haspopup="dialog"
                   className={styles.artwork} data-detail={preview ? index : undefined}
                   onClick={event => onView(event, artwork)}>
                   <RevealImage src={artworkUrl(artwork.path)} alt="" width={artwork.width} height={artwork.height}
-                    style={focus ? { '--poster-focus': focus } : undefined}
+                    style={focus ? { '--poster-focus': focus } : fillPreviews
+                      ? { objectPosition: gigilPreviewFocus[artwork.path] } : undefined}
                     decoding="async" loading={first && index < 3 ? 'eager' : 'lazy'} />
+                  {!posterLayout && <span className={styles.previewChip} aria-hidden="true">
+                    <Eye size={16} strokeWidth={1.75} />
+                    <span className={styles.previewTooltip}>Preview</span>
+                  </span>}
                 </button>
               </div>
             )
@@ -106,11 +117,28 @@ const featuredFolders = {
   gigil: {
     title: 'GIGIL',
     categories: ['Advertising', 'Social Media'],
-    featured: ['gigil/move-it/16x9-move-it-social-card.webp'],
-    last: artwork => artwork.path.startsWith('gigil/grab-iwas-coding/'),
+    featured: ['gigil/move-it/1x1-move-it-social-card.webp', 'gigil/grabfood.webp'],
+    leadGallery: [
+      'gigil/8th-anniv-posters/gigil-8th-anniversary-poster-01.webp',
+      'gigil/8th-anniv-posters/gigil-8th-anniversary-poster-02.webp',
+      'gigil/8th-anniv-posters/gigil-8th-anniversary-poster-03.webp',
+      'gigil/rccolalitro-kv.webp',
+      'gigil/jollibeeapp-kv.webp',
+      'gigil/onehitwonder-kv.webp',
+      'gigil/unionelectricfan-kvrework.webp',
+    ],
+    hiddenArtworks: [
+      'gigil/mama-tuna/dala-02-final.webp',
+      'gigil/move-it/1200x600-move-it-social-card.webp',
+      'gigil/move-it/1200x600-move-it-social-cards-no-text.webp',
+      'gigil/move-it/16x9-move-it-social-card.webp',
+      'gigil/move-it/2000x1000-move-it-social-card.webp',
+      'gigil/move-it/9x16-move-it-social-card.webp',
+    ],
+    storyboardPrefix: 'Grab Iwas Coding/',
     description: [
-      'A collection of advertising and social media work from my art internship at GIGIL, featuring a MOVE IT campaign social card.',
-      'The gallery includes key visuals, campaign variations, and the Grab Iwas Coding storyboards, presented in sequence at the end.',
+      'Advertising and social media work from my art internship at GIGIL, featuring a MOVE IT social card and the GrabFood ?Crush? billboard.',
+      'Explore the campaign key visuals below and view the Grab Iwas Coding storyboard as a separate slide deck.',
     ],
   },
   mlbb: {
@@ -184,7 +212,7 @@ const featuredFolders = {
       'youtube-thumbnails/ahon-17-prediction.webp',
       'youtube-thumbnails/m-zhayt-vs-baltz-thumbnail.webp',
     ],
-    widePairs: true,
+    slideshow: true,
     description: [
       'YouTube thumbnail designs for battle rap coverage, featuring Ahon 17 predictions and M Zhayt vs. Baltz.',
     ],
@@ -193,11 +221,34 @@ const featuredFolders = {
     title: 'Vaultera Labs',
     categories: ['Brand Identity', 'Publication'],
     featured: [
-      'vaultera-labs/vl-hoodie/vl-mockup.webp',
+      'vaultera-labs/vl-trifold-brochure/vl-trifold-rgb-front.webp',
+      'vaultera-labs/vl-trifold-brochure/vl-trifold-rgb-back.webp',
+    ],
+    leadGallery: [
       'vaultera-labs/vl-trifold-brochure/vl-trifold-mockup.webp',
+      'vaultera-labs/vl-letterhead-envelope/vl-letterhead-envelope.webp',
+      'vaultera-labs/vl-business-card/vl-business-card.webp',
+      'vaultera-labs/vl-business-card/front.webp',
+      'vaultera-labs/vl-business-card/back.webp',
+      'vaultera-labs/vl-button-pin/001.webp',
+      'vaultera-labs/vl-button-pin/002.webp',
+      'vaultera-labs/vl-button-pin/01.webp',
+      'vaultera-labs/vl-button-pin/02.webp',
+      'vaultera-labs/vl-notebook/dns-notebook-01.webp',
+      'vaultera-labs/vl-notebook/0001.webp',
+      'vaultera-labs/vl-hoodie/vl-mockup.webp',
+      'vaultera-labs/vl-hoodie/vl-front-hoodie.webp',
+      'vaultera-labs/vl-hoodie/vl-back-hoodie.webp',
+      'vaultera-labs/vl-polo-and-shirt/vl-polo-black.webp',
+      'vaultera-labs/vl-polo-and-shirt/vl-shirt.webp',
+      'vaultera-labs/vl-polo-and-shirt/vl-polo-blue.webp',
+      'vaultera-labs/vl-tote-bag/02.webp',
+      'vaultera-labs/vl-tote-bag/01.webp',
+      'vaultera-labs/vl-tote-bag/04.webp',
+      'vaultera-labs/vl-tote-bag/03.webp',
     ],
     description: [
-      'A visual identity shown across apparel, printed materials, stationery, and merchandise. The featured pair shows a hoodie and trifold brochure mockup.',
+      'A visual identity shown across apparel, printed materials, stationery, and merchandise. The featured pair shows the front and back of the trifold brochure.',
     ],
   },
   nadcore: {
@@ -216,6 +267,11 @@ const featuredFolders = {
       'shirt-designs/os-moss-green-01.webp',
       'shirt-designs/oversized-shirt-mockup-white.webp',
     ],
+    last: artwork => [
+      'shirt-designs/carlo-back-01.webp',
+      'shirt-designs/carlo-front-01.webp',
+      'shirt-designs/undrctrl-mockup-01.webp',
+    ].includes(artwork.path),
     description: [
       'Shirt graphics presented across colorways, flat mockups, and on-model views. The featured designs show the moss-green and white shirts.',
     ],
@@ -232,11 +288,106 @@ const featuredFolders = {
       'The Golden Hour identity and menu design, featuring the logo and a menu mockup. The cream and pink menu versions are shown below.',
     ],
   },
+  vistory: {
+    title: 'Vistory',
+    categories: ['Brand Identity'],
+    featured: ['vistory/ipad-pro-mockup.webp', 'vistory/outdoor-billboard-mockup.webp'],
+    leadGallery: [
+      'vistory/vistory-logo-stylescape.webp',
+      'vistory/clothing-abel-tag-mockup.webp',
+      'vistory/letterhead-and-envelope-mockup.webp',
+      'vistory/mockup-business-card-copy.webp',
+      'vistory/post-mockup.webp',
+      'vistory/facebook-mobile-post-mockup.webp',
+    ],
+    description: [
+      'A personal visual identity shown through digital and outdoor mockups, with logo studies and portfolio layouts below.',
+    ],
+  },
+}
+
+function StoryboardDeck({ chapters, onView, inline = false, square = false, label = 'Thumbnail slideshow' }) {
+  const [chapterIndex, setChapterIndex] = useState(0)
+  const [slide, setSlide] = useState(0)
+  const chapter = chapters[chapterIndex]
+  const frames = inline ? chapter.artworks : [...chapter.artworks].sort((a, b) => a.label.localeCompare(b.label, 'en', { numeric: true }))
+  const artwork = frames[slide]
+
+  return (
+    <section className={inline ? styles.storyboard + ' ' + styles.inlineSlideshow + ' ' + styles.panels : styles.storyboard}
+      data-square={square || undefined} aria-label={inline ? label : undefined} aria-labelledby={inline ? undefined : 'gigil-storyboard-title'}>
+      {!inline && <div className={styles.storyboardHeader}>
+        <div className={styles.storyboardTitle}>
+          <span className={styles.headerIcon} aria-hidden="true"><Clapperboard size={20} /></span>
+          <Typography as="h2" variant="h3" weight="bold" id="gigil-storyboard-title">Grab Iwas Coding Storyboard</Typography>
+        </div>
+      <div className={styles.chapterPicker}>
+        <span>Storyboard</span>
+        <details className={styles.chapterControl}
+          onBlur={event => {
+            if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false
+          }}
+          onKeyDown={event => {
+            if (event.key !== 'Escape' || !event.currentTarget.open) return
+            event.preventDefault()
+            event.currentTarget.open = false
+            event.currentTarget.querySelector('summary').focus()
+          }}>
+          <summary aria-label={`Storyboard chapter: ${chapter.title.split('/').at(-1)}`}>
+            {chapter.title.split('/').at(-1)}
+            <ChevronDown aria-hidden="true" size={16} />
+          </summary>
+          <div className={styles.chapterOptions}>
+            {chapters.map((item, index) => (
+              <button type="button" key={item.title} aria-pressed={index === chapterIndex} onClick={event => {
+                setChapterIndex(index)
+                setSlide(0)
+                const menu = event.currentTarget.closest('details')
+                menu.open = false
+                menu.querySelector('summary').focus()
+              }}>
+                {item.title.split('/').at(-1)}
+                {index === chapterIndex && <Check aria-hidden="true" size={14} />}
+              </button>
+            ))}
+          </div>
+        </details>
+      </div>
+      </div>}
+      <button className={styles.storyboardFrame} type="button" aria-haspopup="dialog"
+        aria-label={`View artwork: ${artwork.label}`} onClick={event => onView(event, artwork)}>
+        <RevealImage key={artwork.path} src={artworkUrl(artwork.path)} alt={artwork.label}
+          width={artwork.width} height={artwork.height} decoding="async" loading={inline && slide === 0 ? "eager" : "lazy"} />
+      </button>
+      <div className={styles.storyboardControls}>
+        <Button size="sm" variant="outline" disabled={slide === 0} onClick={() => setSlide(slide - 1)}>Previous</Button>
+        <p className="text-body-small text-copy-soft" aria-live="polite">Slide {slide + 1} of {frames.length}</p>
+        <Button size="sm" variant="primary" disabled={slide === frames.length - 1} onClick={() => setSlide(slide + 1)}>Next</Button>
+      </div>
+    </section>
+  )
 }
 
 function FeaturedFolder({ folder, onView }) {
   const config = featuredFolders[folder.id]
-  const artworks = folderSections(folder).flatMap(group => group.artworks)
+  const fillPreviews = ['gigil', 'nadcore', 'shirt-designs', 'the-golden-hour', 'vaultera-labs', 'vistory'].includes(folder.id)
+  const sections = folderSections(folder)
+  const storyboard = config.storyboardPrefix
+    ? sections.filter(group => group.title.startsWith(config.storyboardPrefix))
+    : []
+  const brandDecks = folder.id === 'vaultera-labs' ? [
+    ...sections.filter(group => ['Logos and wordmarks', 'Characters'].includes(group.title)),
+    {
+      title: 'Merchandise',
+      artworks: sections.flatMap(group => group.artworks).filter(artwork =>
+        artwork.path === 'vaultera-labs/vl-lanyard/vl-lanyard-final-design.webp' ||
+        /^vaultera-labs\/vl-tote-bag\/00?[1-4]\.webp$/.test(artwork.path)
+      ),
+    },
+  ] : []
+  const slidePaths = new Set(brandDecks.flatMap(deck => deck.artworks.map(artwork => artwork.path)))
+  const artworks = sections.filter(group => !storyboard.includes(group))
+    .flatMap(group => group.artworks).filter(artwork => !slidePaths.has(artwork.path))
   const featured = config.featured.map(path => artworks.find(artwork => artwork.path === path)).filter(Boolean)
   const leadPaths = config.leadGallery ?? []
   const leadGallery = leadPaths.map(path => artworks.find(artwork => artwork.path === path)).filter(Boolean)
@@ -248,8 +399,7 @@ function FeaturedFolder({ folder, onView }) {
     : nonFeatured
 
   return (
-    <div className={styles.featuredFolder} data-paired-gallery={config.widePairs || config.pairedGallery || undefined}
-      data-wide-pairs={config.widePairs || undefined}>
+    <div className={styles.featuredFolder} data-paired-gallery={config.pairedGallery || undefined}>
       <section className={works.detail + ' ' + styles.detailSection} data-poster="true">
         <div className={works.copy + ' ' + styles.featuredTitle}>
           <div className="flex flex-wrap gap-2">
@@ -266,11 +416,20 @@ function FeaturedFolder({ folder, onView }) {
             </div>
           </div>
         </div>
-        <ArtworkPanels artworks={featured} first onView={onView} />
+        {config.slideshow
+          ? <StoryboardDeck chapters={[{ artworks: [...featured, ...remaining] }]} onView={onView} inline />
+          : <ArtworkPanels artworks={featured} first onView={onView} fillPreviews={fillPreviews} />}
       </section>
-      <section aria-label={`More ${config.title} artworks`}>
-        <ArtworkPanels artworks={[...leadGallery, ...remaining]} onView={onView} wideArtwork={config.wideArtwork} />
-      </section>
+      {!config.slideshow && <section aria-label={`More ${config.title} artworks`}>
+        <ArtworkPanels artworks={[...leadGallery, ...remaining]} onView={onView} wideArtwork={config.wideArtwork} fillPreviews={fillPreviews} />
+      </section>}
+      {brandDecks.length > 0 && <div className={styles.brandSlideshows}>
+        {brandDecks.map(deck => (
+          <StoryboardDeck key={deck.title} chapters={[deck]} onView={onView} inline square
+            label={`${deck.title} slideshow`} />
+        ))}
+      </div>}
+      {storyboard.length > 0 && <StoryboardDeck chapters={storyboard} onView={onView} />}
     </div>
   )
 }
@@ -279,14 +438,37 @@ function FolderArtwork({ folder }) {
   const posterLayout = folder.id === '2023-2024'
   const dialog = useRef(null)
   const trigger = useRef(null)
+  const pan = useRef(null)
   const [selected, setSelected] = useState(null)
-  const [zoomed, setZoomed] = useState(false)
+  const [zoom, setZoom] = useState(100)
+  const [rotation, setRotation] = useState(0)
+  const zoomed = zoom > 100
 
   function viewArtwork(event, artwork) {
     trigger.current = event.currentTarget
     setSelected(artwork)
-    setZoomed(false)
+    setZoom(100)
+    setRotation(0)
     dialog.current.showModal()
+  }
+
+  function startPan(event) {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return
+    const viewport = event.currentTarget
+    pan.current = { x: event.clientX, y: event.clientY, left: viewport.scrollLeft, top: viewport.scrollTop }
+    viewport.setPointerCapture(event.pointerId)
+    event.preventDefault()
+  }
+
+  function movePan(event) {
+    if (!pan.current) return
+    const { x, y, left, top } = pan.current
+    event.currentTarget.scrollLeft = left + x - event.clientX
+    event.currentTarget.scrollTop = top + y - event.clientY
+  }
+
+  function stopPan() {
+    pan.current = null
   }
 
   return (
@@ -304,23 +486,43 @@ function FolderArtwork({ folder }) {
         ))}
       </div>
       </>}
-      <dialog className={styles.viewer} ref={dialog} aria-labelledby="folder-artwork-title" onClose={() => {
-        setSelected(null)
-        trigger.current?.focus()
-      }}>
+      <dialog className={styles.viewer} data-compact="true" ref={dialog} aria-labelledby="folder-artwork-title" onClose={() => trigger.current?.focus()}>
         <header className={styles.viewerHeader}>
-          <Typography as="h2" variant="h6" id="folder-artwork-title">{selected?.label ?? 'Artwork'}</Typography>
+          <div className={styles.viewerTitle}>
+              <span className={styles.headerIcon} aria-hidden="true"><Eye size={20} /></span>
+              <div>
+                <Typography as="h2" variant="body-default" weight="bold" id="folder-artwork-title">Artwork Preview</Typography>
+                {selected && <p className={styles.viewerFilename}>{selected.label}</p>}
+              </div>
+            </div>
+
           <div className={styles.controls}>
-            <Button size="sm" variant="outline" onClick={() => setZoomed(value => !value)}>
-              {zoomed ? 'Fit image' : 'Zoom in'}
-            </Button>
             <Button size="sm" variant="outline" onClick={() => dialog.current.close()}>Close</Button>
           </div>
         </header>
-        {selected && <div className={styles.viewport} data-zoomed={zoomed} tabIndex={0}
-          role="region" aria-label="Artwork view">
-          <RevealImage src={artworkUrl(selected.path)} alt={selected.label}
-            width={selected.width} height={selected.height} />
+        {selected && <div className={styles.viewerStage}>
+        <div className={styles.viewport} data-zoomed={zoomed} tabIndex={0}
+          role="region" aria-label="Artwork view"
+          onPointerDown={zoomed ? startPan : undefined}
+          onPointerMove={zoomed ? movePan : undefined}
+          onLostPointerCapture={stopPan}>
+          <RevealImage draggable={false} src={artworkUrl(selected.path)} alt={selected.label}
+            width={selected.width} height={selected.height}
+            className={styles.adjustableArtwork}
+            style={{ width: zoom + '%', rotate: rotation + 'deg' }} />
+        </div>
+        <div className={styles.zoomToolbar} role="group" aria-label="Zoom controls">
+          <button type="button" aria-label="Zoom out" disabled={zoom <= 100} onClick={() => setZoom(value => value - 25)}>
+            <ZoomOut aria-hidden="true" size={18} />
+          </button>
+          <output aria-label="Zoom level">{zoom}%</output>
+          <button type="button" aria-label="Zoom in" disabled={zoom >= 250} onClick={() => setZoom(value => value + 25)}>
+            <ZoomIn aria-hidden="true" size={18} />
+          </button>
+          <button type="button" aria-label="Rotate clockwise" onClick={() => setRotation(value => (value + 90) % 360)}>
+            <RotateCw aria-hidden="true" size={17} />
+          </button>
+        </div>
         </div>}
       </dialog>
     </article>

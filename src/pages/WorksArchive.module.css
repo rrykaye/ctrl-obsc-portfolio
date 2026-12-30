@@ -1,4 +1,5 @@
 .archive { margin-bottom: var(--spacing-card-padding); }
+.empty { text-align: center; padding-block: var(--spacing-section-gap); }
 
 .folders {
   --folder-columns: 1;
@@ -79,6 +80,8 @@
   text-shadow: 0 1px 4px #261131;
   overflow-wrap: anywhere;
 }
+.captionTitle { display: inline-flex; align-items: center; gap: .35em; min-width: 0; }
+.featuredStar { width: .85em; height: .85em; flex-shrink: 0; fill: currentColor; }
 .caption strong { flex-shrink: 0; font-size: 1.28em; line-height: 1; }
 .folder:focus-visible .teasers { transform: translateY(-3%); }
 

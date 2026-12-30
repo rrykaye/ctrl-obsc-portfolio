@@ -1,0 +1,18 @@
+.backdrop {
+  position: absolute;
+  inset: 0 max(-4rem, calc((100% - 100vw) / 2 + .75rem));
+  z-index: -1;
+  pointer-events: none;
+  overflow: clip;
+}
+.backdrop img {
+  position: absolute;
+  width: min(66%, 44rem);
+  opacity: .55;
+}
+.backdrop img:first-child { inset: 1% auto auto -12%; rotate: -24deg; }
+.backdrop img:last-child { inset: auto -12% 3% auto; rotate: 156deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .backdrop img { animation: illustration-pulse 7s ease-in-out infinite; }
+  .backdrop img:last-child { animation-delay: -3.5s; }
+}

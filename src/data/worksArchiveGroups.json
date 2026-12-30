@@ -183,6 +183,63 @@
   ],
   "vistory": [
     {
+      "title": "Brand applications",
+      "paths": [
+        "vistory/vistory-logo-stylescape.webp",
+        "vistory/clothing-abel-tag-mockup.webp",
+        "vistory/ipad-pro-mockup.webp",
+        "vistory/outdoor-billboard-mockup.webp"
+      ]
+    },
+    {
+      "title": "Stationery mockups",
+      "paths": [
+        "vistory/letterhead-and-envelope-mockup.webp",
+        "vistory/mockup-business-card-copy.webp"
+      ]
+    },
+    {
+      "title": "Social media mockups",
+      "paths": [
+        "vistory/post-mockup.webp",
+        "vistory/facebook-mobile-post-mockup.webp"
+      ]
+    },
+    {
+      "title": "Logo studies",
+      "paths": [
+        "vistory/logo-study-01.webp",
+        "vistory/logo-study-02.webp",
+        "vistory/logo-study-intro.webp",
+        "vistory/logo-study-title.webp"
+      ]
+    },
+    {
+      "title": "Moodboards",
+      "paths": [
+        "vistory/moodboard-01.webp",
+        "vistory/moodboard-02.webp",
+        "vistory/moodboard-03.webp",
+        "vistory/moodboard-title.webp"
+      ]
+    },
+    {
+      "title": "Presentation layouts",
+      "paths": [
+        "vistory/01.webp",
+        "vistory/02.webp",
+        "vistory/03.webp"
+      ]
+    },
+    {
+      "title": "Body of Works title layouts",
+      "paths": [
+        "vistory/body-of-works-ppt-title.webp",
+        "vistory/body-of-works-title-25.webp",
+        "vistory/body-of-works-title-65.webp"
+      ]
+    },
+    {
       "title": "AKS portfolio layouts",
       "paths": [
         "vistory/body-of-works-aks-copy.webp",
@@ -208,46 +265,6 @@
       "paths": [
         "vistory/body-of-works-pw.webp",
         "vistory/body-of-works-pwcopy.webp"
-      ]
-    },
-    {
-      "title": "Body of Works title layouts",
-      "paths": [
-        "vistory/body-of-works-ppt-title.webp",
-        "vistory/body-of-works-title-25.webp",
-        "vistory/body-of-works-title-65.webp"
-      ]
-    },
-    {
-      "title": "Logo studies",
-      "paths": [
-        "vistory/logo-study-01.webp",
-        "vistory/logo-study-02.webp",
-        "vistory/logo-study-intro.webp",
-        "vistory/logo-study-title.webp"
-      ]
-    },
-    {
-      "title": "Moodboards",
-      "paths": [
-        "vistory/moodboard-01.webp",
-        "vistory/moodboard-02.webp",
-        "vistory/moodboard-03.webp",
-        "vistory/moodboard-title.webp"
-      ]
-    },
-    {
-      "title": "Social media mockups",
-      "paths": [
-        "vistory/post-mockup.webp",
-        "vistory/facebook-mobile-post-mockup.webp"
-      ]
-    },
-    {
-      "title": "Stationery mockups",
-      "paths": [
-        "vistory/letterhead-and-envelope-mockup.webp",
-        "vistory/mockup-business-card-copy.webp"
       ]
     }
   ]
