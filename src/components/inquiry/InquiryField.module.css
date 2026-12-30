@@ -11,10 +11,3 @@
   opacity: 1;
 }
 
-.field[data-empty-date-time]:not(:focus) {
-  color: var(--color-interface-placeholder);
-
-  &::-webkit-datetime-edit {
-    color: inherit;
-  }
-}

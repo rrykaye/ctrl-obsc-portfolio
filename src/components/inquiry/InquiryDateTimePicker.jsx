@@ -12,7 +12,7 @@ const timeControl = 'h-10 min-w-0 w-full rounded-obsc-sm border border-(--inquir
 
 function DateChoices({ value, select }) {
   const today = new Date()
-  const [year, month] = value ? value.split('-').map(Number) : [today.getFullYear(), today.getMonth() + 1]
+  const [year, month] = /^\d{4}-(?:0[1-9]|1[0-2])-\d{2}$/.test(value) ? value.split('-').map(Number) : [today.getFullYear(), today.getMonth() + 1]
   const [shown, setShown] = useState(() => new Date(year, month - 1, 1))
   const shownYear = shown.getFullYear()
   const shownMonth = shown.getMonth()
@@ -50,7 +50,7 @@ function DateChoices({ value, select }) {
 }
 
 function TimeChoices({ value, select }) {
-  const [initialHour, initialMinute] = value ? value.split(':').map(Number) : [12, 0]
+  const [initialHour, initialMinute] = /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value) ? value.split(':').map(Number) : [12, 0]
   const hour = useRef(null)
   const minute = useRef(null)
   const [period, setPeriod] = useState(initialHour < 12 ? 'AM' : 'PM')
@@ -118,7 +118,7 @@ export default function InquiryDateTimePicker({ kind, label, value, onSelect, in
     trigger.current?.focus({ preventScroll: true })
   }
 
-  return <div ref={anchor} className="absolute inset-y-0 left-1 flex items-center"
+  return <div ref={anchor} className="pointer-events-none absolute inset-0 flex items-center pl-1"
     onKeyDown={event => {
       if (open && event.key === 'Escape' && !event.defaultPrevented) {
         event.preventDefault()
@@ -127,7 +127,7 @@ export default function InquiryDateTimePicker({ kind, label, value, onSelect, in
     }}>
     <button ref={trigger} type="button" aria-label={`Open ${date ? 'calendar' : 'time picker'} for ${label}`}
       aria-expanded={open} aria-controls={open ? popup : undefined}
-      className="grid size-11 min-h-11! cursor-pointer place-items-center rounded-full text-(--inquiry-field-border) hover:text-action-focus focus-visible:text-action-focus aria-expanded:text-action-focus motion-safe:transition-colors motion-safe:duration-(--motion-fast)"
+      className="pointer-events-auto grid size-11 min-h-11! cursor-pointer place-items-center rounded-full text-(--inquiry-field-border) hover:text-action-focus focus-visible:text-action-focus aria-expanded:text-action-focus motion-safe:transition-colors motion-safe:duration-(--motion-fast)"
       onClick={() => setOpen(previous => !previous)}>
       <Icon aria-hidden="true" size={20} />
     </button>
@@ -137,7 +137,7 @@ export default function InquiryDateTimePicker({ kind, label, value, onSelect, in
         animate={{ opacity: 1 }}
         exit={reduced ? undefined : { opacity: 0, pointerEvents: 'none' }}
         transition={{ duration: reduced ? 0 : 0.15, ease: 'easeOut' }}
-        className={`absolute top-full left-0 z-30 mt-1 w-[17rem] max-w-[calc(100vw-4.5rem)] rounded-obsc-lg bg-surface-end p-3 text-(--color-interface-text) shadow-obsc-lg ${date ? 'border border-brand-primary' : ''}`}>
+        className={`pointer-events-auto absolute top-full left-0 z-30 mt-1 w-[17rem] max-w-full rounded-obsc-lg bg-surface-end p-3 text-(--color-interface-text) shadow-obsc-lg ${date ? 'border border-brand-primary' : ''}`}>
         <Choices value={value} select={next => { onSelect(next); close() }} />
       </motion.div>}
     </AnimatePresence>

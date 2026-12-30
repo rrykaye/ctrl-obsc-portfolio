@@ -219,6 +219,7 @@ export function validate(f,v) {
       return 'Enter a valid date.'
     }
   }
+  if (f.type === 'time' && !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(v)) return 'Enter a 24-hour time, such as 18:30.'
   if (f.type === 'number' && (!(Number.isFinite(+v) && +v > 0) || (f.integer && !Number.isInteger(+v)))) return f.integer ? 'Enter a positive whole number.' : 'Enter a dimension greater than zero.'
   if (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'Enter a valid email address.'
   if (f.type === 'url' && !webLink(v)) return 'Enter a complete http:// or https:// link.'

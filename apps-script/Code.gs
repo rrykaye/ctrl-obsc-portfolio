@@ -52,10 +52,10 @@ var InquiryMail = (function(exports) {
 			required: true,
 			helperText: "Add the main event first. Press Enter or type a comma after each matchup."
 		}),
-		field("battleTournamentName", "Tournament name", "text", {
+		field("battleTournamentName", "Tournament Name", "text", {
 			required: true,
 			when: (answers) => isMatchupAnswer(answers.battleMatchups) && answers.battleMatchups.matchups.some((matchup) => matchup.tournament),
-			placeholder: "Isa Buhay 2027"
+			placeholder: "Isabuhay 2027"
 		}),
 		field("battleTitle", "Event Title", "text", {
 			required: true,
@@ -399,6 +399,7 @@ var InquiryMail = (function(exports) {
 			const date = /* @__PURE__ */ new Date(`${v}T00:00:00Z`);
 			if (!/^(?!0000)\d{4}-\d{2}-\d{2}$/.test(v) || !Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== v) return "Enter a valid date.";
 		}
+		if (f.type === "time" && !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(v)) return "Enter a 24-hour time, such as 18:30.";
 		if (f.type === "number" && (!(Number.isFinite(+v) && +v > 0) || f.integer && !Number.isInteger(+v))) return f.integer ? "Enter a positive whole number." : "Enter a dimension greater than zero.";
 		if (f.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return "Enter a valid email address.";
 		if (f.type === "url" && !webLink(v)) return "Enter a complete http:// or https:// link.";

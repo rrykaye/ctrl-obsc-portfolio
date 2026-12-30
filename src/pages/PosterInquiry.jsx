@@ -290,11 +290,11 @@ export default function PosterInquiry() {
           {failure && <p role="alert" data-feedback="error">{failure}</p>}
           {openedSubmission && <p role="status" className="text-body-small text-info-text">Check the new tab for the sending result.</p>}
       </section>
-      <div className={last ? 'grid gap-3 sm:flex sm:flex-wrap sm:justify-end' : 'flex flex-wrap justify-end gap-3'}>
+      <div className="flex min-w-0 items-center justify-end gap-2 sm:gap-3">
         <Button variant="outline" aria-label="Previous" disabled={!index || busy} onClick={()=>go(flow[index-1],editing)}
-          className="min-h-10! border-stroke-default disabled:border-stroke-default disabled:bg-transparent">Prev</Button>
+          className="min-h-10! shrink-0 border-stroke-default disabled:border-stroke-default disabled:bg-transparent">Prev</Button>
         <Button type="submit" variant="outline" loading={busy} loadingIcon={HourglassIcon}
-          className={inquiryAccent + ' min-h-10! hover:border-action-focus! hover:bg-action/25' + (last ? ' max-sm:w-full' : '')}>
+          className={inquiryAccent + ' min-h-10! min-w-0 text-center hover:border-action-focus! hover:bg-action/25' + (last ? ' max-sm:px-3 max-sm:text-body-small' : '')}>
           {last?'SUBMIT CREATIVE BRIEF':editing?'Save and review':'Next'}
         </Button>
       </div>
