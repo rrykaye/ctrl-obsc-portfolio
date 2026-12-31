@@ -110,12 +110,9 @@ function ContactForm() {
         : <p id="contact-notice" className="text-body-small">Please email <a href={`mailto:${emails[0]}`}>{emails[0]}</a> directly.</p>}
       {failure && <p role="alert" data-feedback="error">{failure}</p>}
       <div className={styles.formActions}>
-        <span className={styles.formDecoration} aria-hidden="true">
-          <img src={smileyCoins} data-theme-ink alt="" width="800" height="800" loading="lazy" />
-        </span>
         <Button type="submit" variant="outline" disabled={!inquiryEndpoint} aria-describedby="contact-notice"
           className="min-h-target border-brand-primary! bg-action/15 text-action-focus hover:border-action-focus! hover:bg-action/25">
-          Send message
+          Send
         </Button>
       </div>
     </form>
@@ -129,9 +126,10 @@ export default function Contact() {
       <Typography as="h1" className="sr-only">Contact</Typography>
       <ContactInfo />
       <Card as="section" className={styles.panel}>
-        <img className={`illustration-bob ${styles.drip}`} data-light-brand src={home.contact.drip} alt="" />
+        <img className={styles.drip} data-light-brand src={home.contact.drip} alt="" />
         <Typography as="h2" variant="h2" weight="bold">Let’s work <span>together.</span></Typography>
         <ContactForm />
+        <img className={styles.formDecoration} src={smileyCoins} data-theme-ink alt="" width="800" height="800" loading="lazy" />
       </Card>
     </div>
   )

@@ -65,21 +65,22 @@
 .formActions {
   display: flex;
   justify-content: flex-end;
-  margin-block-start: .375rem;
 }
 .formDecoration {
   --coin-size: clamp(5.5rem, 12vw, 10rem);
   position: absolute;
-  inset-inline-start: clamp(.75rem, 2vw, 1.5rem);
-  bottom: calc(-.2 * var(--coin-size));
+  inset-inline-start: 0;
+  inset-block-end: calc(-.38 * var(--coin-size));
   width: var(--coin-size);
+  height: auto;
   pointer-events: none;
-}
-.formDecoration img {
-  display: block;
-  width: 100%;
   rotate: -90deg;
   opacity: .7;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drip { animation: illustration-bob 4s ease-in-out infinite; }
+  .formDecoration { animation: illustration-pulse 5s ease-in-out infinite; }
 }
 
 @media (min-width: 56rem) {
