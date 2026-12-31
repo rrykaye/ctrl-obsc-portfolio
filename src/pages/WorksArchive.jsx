@@ -2,6 +2,7 @@ import { Star } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { artworkUrl, folders } from '../data/worksArchive'
 import { projects, sketches } from '../data/works'
+import mascot from '../assets/home/mascot.png'
 import RevealImage from '../components/ui/RevealImage'
 import styles from './WorksArchive.module.css'
 
@@ -79,12 +80,19 @@ export default function WorksArchive({ query, sort }) {
 
   return (
     <section className={styles.archive} aria-label="Artwork folders">
-      <p className={visibleFolders.length ? 'sr-only' : styles.empty} role="status">
+      <p className="sr-only" role="status">
         {visibleFolders.length ? `${visibleFolders.length} folders found` : 'No folders match your search.'}
       </p>
-      <div className={styles.folders}>
-        {visibleFolders.map((folder, index) => <Folder key={folder.id} folder={folder} first={index === 0} />)}
-      </div>
+      {visibleFolders.length ? (
+        <div className={styles.folders} key={visibleFolders.map(folder => folder.id).join(':')}>
+          {visibleFolders.map((folder, index) => <Folder key={folder.id} folder={folder} first={index === 0} />)}
+        </div>
+      ) : (
+        <div className={styles.empty}>
+          <span className={styles.sadMascot} aria-hidden="true"><img src={mascot} alt="" /></span>
+          <p>No folders match your search.</p>
+        </div>
+      )}
     </section>
   )
 }

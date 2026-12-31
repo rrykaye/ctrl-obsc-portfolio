@@ -283,3 +283,7 @@
 
 }
 
+
+.categories { --reveal-delay: 60ms; }
+.details { --reveal-delay: 110ms; }
+.related { --reveal-delay: 140ms; }

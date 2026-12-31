@@ -73,13 +73,13 @@ export default function Works() {
         <div className={styles.archiveControls}>
           <div className={styles.archiveSearch}>
             <Search size={17} aria-hidden="true" />
-            <input ref={searchInput} aria-label="Search artwork folders" type="search" placeholder="Search posters, branding, ads?" value={query}
+            <input ref={searchInput} aria-label="Search artwork folders" type="search" placeholder="search posters, branding, ads" value={query}
               onChange={event => setQuery(event.target.value)} />
             {query && <button type="button" aria-label="Clear search" className={styles.clearSearch} onClick={() => {
               setQuery('')
               searchInput.current?.focus()
             }}>
-              <X size={12} aria-hidden="true" />
+              <X size={10} aria-hidden="true" />
             </button>}
           </div>
           <details className={styles.archiveSort}

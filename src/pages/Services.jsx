@@ -25,12 +25,12 @@ export default function Services() {
     <div className={styles.page}>
       <SpiralBackdrop />
       <div className={styles.overview}>
-        <header className={styles.header}>
+        <header className={styles.header} data-reveal-on-view>
           <img data-theme-ink src={leftHand} alt="" />
           <Typography as="h1" variant="h1" weight="bold">Services</Typography>
           <img data-theme-ink src={rightHand} alt="" />
         </header>
-        <Card className={styles.categories}>
+        <Card className={styles.categories} data-reveal-on-view>
           <div className={styles.smileys} aria-hidden="true">
             <img data-theme-ink src={smileys} width="800" height="800" alt="" />
           </div>
@@ -43,7 +43,7 @@ export default function Services() {
             ))}
           </ul>
         </Card>
-        <Card className={styles.details}>
+        <Card className={styles.details} data-reveal-on-view>
           {descriptions.map(([name, description]) => (
             <Card as="section" key={name} variant="transparent" className={styles.service}>
               <Typography as="h2" variant="body-default" className={styles.serviceTitle}>{name}</Typography>
@@ -52,7 +52,7 @@ export default function Services() {
           ))}
         </Card>
       </div>
-      <div className={styles.related + ' ' + homeStyles.linkedCardRow}>
+      <div className={styles.related + ' ' + homeStyles.linkedCardRow} data-reveal-on-view>
         <SocialProfilesCard />
         <ContactCTA showSpiral={false} decoration={<img className={styles.eyes} data-light-brand src={eyes} alt="" />} className={styles.contact} />
         <CredentialsCard />

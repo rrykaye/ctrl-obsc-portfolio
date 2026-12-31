@@ -1,11 +1,12 @@
 import { useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { Check, ChevronDown, Clapperboard, Eye, RotateCw, ZoomIn, ZoomOut } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, ChevronDown, Clapperboard, Eye, RotateCw, ZoomIn, ZoomOut } from 'lucide-react'
 import { Badge, Button, Typography } from '../components/ui'
 import hint from '../assets/works/details/instagram-hint.png'
 import { home } from '../data/home'
 import RevealImage from '../components/ui/RevealImage'
 import { artworkUrl, folders, folderSections } from '../data/worksArchive'
+import { schoolPosters } from '../data/schoolPosters'
 import works from './Works.module.css'
 import styles from './WorkFolderDetail.module.css'
 
@@ -66,7 +67,7 @@ function ArtworkPanels({ artworks, first, onView, posterLayout, wideArtwork, fil
 
 const instagram = home.profiles.links.find(link => link.platform === 'Instagram')
 
-function FolderSectionCopy({ title, id, path, folder, posterLayout }) {
+function FolderSectionCopy({ title, description, id, path, folder, posterLayout }) {
   const category = posterLayout && !path.includes('mural') && !path.includes('shirt')
     ? 'Poster Design'
     : folder.title
@@ -75,10 +76,7 @@ function FolderSectionCopy({ title, id, path, folder, posterLayout }) {
     <div className={works.copy + ' ' + styles.posterCopy}>
       <div><Badge data-category={category}>{category}</Badge></div>
       <Typography as="h2" variant="h1" weight="bold" id={id}>{title}</Typography>
-      {posterLayout && <>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-        <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-      </>}
+      {description && <p>{description}</p>}
       <div>
         <Button href={instagram.href} variant="secondary" target="_blank" rel="noopener noreferrer"
           aria-label="View more works on Instagram (opens in a new tab)">View more</Button>
@@ -312,6 +310,8 @@ function StoryboardDeck({ chapters, onView, inline = false, square = false, labe
   const chapter = chapters[chapterIndex]
   const frames = inline ? chapter.artworks : [...chapter.artworks].sort((a, b) => a.label.localeCompare(b.label, 'en', { numeric: true }))
   const artwork = frames[slide]
+  const fillSlide = square && (label === 'Characters slideshow' ||
+    artwork.path.startsWith('vaultera-labs/vl-tote-bag/') && /^0[1-4]\.webp$/.test(artwork.path.split('/').at(-1)))
 
   return (
     <section className={inline ? styles.storyboard + ' ' + styles.inlineSlideshow + ' ' + styles.panels : styles.storyboard}
@@ -354,15 +354,25 @@ function StoryboardDeck({ chapters, onView, inline = false, square = false, labe
         </details>
       </div>
       </div>}
-      <button className={styles.storyboardFrame} type="button" aria-haspopup="dialog"
+      <button className={styles.storyboardFrame} data-fill-slide={fillSlide || undefined} data-dark-logo={square && artwork.label.endsWith('Black') || undefined} type="button" aria-haspopup="dialog"
         aria-label={`View artwork: ${artwork.label}`} onClick={event => onView(event, artwork)}>
         <RevealImage key={artwork.path} src={artworkUrl(artwork.path)} alt={artwork.label}
           width={artwork.width} height={artwork.height} decoding="async" loading={inline && slide === 0 ? "eager" : "lazy"} />
+        {square && <span className={styles.previewChip} aria-hidden="true">
+          <Eye size={16} strokeWidth={1.75} />
+          <span className={styles.previewTooltip}>Preview</span>
+        </span>}
       </button>
       <div className={styles.storyboardControls}>
-        <Button size="sm" variant="outline" disabled={slide === 0} onClick={() => setSlide(slide - 1)}>Previous</Button>
+        <Button size="sm" variant="outline" iconOnly={square} shape={square ? 'circle' : undefined} aria-label="Previous slide"
+          disabled={slide === 0} onClick={() => setSlide(slide - 1)}>
+          {square ? <ArrowLeft size={19} strokeWidth={2.75} aria-hidden="true" /> : 'Previous'}
+        </Button>
         <p className="text-body-small text-copy-soft" aria-live="polite">Slide {slide + 1} of {frames.length}</p>
-        <Button size="sm" variant="primary" disabled={slide === frames.length - 1} onClick={() => setSlide(slide + 1)}>Next</Button>
+        <Button size="sm" variant="primary" iconOnly={square} shape={square ? 'circle' : undefined} aria-label="Next slide"
+          disabled={slide === frames.length - 1} onClick={() => setSlide(slide + 1)}>
+          {square ? <ArrowRight size={19} strokeWidth={2.75} aria-hidden="true" /> : 'Next'}
+        </Button>
       </div>
     </section>
   )
@@ -476,14 +486,19 @@ function FolderArtwork({ folder }) {
       {featuredFolders[folder.id] ? <FeaturedFolder folder={folder} onView={viewArtwork} /> : <>
       <h1 className="sr-only">{folder.title}{folder.subtitle && ` (${folder.subtitle})`}</h1>
       <div className={styles.sections} data-poster-layout={posterLayout}>
-        {folderSections(folder).map(({ title, artworks }, index) => (
-          <section key={artworks[0].path} className={works.detail + ' ' + styles.detailSection} data-poster={posterLayout} data-reverse={index % 2 === 1}
-            aria-labelledby={`folder-section-${index}`}>
-            <FolderSectionCopy title={title} path={artworks[0].path} folder={folder}
-              id={`folder-section-${index}`} posterLayout={posterLayout} />
-            <ArtworkPanels artworks={artworks} first={index === 0} onView={viewArtwork} posterLayout={posterLayout} />
-          </section>
-        ))}
+        {folderSections(folder).map(({ title, artworks }, index) => {
+          const key = artworks[0].path.split('/').at(-1).replace('.webp', '')
+          const [displayTitle, description] = (posterLayout && schoolPosters[key]) || [title]
+          const displayedArtworks = posterLayout ? artworks.map(artwork => ({ ...artwork, label: displayTitle })) : artworks
+          return (
+            <section key={artworks[0].path} className={works.detail + ' ' + styles.detailSection} data-poster={posterLayout}
+              data-reverse={index % 2 === 1} aria-labelledby={`folder-section-${index}`}>
+              <FolderSectionCopy title={displayTitle} description={description} path={artworks[0].path} folder={folder}
+                id={`folder-section-${index}`} posterLayout={posterLayout} />
+              <ArtworkPanels artworks={displayedArtworks} first={index === 0} onView={viewArtwork} posterLayout={posterLayout} />
+            </section>
+          )
+        })}
       </div>
       </>}
       <dialog className={styles.viewer} data-compact="true" ref={dialog} aria-labelledby="folder-artwork-title" onClose={() => trigger.current?.focus()}>

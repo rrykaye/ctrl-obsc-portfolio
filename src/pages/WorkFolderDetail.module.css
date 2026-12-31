@@ -72,7 +72,7 @@
   pointer-events: none;
 }
 .previewChip:hover .previewTooltip,
-.artwork:focus-visible .previewTooltip { opacity: 1; visibility: visible; }
+:is(.artwork, .storyboardFrame):focus-visible .previewTooltip { opacity: 1; visibility: visible; }
 @media (prefers-reduced-motion: no-preference) {
   .previewTooltip { transition: opacity var(--motion-fast), visibility var(--motion-fast); }
 }
@@ -229,6 +229,7 @@
   filter: none;
 }
 .storyboardFrame {
+  position: relative;
   aspect-ratio: 16 / 9;
   width: min(100%, 64rem);
   justify-self: center;
@@ -240,6 +241,8 @@
 }
 .storyboardFrame:hover { filter: none; }
 .storyboardFrame img { width: 100%; height: 100%; object-fit: contain; }
+.storyboardFrame[data-fill-slide="true"] img { object-fit: cover; }
+.storyboardFrame[data-dark-logo="true"] { background: #e6e4e7; }
 
 .viewer {
   position: fixed;
