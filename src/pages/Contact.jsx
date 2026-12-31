@@ -129,7 +129,9 @@ export default function Contact() {
         <img className={styles.drip} data-light-brand src={home.contact.drip} alt="" />
         <Typography as="h2" variant="h2" weight="bold">Let’s work <span>together.</span></Typography>
         <ContactForm />
-        <img className={styles.formDecoration} src={smileyCoins} data-theme-ink alt="" width="800" height="800" loading="lazy" />
+        <div className={styles.decorationClip} aria-hidden="true">
+          <img className={styles.formDecoration} src={smileyCoins} data-theme-ink alt="" width="800" height="800" loading="lazy" />
+        </div>
       </Card>
     </div>
   )

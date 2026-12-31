@@ -36,7 +36,11 @@
 .contact .social img { width: 52%; height: 52%; }
 .contact .social:hover { border-color: var(--color-stroke-hover); }
 
-.panel { position: relative; padding: clamp(1.25rem, 3vw, 2.75rem); }
+.panel {
+  position: relative;
+  padding: clamp(1.25rem, 3vw, 2.75rem);
+  padding-block-end: clamp(1rem, 1.5vw, 1.5rem);
+}
 .panel > h2 {
   position: relative;
   width: 78%;
@@ -66,14 +70,20 @@
   display: flex;
   justify-content: flex-end;
 }
+.decorationClip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
 .formDecoration {
   --coin-size: clamp(5.5rem, 12vw, 10rem);
   position: absolute;
-  inset-inline-start: 0;
-  inset-block-end: calc(-.38 * var(--coin-size));
+  inset-inline-start: calc(-.24 * var(--coin-size));
+  inset-block-end: calc(-.29 * var(--coin-size));
   width: var(--coin-size);
   height: auto;
-  pointer-events: none;
   rotate: -90deg;
   opacity: .7;
 }
