@@ -23,3 +23,16 @@
 @media (forced-colors: active) {
   body { color: CanvasText; }
 }
+
+/* Lowercase preview for interface copy, including page-specific headings. */
+body, body * {
+  text-transform: lowercase !important;
+}
+
+body :is(input, textarea, [contenteditable], [contenteditable] *) {
+  text-transform: none !important;
+}
+
+body :is(input, textarea)::placeholder {
+  text-transform: lowercase;
+}
