@@ -1,4 +1,6 @@
 ﻿.contact {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--spacing-section-gap);
@@ -58,6 +60,26 @@
 .form textarea {
   min-block-size: 7rem;
   border-radius: var(--radius-obsc-xl);
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-start: .375rem;
+}
+.formDecoration {
+  --coin-size: clamp(5.5rem, 12vw, 10rem);
+  position: absolute;
+  inset-inline-start: clamp(.75rem, 2vw, 1.5rem);
+  bottom: calc(-.2 * var(--coin-size));
+  width: var(--coin-size);
+  pointer-events: none;
+}
+.formDecoration img {
+  display: block;
+  width: 100%;
+  rotate: -90deg;
+  opacity: .7;
 }
 
 @media (min-width: 56rem) {

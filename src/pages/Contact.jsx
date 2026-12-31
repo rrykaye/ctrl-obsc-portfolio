@@ -1,8 +1,10 @@
-﻿import { useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { Button, Card, FormField, Input, SocialLink, Textarea, Typography } from '../components/ui'
 import { credentials } from '../data/credentials'
 import { home } from '../data/home'
 import { inquiryEndpoint, openSubmission } from '../data/inquiryDelivery'
+import SpiralBackdrop from '../components/layout/SpiralBackdrop'
+import smileyCoins from '../assets/credentials/experience-coins.png'
 import mail from '../assets/contact/mail.png'
 import phone from '../assets/contact/phone.png'
 import locationIcon from '../assets/contact/location.png'
@@ -107,10 +109,15 @@ function ContactForm() {
         ? <span id="contact-notice" className="sr-only">The sending result opens in a new tab.</span>
         : <p id="contact-notice" className="text-body-small">Please email <a href={`mailto:${emails[0]}`}>{emails[0]}</a> directly.</p>}
       {failure && <p role="alert" data-feedback="error">{failure}</p>}
-      <Button type="submit" variant="outline" disabled={!inquiryEndpoint} aria-describedby="contact-notice"
-        className="mt-1.5 min-h-target justify-self-end border-brand-primary! bg-action/15 text-action-focus hover:border-action-focus! hover:bg-action/25">
-        Send message
-      </Button>
+      <div className={styles.formActions}>
+        <span className={styles.formDecoration} aria-hidden="true">
+          <img src={smileyCoins} data-theme-ink alt="" width="800" height="800" loading="lazy" />
+        </span>
+        <Button type="submit" variant="outline" disabled={!inquiryEndpoint} aria-describedby="contact-notice"
+          className="min-h-target border-brand-primary! bg-action/15 text-action-focus hover:border-action-focus! hover:bg-action/25">
+          Send message
+        </Button>
+      </div>
     </form>
   )
 }
@@ -118,6 +125,7 @@ function ContactForm() {
 export default function Contact() {
   return (
     <div className={styles.contact}>
+      <SpiralBackdrop />
       <Typography as="h1" className="sr-only">Contact</Typography>
       <ContactInfo />
       <Card as="section" className={styles.panel}>
